@@ -5,6 +5,7 @@ import {
   synchronizeRevisions,
 } from "@/lib/calculations/revision";
 import { isPracticeUrl } from "@/lib/utils/urls";
+import { problemReducer } from "@/features/problems/reducer";
 import type {
   AppAction,
   AppData,
@@ -31,6 +32,10 @@ export function workspaceReducer(
   action: WorkspaceAction,
 ): Workspace {
   switch (action.type) {
+    case "problem-status":
+    case "problem-bookmark":
+    case "problem-note":
+      return problemReducer(workspace, action);
     case "save-task": {
       const existing = workspace.tasks.find((task) => task.id === action.id);
       const input = action.task;

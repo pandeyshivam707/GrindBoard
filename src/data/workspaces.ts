@@ -23,6 +23,7 @@ export function createWorkspace(
     tasks: [],
     events: [],
     revisions: [],
+    problemPreferences: {},
   };
   if (mode === "fresh") return workspace;
 

@@ -1,0 +1,149 @@
+"use client";
+import { useState } from "react";
+import { Bookmark, ExternalLink, Save } from "lucide-react";
+import { Dialog } from "@/components/ui/dialog";
+import { useWorkspace } from "@/hooks/use-workspace";
+import { problemStatus } from "@/features/problems/selectors";
+import type {
+  DateKey,
+  Problem,
+  ProblemStatus,
+  Workspace,
+} from "@/types/workspace";
+
+export const STATUS_LABELS = {
+  "not-started": "Not started",
+  attempted: "Attempted",
+  solved: "Solved",
+};
+export function ProblemDetails({
+  problem,
+  workspace,
+  today,
+  onClose,
+}: {
+  problem: Problem;
+  workspace: Workspace;
+  today: DateKey;
+  onClose: () => void;
+}) {
+  const { dispatch } = useWorkspace();
+  const preference = workspace.problemPreferences[problem.id];
+  const [notes, setNotes] = useState(preference?.notes ?? "");
+  const [notice, setNotice] = useState("");
+  const status = problemStatus(workspace, problem.id, today);
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title={problem.title}
+      description={`${problem.topic} · ${problem.difficulty} · ${workspace.mode === "demo" ? "Demo workspace" : "Personal workspace"}`}
+      className="problem-details"
+    >
+      <span className={`tag ${problem.difficulty.toLowerCase()}`}>
+        {problem.difficulty}
+      </span>
+      <h3 className="problem-detail-label">Task summary</h3>
+      <p className="problem-summary">{problem.description}</p>
+      <p className="problem-source-note">
+        Original supplied short summary, not a full platform problem statement.
+        Check the source for exact constraints and examples.
+      </p>
+      <div className="problem-detail-links">
+        {problem.url ? (
+          <a
+            href={problem.url}
+            className="button button-dark"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Practice on LeetCode <ExternalLink size={14} />
+          </a>
+        ) : (
+          <p>No verified direct practice link is available for this entry.</p>
+        )}
+        <a
+          href={problem.sourceTopicUrl}
+          className="button button-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source topic <ExternalLink size={14} />
+        </a>
+      </div>
+      <div className="problem-detail-controls">
+        <label htmlFor="detail-status">Progress status</label>
+        <select
+          id="detail-status"
+          value={status}
+          onChange={(event) =>
+            dispatch({
+              type: "problem-status",
+              problemId: problem.id,
+              status: event.target.value as ProblemStatus,
+              date: today,
+            })
+          }
+        >
+          {Object.entries(STATUS_LABELS).map(([value, label]) => (
+            <option value={value} key={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <button
+          className="button button-outline"
+          aria-pressed={preference?.bookmarked ?? false}
+          onClick={() =>
+            dispatch({ type: "problem-bookmark", problemId: problem.id })
+          }
+        >
+          <Bookmark
+            size={15}
+            fill={preference?.bookmarked ? "currentColor" : "none"}
+          />
+          {preference?.bookmarked ? "Bookmarked" : "Bookmark"}
+        </button>
+      </div>
+      <p className="problem-source-note">
+        Changing Solved to another status also unchecks linked DSA tasks and
+        retracts their solve progress.
+      </p>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          dispatch({ type: "problem-note", problemId: problem.id, notes });
+          setNotice("Note updated in this workspace.");
+        }}
+        className="problem-notes-form"
+      >
+        <label htmlFor="problem-notes">Personal notes</label>
+        <textarea
+          id="problem-notes"
+          maxLength={10000}
+          rows={6}
+          value={notes}
+          onChange={(event) => {
+            setNotes(event.target.value);
+            setNotice("");
+          }}
+          placeholder="Your approach, edge cases, or what to revisit…"
+          aria-describedby="notes-help"
+        />
+        <small id="notes-help">
+          Private to this browser and workspace. {notes.length.toLocaleString()}{" "}
+          / 10,000 characters.
+        </small>
+        <div>
+          <span role="status">{notice}</span>
+          <button className="button button-dark" type="submit">
+            <Save size={15} />
+            Save note
+          </button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}

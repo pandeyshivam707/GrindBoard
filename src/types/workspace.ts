@@ -10,6 +10,15 @@ export interface Problem {
   topic: string;
   difficulty: Difficulty;
   url: string;
+  description: string;
+  sourceTopicUrl: string;
+}
+
+export type ProblemStatus = "not-started" | "attempted" | "solved";
+export interface ProblemPreference {
+  attempted: boolean;
+  bookmarked: boolean;
+  notes: string;
 }
 
 export interface StudyTask {
@@ -43,6 +52,7 @@ export interface Workspace {
   tasks: StudyTask[];
   events: StudyEvent[];
   revisions: RevisionRecord[];
+  problemPreferences: Record<string, ProblemPreference>;
 }
 
 export interface AppData {
@@ -58,6 +68,14 @@ export type TaskInput = Pick<
 >;
 
 export type WorkspaceAction =
+  | {
+      type: "problem-status";
+      problemId: string;
+      status: ProblemStatus;
+      date: DateKey;
+    }
+  | { type: "problem-bookmark"; problemId: string }
+  | { type: "problem-note"; problemId: string; notes: string }
   | { type: "save-task"; task: TaskInput; id: string; date: DateKey }
   | { type: "toggle-task"; id: string; date: DateKey }
   | { type: "delete-task"; id: string }

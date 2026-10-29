@@ -53,6 +53,17 @@ const workspace = z
     tasks: z.array(task).max(1000),
     events: z.array(event).max(100_000),
     revisions: z.array(revision).max(PROBLEMS.length),
+    // Additive v1 upgrade: preserve old events and schedules, default only new preferences.
+    problemPreferences: z
+      .record(
+        problemId,
+        z.strictObject({
+          attempted: z.boolean(),
+          bookmarked: z.boolean(),
+          notes: z.string().max(10000),
+        }),
+      )
+      .default({}),
   })
   .superRefine((value, context) => {
     for (const [field, keys] of [

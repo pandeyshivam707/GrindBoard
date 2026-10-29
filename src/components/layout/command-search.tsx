@@ -24,7 +24,7 @@ export function CommandSearch({
       open={open}
       onOpenChange={onOpenChange}
       title="Find your next step"
-      description="Search pages, dashboard sections, or the 26 curated DSA problems."
+      description={`Search pages, dashboard sections, or the ${PROBLEMS.length} curated DSA problems.`}
       className="search-dialog"
     >
       <Command label="Global search" loop>
@@ -69,7 +69,7 @@ export function CommandSearch({
               </Command.Item>
             ))}
           </Command.Group>
-          <Command.Group heading="Curated problems · library coming in Phase 02">
+          <Command.Group heading="Curated problems">
             {PROBLEMS.map((problem) => (
               <Command.Item
                 key={problem.id}

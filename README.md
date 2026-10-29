@@ -60,6 +60,10 @@ The public homepage pairs an editorial hero with optimized screenshots of the re
 
 ## Structure
 
+Phase 02 adds `/problems`: search across original titles/topics/summaries, combined topic/difficulty/status/bookmark filters, sorting and pagination, solved/attempted/not-started progress, bookmarks, private notes, and accessible problem details. The uploaded JSON supplies 370 entries across 22 topics; all 26 legacy IDs and direct reference links survive. The 344 new entries have source-topic references only, with no guessed practice URLs. Original question variants and source difficulty labels are preserved. See `data-imports/phase-02/VALIDATION.md` for limitations and state compatibility.
+
+Run `node scripts/validate-grindboard-catalog.mjs` for row counts, topic totals, legacy ID coverage and exact CSV/JSON parity. Existing workspace data loads without reseeding or changing saved events, settings, or reviews. Notes, attempted state and bookmarks use an additive, default-empty `problemPreferences` field in the existing v1 schema. Dashboard solved/streak/goal calculations remain event-derived; total tracked problems and topic denominators expand to match the catalog. The topic card scrolls internally to show all 22 topics without stretching the dashboard.
+
 ```text
 design-references/          Original approved PNGs and HTML/CSS; never runtime code
 public/                    Original vector brand icon
@@ -112,4 +116,4 @@ Progress is local to the current browser/device. It does not sync across devices
 
 ## Future work
 
-Phase 02 will implement Problems in a separate focused request. Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, notes, friends, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
+Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, standalone notes, friends, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.

@@ -21,7 +21,7 @@ describe("dashboard calculations", () => {
   it("starts fresh workspaces at zero", () => {
     expect(dashboardStats(createWorkspace("fresh", today), today)).toEqual({
       solved: 0,
-      total: 26,
+      total: 370,
       weeklySolved: 0,
       weeklyGoal: 15,
       weeklyPercentage: 0,
