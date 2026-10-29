@@ -11,7 +11,7 @@ import {
   ListTodo,
 } from "lucide-react";
 import { useState } from "react";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem } from "@/features/problems/catalog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { localDateKey } from "@/lib/calculations/dates";
 import { Dialog } from "@/components/ui/dialog";
@@ -26,8 +26,10 @@ function TaskRow({
   onEdit: (task: StudyTask) => void;
   inDialog?: boolean;
 }) {
-  const { dispatch } = useWorkspace();
-  const problem = task.problemId ? PROBLEM_BY_ID[task.problemId] : undefined;
+  const { dispatch, workspace } = useWorkspace();
+  const problem = task.problemId
+    ? getProblem(workspace, task.problemId)
+    : undefined;
   return (
     <div className={`task-row ${task.completedOn ? "task-completed" : ""}`}>
       <input

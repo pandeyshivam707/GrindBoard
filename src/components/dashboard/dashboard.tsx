@@ -41,14 +41,12 @@ export function Dashboard() {
       window.open(next.url, "_blank", "noopener,noreferrer");
       return;
     }
-    document
-      .getElementById(`task-${next.id}`)
-      ?.scrollIntoView({
-        block: "center",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
+    document.getElementById(`task-${next.id}`)?.scrollIntoView({
+      block: "center",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
     document.getElementById(`task-${next.id}`)?.focus({ preventScroll: true });
   };
   return (
@@ -100,7 +98,9 @@ export function Dashboard() {
             <span className="slash"> / {stats.total}</span>
           </div>
           <div className="stat-foot">
-            + {stats.weeklySolved} first solved this week
+            {stats.personalTotal
+              ? `Curated ${stats.curatedSolved} / ${stats.curatedTotal} · Personal ${stats.personalSolved} / ${stats.personalTotal}`
+              : `+ ${stats.weeklySolved} first solved this week`}
           </div>
         </Link>
         <a href="#activity" className="stat-card" data-testid="streak-card">

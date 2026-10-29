@@ -213,7 +213,7 @@ export default function HomePage() {
               </ul>
               <p className="landing-scope-note">
                 Start with tasks and search on the dashboard. The full Problems
-                library is coming in a future phase.
+                library is ready in your workspace.
               </p>
             </div>
             <div className="landing-problem-example">

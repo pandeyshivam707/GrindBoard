@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Plus, Save } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
-import { PROBLEMS, PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem, workspaceProblems } from "@/features/problems/catalog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { localDateKey } from "@/lib/calculations/dates";
 import type { StudyTask, TaskCategory } from "@/types/workspace";
@@ -15,7 +15,7 @@ export function TaskDialog({
   task: StudyTask | null;
   onClose: () => void;
 }) {
-  const { dispatch } = useWorkspace();
+  const { dispatch, workspace } = useWorkspace();
   const [title, setTitle] = useState(task?.title ?? "");
   const [category, setCategory] = useState<TaskCategory>(
     task?.category ?? "DSA",
@@ -109,7 +109,7 @@ export function TaskDialog({
               onChange={(event) => {
                 const id = event.target.value;
                 setProblemId(id);
-                const problem = PROBLEM_BY_ID[id];
+                const problem = getProblem(workspace, id);
                 if (problem) {
                   setTitle(problem.title);
                   setUrl(problem.url);
@@ -117,15 +117,22 @@ export function TaskDialog({
               }}
             >
               <option value="">Custom DSA study task</option>
-              {PROBLEMS.map((problem) => (
-                <option key={problem.id} value={problem.id}>
-                  {problem.title} · {problem.difficulty}
-                </option>
-              ))}
+              {workspaceProblems(workspace, true)
+                .filter(
+                  (problem) =>
+                    !("archived" in problem && problem.archived) ||
+                    problem.id === task?.problemId,
+                )
+                .map((problem) => (
+                  <option key={problem.id} value={problem.id}>
+                    {problem.title} · {problem.difficulty}
+                    {problem.id.startsWith("custom:") ? " · Personal" : ""}
+                  </option>
+                ))}
             </select>
             <small id="task-problem-help">
-              Only tasks linked to a catalog problem update the DSA solved
-              count. All completed tasks count as study activity.
+              Tasks linked to curated or personal questions update the DSA
+              solved count. All completed tasks count as study activity.
             </small>
           </div>
         )}

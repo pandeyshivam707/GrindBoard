@@ -38,7 +38,7 @@ try {
   ).toBeVisible();
   await page.getByRole("button", { name: "Switch workspace" }).last().click();
   await page.getByRole("menuitemradio", { name: /^Demo workspace/ }).click();
-  await expect(page.getByTestId("solved-count")).toHaveText("14 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("14 / 370");
   await page.getByRole("heading", { name: "Your prep, in motion." }).click();
   await page.evaluate(() => document.fonts.ready);
   const settle = () =>

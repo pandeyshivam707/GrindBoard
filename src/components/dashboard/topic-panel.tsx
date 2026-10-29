@@ -25,7 +25,13 @@ export function TopicPanel({
           Explore roadmap <ArrowRight size={14} />
         </Link>
       </div>
-      <div className="topic-list">
+      <div
+        className="topic-list"
+        role="region"
+        aria-label="Topic progress"
+        tabIndex={0}
+        style={{ maxHeight: 185, overflowY: "auto" }}
+      >
         {topicProgress(workspace, today).map((topic) => (
           <div className="topic-row" key={topic.name}>
             <span title={`${topic.solved} of ${topic.total} solved`}>

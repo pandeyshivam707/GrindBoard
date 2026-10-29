@@ -12,9 +12,12 @@ export interface WorkspaceSnapshot {
 
 export function createWorkspaceStore(repository: WorkspaceRepository) {
   let snapshot: WorkspaceSnapshot | null = null;
+  let saveWarning: string | null = null;
   const listeners = new Set<() => void>();
   return {
     getSnapshot: () => snapshot,
+    // The shell retains earlier warnings; save feedback needs this write's result.
+    getSaveWarning: () => saveWarning,
     subscribe: (listener: () => void) => {
       listeners.add(listener);
       if (!snapshot) {
@@ -26,12 +29,14 @@ export function createWorkspaceStore(repository: WorkspaceRepository) {
       };
     },
     dispatch: (action: AppAction) => {
-      if (!snapshot) return;
+      if (!snapshot) return false;
       const data = appReducer(snapshot.data, action);
-      if (data === snapshot.data) return;
+      if (data === snapshot.data) return false;
       const warning = repository.save(data);
+      saveWarning = warning;
       snapshot = { data, warning: warning ?? snapshot.warning };
       listeners.forEach((notify) => notify());
+      return true;
     },
   };
 }

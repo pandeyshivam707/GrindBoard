@@ -14,7 +14,7 @@ async function openFresh(page: Page) {
     page.getByRole("heading", { name: "Your prep, in motion." }),
   ).toBeVisible();
   await switchWorkspace(page, "Fresh");
-  await expect(page.getByTestId("solved-count")).toHaveText("0 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");
 }
 
 test("all routes navigate, highlight the active link, and load without browser errors", async ({
@@ -27,10 +27,14 @@ test("all routes navigate, highlight the active link, and load without browser e
   });
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Less planning. More progress." })).toBeVisible();
-  await page.getByRole("navigation", { name: "Public navigation" }).getByRole("link", { name: "Open Workspace" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Less planning. More progress." }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Public navigation" })
+    .getByRole("link", { name: "Open Workspace" })
+    .click();
   const routes = [
-    "Problems",
     "Roadmap",
     "Revision",
     "Analytics",
@@ -38,9 +42,24 @@ test("all routes navigate, highlight the active link, and load without browser e
     "Aptitude",
     "Communication",
     "Friends",
-    "Notes",
   ];
   const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const problemsLink = nav.getByRole("link", { name: "Problems", exact: true });
+  await problemsLink.click();
+  await expect(
+    page.getByRole("heading", { name: "Problems worth solving." }),
+  ).toBeVisible();
+  await expect(problemsLink).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("heading", { name: "Problem library 370" }),
+  ).toBeVisible();
+  await nav.getByRole("link", { name: "Notes", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your knowledge, organized." }),
+  ).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "Notes", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
   for (const label of routes) {
     const link = nav.getByRole("link", { name: label, exact: true });
     await link.click();
@@ -54,8 +73,16 @@ test("all routes navigate, highlight the active link, and load without browser e
   }
   for (const unknown of ["not-in-catalog", "toString"]) {
     await page.goto(`/problems?problem=${encodeURIComponent(unknown)}`);
-    await expect(page.getByRole("heading", { level: 1, name: "Problems", exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Practice on LeetCode" })).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Problems worth solving.",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Practice on LeetCode" }),
+    ).toHaveCount(0);
   }
   await nav.getByRole("link", { name: "Settings", exact: true }).click();
   await expect(
@@ -77,15 +104,15 @@ test("task creation, edit, completion, undo, deletion, and refresh persistence",
   await page.getByRole("button", { name: "Add task", exact: true }).click();
   const checkbox = page.getByRole("checkbox", { name: "Complete Two Sum" });
   await checkbox.check();
-  await expect(page.getByTestId("solved-count")).toHaveText("1 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("1 / 370");
   await expect(
-    page.getByRole("progressbar", { name: "Arrays & Hashing" }),
+    page.getByRole("progressbar", { name: "Arrays" }),
   ).toHaveAttribute("aria-valuenow", "1");
   await page.reload();
   await expect(checkbox).toBeChecked();
-  await expect(page.getByTestId("solved-count")).toHaveText("1 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("1 / 370");
   await checkbox.uncheck();
-  await expect(page.getByTestId("solved-count")).toHaveText("0 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");
   await page.getByRole("button", { name: "Actions for Two Sum" }).click();
   await page.getByRole("menuitem", { name: "Edit task" }).click();
   await page.getByLabel("Task name").fill("Practice Two Sum again");
@@ -120,7 +147,7 @@ test("non-DSA tasks count as study, never as solved DSA, and Continue practicing
   await page
     .getByRole("checkbox", { name: "Complete Explain database indexes" })
     .check();
-  await expect(page.getByTestId("solved-count")).toHaveText("0 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");
   await expect(
     page.getByTestId("streak-card").locator(".stat-number"),
   ).toHaveText("1 day");
@@ -141,7 +168,7 @@ test("fresh and demo stay isolated; preferences persist; reset requires confirma
     page.getByTestId("weekly-goal-card").locator(".stat-number"),
   ).toHaveText("0 / 25");
   await switchWorkspace(page, "Demo");
-  await expect(page.getByTestId("solved-count")).toHaveText("14 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("14 / 370");
   await expect(page.getByText(/, Shivam\. A little progress/)).toHaveCount(0);
   await switchWorkspace(page, "Fresh");
   await page.reload();
@@ -162,7 +189,7 @@ test("fresh and demo stay isolated; preferences persist; reset requires confirma
   await expect(page.getByLabel("Weekly problem goal")).toHaveValue("15");
   await switchWorkspace(page, "Demo");
   await page.goto("/dashboard");
-  await expect(page.getByTestId("solved-count")).toHaveText("14 / 26");
+  await expect(page.getByTestId("solved-count")).toHaveText("14 / 370");
 });
 
 test("search supports keyboard, seeded problems, empty results, sections, and Escape", async ({

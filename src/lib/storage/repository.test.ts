@@ -102,4 +102,50 @@ describe("versioned persistence", () => {
     ).toBe("Shivam");
     unsubscribe();
   });
+  it("reports each write result separately from the persistent shell warning", () => {
+    const storage = memoryStorage();
+    let blocked = false;
+    const store = createWorkspaceStore(
+      createLocalRepository(
+        {
+          getItem: storage.getItem,
+          setItem(key, value) {
+            if (blocked) throw new Error("full");
+            storage.setItem(key, value);
+          },
+        },
+        today,
+      ),
+    );
+    const unsubscribe = store.subscribe(() => {});
+    store.dispatch({ type: "switch-workspace", mode: "fresh" });
+    blocked = true;
+    expect(
+      store.dispatch({
+        type: "problem-note",
+        problemId: "two-sum",
+        notes: "Keep my draft",
+      }),
+    ).toBe(true);
+    expect(store.getSaveWarning()).toContain("memory only");
+    expect(
+      store.getSnapshot()?.data.workspaces.fresh.problemPreferences["two-sum"]
+        .notes,
+    ).toBe("Keep my draft");
+    blocked = false;
+    expect(
+      store.dispatch({
+        type: "problem-note",
+        problemId: "two-sum",
+        notes: "Keep my draft",
+      }),
+    ).toBe(true);
+    expect(store.getSaveWarning()).toBeNull();
+    expect(store.getSnapshot()?.warning).toContain("memory only");
+    expect(
+      parseStoredData(storage.getItem(STORAGE_KEY)!)?.workspaces.fresh
+        .problemPreferences["two-sum"].notes,
+    ).toBe("Keep my draft");
+    unsubscribe();
+  });
 });

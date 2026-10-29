@@ -55,7 +55,7 @@ test("public links, sections, and workspace CTAs work without altering local dat
     page.getByRole("link", { name: "View the project on GitHub" }),
   ).toHaveAttribute("href", "https://github.com/pandeyshivam707/GrindBoard");
   await expect(
-    page.getByText("The full Problems library is coming in a future phase.", {
+    page.getByText("The full Problems library is ready in your workspace.", {
       exact: false,
     }),
   ).toBeVisible();

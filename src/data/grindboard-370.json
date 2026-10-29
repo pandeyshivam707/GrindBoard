@@ -1,0 +1,2962 @@
+[
+  {
+    "id": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "description": "Count distinct ways to reach the top when each move covers one or two stairs.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "n-th-tribonacci-number",
+    "title": "N-th Tribonacci Number",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "description": "Calculate the nth term when each term equals the sum of the previous three.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "coin-change",
+    "title": "Coin Change",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the minimum number of available coins required to form a target amount.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the maximum length of a strictly increasing subsequence.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the maximum length of a subsequence shared by two strings.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "word-break",
+    "title": "Word Break",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Determine whether a string can be segmented into words from a given dictionary.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "combination-sum-iv",
+    "title": "Combination Sum IV",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count ordered sequences of allowed numbers that add up to the target total.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "house-robber",
+    "title": "House Robber",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize money taken from a row of houses without taking two adjacent houses.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "house-robber-ii",
+    "title": "House Robber II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find maximum non-adjacent loot from houses arranged in a circular street.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "decode-ways",
+    "title": "Decode Ways",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count valid translations of a digit string to letters under the specified encoding.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "unique-paths",
+    "title": "Unique Paths",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count routes through a rectangular grid when only right and down moves are allowed.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "jump-game",
+    "title": "Jump Game",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Determine whether jumps can reach the last index of an array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "jump-game-ii",
+    "title": "Jump Game II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the fewest jumps required to reach the last index.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "0-1-knapsack-problem",
+    "title": "0 - 1 Knapsack Problem",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize total item value within a weight limit when each item can be taken once.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "edit-distance",
+    "title": "Edit Distance",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the fewest insertions, deletions, and substitutions needed to transform one string into another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Determine whether numbers can be split into two subsets having equal total sums.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "subset-sum-problem",
+    "title": "Subset Sum Problem",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Decide whether any subset of the given integers has exactly the required sum.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "rod-cutting",
+    "title": "Rod Cutting",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize revenue by dividing a rod into pieces with specified prices.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "coin-change-ii",
+    "title": "Coin Change II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count unordered combinations of coin denominations that reach the target amount.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find a path across a weighted grid with minimum accumulated value.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "triangle",
+    "title": "Triangle",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the smallest path total from the tip to the base of a number triangle.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-bitonic-subsequence",
+    "title": "Longest Bitonic Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Determine the longest subsequence that strictly increases and then decreases.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "count-subsets-with-sum",
+    "title": "Count Subsets with Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count subsets whose values add up to a specified target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "max-sum-of-non-adjacent-elements",
+    "title": "Max Sum of Non-Adjacent Elements",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Select non-neighboring values for the maximum total sum.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-with-cooldown",
+    "title": "Best Time to Buy and Sell Stock with Cooldown",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize trading profit when selling forces a waiting day before buying again.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+    "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize profits over multiple trades after subtracting fees.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-string-chain",
+    "title": "Longest String Chain",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the longest sequence where each word adds exactly one character to its predecessor.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "number-of-longest-increasing-subsequence",
+    "title": "Number of Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count distinct subsequences that achieve the maximum increasing length.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the greatest length of a palindromic subsequence within a string.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "delete-operation-for-two-strings",
+    "title": "Delete Operation for Two Strings",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the minimum deletions needed to make two strings identical.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "knapsack-with-duplicate-items",
+    "title": "Knapsack with Duplicate Items",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Maximize value when available knapsack items may be selected repeatedly.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "longest-arithmetic-subsequence",
+    "title": "Longest Arithmetic Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the longest subsequence whose consecutive values have the same difference.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "unique-paths-dp-on-grid",
+    "title": "Unique Paths (DP on Grid)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count right-or-down routes from the top-left corner to the opposite grid corner.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "unique-paths-ii",
+    "title": "Unique Paths II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count grid paths that avoid blocked cells while moving only right and down.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Find the smallest sum along a downward path through adjacent matrix rows.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "count-square-submatrices-with-all-ones",
+    "title": "Count Square Submatrices with All Ones",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count all square subgrids whose cells all equal one.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "burst-balloons",
+    "title": "Burst Balloons",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Find the highest score obtainable by choosing the order in which balloons are removed.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Match an entire input string against a simple pattern supporting dot and star operators.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "matrix-chain-multiplication",
+    "title": "Matrix Chain Multiplication",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Choose multiplication order for a chain of matrices using the fewest scalar operations.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "palindrome-partitioning-ii",
+    "title": "Palindrome Partitioning II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Find the minimum cuts that split a string into palindromic pieces.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "frog-jump",
+    "title": "Frog Jump",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Determine whether a frog can reach the last stone under variable jump-length rules.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-iii",
+    "title": "Best Time to Buy and Sell Stock III",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Maximize stock-trading profit with at most two transactions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-iv",
+    "title": "Best Time to Buy and Sell Stock IV",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Maximize stock-trading profit with at most k transactions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "wildcard-matching",
+    "title": "Wildcard Matching",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Determine whether a text matches a pattern containing single-character and multi-character wildcards.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "distinct-subsequences",
+    "title": "Distinct Subsequences",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Count how many subsequences of a source string equal a specified target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "minimum-insertion-steps-to-make-a-string-palindrome",
+    "title": "Minimum Insertion Steps to Make a String Palindrome",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Find the fewest character insertions needed to turn a string into a palindrome.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "shortest-common-supersequence",
+    "title": "Shortest Common Supersequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Build the shortest sequence containing two given strings as subsequences.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "maximal-rectangle-dynamic-programming",
+    "title": "Maximal Rectangle (Dynamic Programming)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Find the largest rectangle made only of ones in a binary matrix.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "boolean-parenthesization",
+    "title": "Boolean Parenthesization",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Count ways to group Boolean expressions so the result evaluates to true.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "cherry-pickup-ii",
+    "title": "Cherry Pickup II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Maximize collected grid values when two agents move downward simultaneously.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "maximum-sum-submatrix",
+    "title": "Maximum Sum Submatrix",
+    "topic": "Dynamic Programming",
+    "difficulty": "Hard",
+    "description": "Find a rectangular submatrix with the largest achievable element sum.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/dynamic-programming"
+  },
+  {
+    "id": "flood-fill",
+    "title": "Flood Fill",
+    "topic": "Graph",
+    "difficulty": "Easy",
+    "description": "Recolor all connected cells that match a starting cell in a grid.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "number-of-islands",
+    "title": "Number of Islands",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count disconnected land regions in a grid using horizontal and vertical adjacency.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "clone-graph",
+    "title": "Clone Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Build an independent deep copy of a graph and all its connections.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "course-schedule",
+    "title": "Course Schedule",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Determine whether all courses can be completed given prerequisite dependencies.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Produce a valid order for completing courses while respecting prerequisites, or detect impossibility.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find grid cells from which water can flow to both specified ocean boundaries.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Replace enclosed board regions while leaving regions connected to the border intact.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count minutes needed for rot to spread to all reachable fresh oranges in a grid.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "walls-and-gates",
+    "title": "Walls and Gates",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Fill empty rooms with their shortest distance to an available gate.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "redundant-connection",
+    "title": "Redundant Connection",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find the edge whose removal turns a cycle-containing graph into a tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components in an Undirected Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count the disconnected connected regions of an undirected graph.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "graph-valid-tree",
+    "title": "Graph Valid Tree",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Check whether an undirected graph is both connected and acyclic.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "undirected-graph-cycle",
+    "title": "Undirected Graph Cycle",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Determine whether any loop exists in an undirected graph.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "directed-graph-cycle",
+    "title": "Directed Graph Cycle",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Determine whether a directed graph contains a cycle.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "topological-sort-dfs",
+    "title": "Topological Sort (DFS)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Return a dependency-respecting order of vertices using depth-first search.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "topological-sort-bfs-kahn-s",
+    "title": "Topological Sort (BFS - Kahn's)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Order directed acyclic graph vertices by repeatedly removing zero-indegree vertices.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "dijkstra-algorithm",
+    "title": "Dijkstra Algorithm",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Compute shortest path distances from a source when edge weights are nonnegative.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "bellman-ford",
+    "title": "Bellman Ford",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Compute shortest paths with potentially negative edges and detect reachable negative cycles.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "floyd-warshall",
+    "title": "Floyd Warshall",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Compute shortest path distances between every pair of vertices.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "minimum-spanning-tree-prim-s",
+    "title": "Minimum Spanning Tree (Prim's)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Connect all vertices with minimum total edge weight by expanding a spanning tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "minimum-spanning-tree-kruskal-s",
+    "title": "Minimum Spanning Tree (Kruskal's)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Build a minimum-weight spanning tree by choosing safe edges in ascending weight order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Check whether graph vertices can be divided into two groups with no same-group edges.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "shortest-path-in-unweighted-graph",
+    "title": "Shortest Path in Unweighted Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find minimum-edge-count distances in an unweighted network.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "number-of-provinces",
+    "title": "Number of Provinces",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count groups of directly or indirectly connected cities.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "course-schedule-prerequisite-tasks",
+    "title": "Course Schedule (Prerequisite Tasks)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Decide whether dependent tasks can all be completed without a prerequisite cycle.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "find-eventual-safe-states",
+    "title": "Find Eventual Safe States",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find nodes from which every possible path eventually reaches a terminal node.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "network-delay-time",
+    "title": "Network Delay Time",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find how long a signal takes to reach all vertices over directed weighted edges.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Minimize ticket cost between airports while respecting a stop limit.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "path-with-minimum-effort",
+    "title": "Path With Minimum Effort",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find a route through a height grid minimizing the largest adjacent height difference.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "accounts-merge",
+    "title": "Accounts Merge",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Combine account records that share identifying email addresses.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Select the city reaching the fewest other cities within a given shortest-path distance.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "count-strongly-connected-components",
+    "title": "Count Strongly Connected Components",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count maximal groups of vertices mutually reachable in a directed graph.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "topological-sort-kahn-s-algorithm",
+    "title": "Topological Sort (Kahn's Algorithm)",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Produce a topological order by repeatedly processing vertices with zero incoming edges.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "min-cost-to-connect-all-points",
+    "title": "Min Cost to Connect All Points",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Connect geometric points into one network for minimum total Manhattan distance.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "shortest-path-in-directed-acyclic-graph",
+    "title": "Shortest Path in Directed Acyclic Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Compute minimum path distances in a weighted DAG using topological order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "remove-stones-to-minimize-the-total",
+    "title": "Remove Stones to Minimize the Total",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Repeatedly reduce the largest stone pile and minimize the remaining stones.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "most-stones-removed-with-same-row-or-column",
+    "title": "Most Stones Removed with Same Row or Column",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Maximize removed stones when each removal shares a row or column with another stone.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+    "title": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Count vertex pairs belonging to different connected components.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "word-ladder",
+    "title": "Word Ladder",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find the shortest sequence of valid dictionary-word changes between two words.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Infer a valid character ordering from lexicographically sorted words in an unknown alphabet.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "swim-in-rising-water",
+    "title": "Swim in Rising Water",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find the earliest water level at which a path exists through the grid.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "making-a-large-island",
+    "title": "Making A Large Island",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Maximize island size after changing at most one water cell to land.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find edges whose removal increases the number of connected components.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "articulation-point",
+    "title": "Articulation Point",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find vertices whose removal disconnects a connected region of the graph.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "minimum-number-of-days-to-disconnect-island",
+    "title": "Minimum Number of Days to Disconnect Island",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find the least number of land-cell removals needed to separate the island.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "word-ladder-ii",
+    "title": "Word Ladder II",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Generate all shortest single-letter transformation paths between two dictionary words.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "number-of-islands-ii",
+    "title": "Number of Islands II",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Report island counts after each land addition in an initially empty grid.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "maximum-connected-with-one-change",
+    "title": "Maximum Connected with One Change",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "Find the greatest connected component obtainable after one allowed change.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/graph"
+  },
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Return the positions of two different array elements whose sum equals the target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "min-and-max-in-array",
+    "title": "Min and Max in Array",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Determine the smallest and largest values present in an integer array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "reverse-array",
+    "title": "Reverse Array",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Rearrange the array so its elements appear in the opposite order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Decide whether at least one value appears more than once in the array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "chocolate-distribution-problem",
+    "title": "Chocolate Distribution Problem",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Choose a group of packets so the difference between the most and least chocolates is minimized.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Select one buying day and a later selling day to maximize possible profit.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "missing-and-repeating",
+    "title": "Missing And Repeating",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Identify the absent and repeated integers in a sequence intended to contain each number once.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Merge sorted inputs into a single sorted array, respecting any in-place requirements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "pascal-s-triangle",
+    "title": "Pascal's Triangle",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Generate the requested rows of the triangle in which interior values sum the two values above.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "majority-element",
+    "title": "Majority Element",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Find a value occurring more than half of the time in the array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "array-leaders",
+    "title": "Array Leaders",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Find array elements that are not smaller than any element to their right.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "missing-and-repeating-arrays",
+    "title": "Missing And Repeating (Arrays)",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Identify the one repeated and the one missing value in an array representing a number range.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "check-if-array-is-sorted-and-rotated",
+    "title": "Check if Array Is Sorted and Rotated",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "description": "Check whether rotating a nondecreasing array could produce the given order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find the greatest possible sum of a non-empty contiguous segment.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Locate a target efficiently inside a sorted array shifted around a pivot.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find the element ranked kth when the array is ordered from largest to smallest.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "For each position, compute the product of all other elements without using division.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find a contiguous segment whose product is as large as possible.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find the smallest value in an ascending array after rotation.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "find-the-duplicate-number",
+    "title": "Find the Duplicate Number",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Identify the repeated value in an array with restricted numeric bounds.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "container-with-most-water",
+    "title": "Container With Most Water",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Pick two vertical lines that enclose the largest area of water.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "3sum",
+    "title": "3Sum",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find all distinct triplets of values whose sum is zero.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "next-permutation",
+    "title": "Next Permutation",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Transform a sequence into the next lexicographically greater ordering, or the first ordering when none exists.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "majority-element-ii",
+    "title": "Majority Element II",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Return all values appearing more than one-third of the time.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "sort-colors",
+    "title": "Sort Colors",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Sort an array made of three possible categories without a general comparison sort.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Calculate maximum profit when multiple non-overlapping buy/sell transactions are allowed.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "rotate-array",
+    "title": "Rotate Array",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Shift an array by a specified number of positions with wraparound.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "sort-colors-arrays",
+    "title": "Sort Colors (Arrays)",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Group three distinct values in-place in their required order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "count-subarrays-with-given-xor",
+    "title": "Count Subarrays with given XOR",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Count contiguous subarrays whose bitwise XOR matches a target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "longest-subarray-with-sum-k",
+    "title": "Longest Subarray with Sum K",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find the greatest length of a contiguous segment whose values sum to k.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Count contiguous segments whose elements sum exactly to k.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Find the length of the longest run of consecutive integer values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "rearrange-array-elements-by-sign",
+    "title": "Rearrange Array Elements by Sign",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "description": "Reorder values so positive and negative elements alternate as required.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "topic": "Arrays",
+    "difficulty": "Hard",
+    "description": "Calculate total water retained between bars after rainfall.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/arrays"
+  },
+  {
+    "id": "binary-tree-inorder-traversal",
+    "title": "Binary Tree Inorder Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Visit the left subtree, current node, and right subtree in that order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-preorder-traversal",
+    "title": "Binary Tree Preorder Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Visit the current node before recursively visiting its left and right subtrees.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-postorder-traversal",
+    "title": "Binary Tree Postorder Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Visit both subtrees before processing the current node.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Compute the maximum number of levels from the root to a leaf.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Swap the left and right children at every node in a binary tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "same-tree",
+    "title": "Same Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Check whether two binary trees have identical structure and values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Decide whether one binary tree occurs as a complete subtree of another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "symmetric-tree",
+    "title": "Symmetric Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Check whether a binary tree mirrors itself around its center.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "balanced-binary-tree",
+    "title": "Balanced Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Determine whether subtree heights differ by at most one at every node.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "diameter-of-binary-tree",
+    "title": "Diameter of Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Find the greatest number of edges on any path between two tree nodes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "path-sum",
+    "title": "Path Sum",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Check whether any root-to-leaf path has the specified total.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-inorder-traversal-binary-trees",
+    "title": "Binary Tree Inorder Traversal (Binary Trees)",
+    "topic": "Binary Trees",
+    "difficulty": "Easy",
+    "description": "Produce the left-root-right traversal of a binary tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Return values grouped by their depth in a binary tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-zigzag-level-order-traversal",
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "List tree levels while alternating left-to-right and right-to-left order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "count-good-nodes-in-binary-tree",
+    "title": "Count Good Nodes in Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Count nodes whose value is at least every value along the root-to-node path.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Rebuild a tree using its preorder and inorder traversal sequences.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "construct-binary-tree-from-inorder-and-postorder-traversal",
+    "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Rebuild a tree using its inorder and postorder traversal sequences.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Find the deepest node that is an ancestor of both target nodes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "top-view-of-binary-tree",
+    "title": "Top View of Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Return nodes visible when observing a binary tree vertically from above.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "bottom-view-of-binary-tree",
+    "title": "Bottom View of Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Return nodes visible when observing a binary tree vertically from below.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-right-side-view",
+    "title": "Binary Tree Right Side View",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "List node values visible when the tree is viewed from the right.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "flatten-binary-tree-to-linked-list",
+    "title": "Flatten Binary Tree to Linked List",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Rewire a binary tree into a preorder-linked right-child chain.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "children-sum-in-a-binary-tree",
+    "title": "Children Sum in a Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Apply or verify the rule relating each nonleaf node to its children's values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "all-nodes-distance-k-in-binary-tree",
+    "title": "All Nodes Distance K in Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Find nodes exactly k edges away from a target node.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "count-complete-tree-nodes",
+    "title": "Count Complete Tree Nodes",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Count nodes in a complete binary tree efficiently.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "isomorphic-trees",
+    "title": "Isomorphic Trees",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Determine whether trees can become identical by swapping children at some nodes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "sum-root-to-leaf-numbers",
+    "title": "Sum Root to Leaf Numbers",
+    "topic": "Binary Trees",
+    "difficulty": "Medium",
+    "description": "Interpret each root-to-leaf digit path as a number and sum them.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "topic": "Binary Trees",
+    "difficulty": "Hard",
+    "description": "Find the largest sum along any connected path of tree nodes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Hard",
+    "description": "Encode a tree into data and reconstruct the same structure from it.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "vertical-order-traversal-of-a-binary-tree",
+    "title": "Vertical Order Traversal of a Binary Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Hard",
+    "description": "Group tree nodes by their horizontal column positions with prescribed ordering.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "burning-tree",
+    "title": "Burning Tree",
+    "topic": "Binary Trees",
+    "difficulty": "Hard",
+    "description": "Find the time to spread a fire from a target node to every tree node.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "binary-tree-cameras",
+    "title": "Binary Tree Cameras",
+    "topic": "Binary Trees",
+    "difficulty": "Hard",
+    "description": "Place the fewest cameras so every node is monitored by itself, its parent, or a child.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-trees"
+  },
+  {
+    "id": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Decide whether the normalized text reads the same forwards and backwards.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "valid-anagram",
+    "title": "Valid Anagram",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Check whether two strings contain equal character frequencies.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "find-the-index-of-the-first-occurrence-in-a-string",
+    "title": "Find the Index of the First Occurrence in a String",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Find where a smaller pattern first appears within a larger text.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Find the longest starting sequence of characters shared by every input string.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "roman-to-integer",
+    "title": "Roman to Integer",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Convert a valid Roman numeral into its integer value.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "isomorphic-strings",
+    "title": "Isomorphic Strings",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Check whether characters of one string can be mapped consistently and uniquely to another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "find-the-index-of-the-first-occurrence-in-a-string-pattern-matching",
+    "title": "Find the Index of the First Occurrence in a String (Pattern Matching)",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "description": "Locate the earliest occurrence of a pattern inside a text.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Find the longest contiguous substring containing no repeated characters.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Find the longest substring that can be made uniform with at most k replacements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "group-anagrams",
+    "title": "Group Anagrams",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Group words whose letters can be rearranged to match one another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Count all contiguous substrings that read identically in reverse.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Design a reversible encoding of a list of strings into one string.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "reverse-words-in-a-string",
+    "title": "Reverse Words in a String",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Reverse the order of words while normalizing unnecessary spaces.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Find the longest continuous palindrome inside the input string.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "string-to-integer-atoi",
+    "title": "String to Integer (atoi)",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Parse leading whitespace, optional sign, and numeric characters into a bounded integer.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "count-and-say",
+    "title": "Count and Say",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Construct the nth term by describing consecutive digit runs in the previous term.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "integer-to-roman",
+    "title": "Integer to Roman",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Convert a positive integer into its standard Roman numeral representation.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "permutation-in-string",
+    "title": "Permutation in String",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Check whether a text contains any substring that is an anagram of a pattern.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "repeated-string-match",
+    "title": "Repeated String Match",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Find the fewest repetitions of one string needed to contain another as a substring.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "z-algorithm",
+    "title": "Z-Algorithm",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "description": "Compute prefix-match lengths at each position of a string, often for efficient pattern matching.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "description": "Find the shortest substring containing all required characters with multiplicities.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "search-pattern-rabin-karp-algorithm",
+    "title": "Search Pattern (Rabin-Karp Algorithm)",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "description": "Find occurrences of a pattern in a text using rolling-hash comparisons.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/strings"
+  },
+  {
+    "id": "two-sum-iv-input-is-a-bst",
+    "title": "Two Sum IV - Input is a BST",
+    "topic": "BST",
+    "difficulty": "Easy",
+    "description": "Determine whether two distinct BST nodes sum to a given target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "floor-in-bst",
+    "title": "Floor in BST",
+    "topic": "BST",
+    "difficulty": "Easy",
+    "description": "Find the greatest value in a binary search tree not exceeding the target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "ceil-in-bst",
+    "title": "Ceil in BST",
+    "topic": "BST",
+    "difficulty": "Easy",
+    "description": "Find the smallest value in a binary search tree not less than the target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "kth-largest-in-bst",
+    "title": "Kth Largest in BST",
+    "topic": "BST",
+    "difficulty": "Easy",
+    "description": "Find the kth value when a BST is traversed in descending order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Check whether every node obeys the permitted minimum and maximum value bounds.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "lowest-common-ancestor-of-a-binary-search-tree",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Find the deepest common ancestor of two nodes using BST ordering.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "kth-smallest-element-in-a-bst",
+    "title": "Kth Smallest Element in a BST",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Return the kth value in the ascending order of a binary search tree.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "binary-search-tree-to-greater-sum-tree",
+    "title": "Binary Search Tree to Greater Sum Tree",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Replace each BST value with the total of all original values greater than or equal to it.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "delete-node-in-a-bst",
+    "title": "Delete Node in a BST",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Remove a target value while preserving binary-search-tree ordering.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "insert-into-a-binary-search-tree",
+    "title": "Insert into a Binary Search Tree",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Insert a key into a BST without violating its ordering property.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "recover-binary-search-tree",
+    "title": "Recover Binary Search Tree",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Restore BST ordering after two node values were exchanged.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "merge-two-bsts",
+    "title": "Merge Two BSTs",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Combine values from two BSTs into a correctly ordered representation.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "k-th-smallest-in-bst",
+    "title": "k-th Smallest in BST",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Return the value at position k in the BST's sorted traversal.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "construct-binary-search-tree-from-preorder-traversal",
+    "title": "Construct Binary Search Tree from Preorder Traversal",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Recover a BST whose preorder traversal is supplied.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "inorder-successor-in-bst",
+    "title": "Inorder Successor in BST",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Find the next node in sorted in-order traversal after a target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "recover-binary-search-tree-swap-nodes",
+    "title": "Recover Binary Search Tree (Swap Nodes)",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Identify and fix two mistakenly swapped BST node values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "unique-binary-search-trees",
+    "title": "Unique Binary Search Trees",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Count structurally distinct BSTs possible from a consecutive set of values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "unique-binary-search-trees-ii",
+    "title": "Unique Binary Search Trees II",
+    "topic": "BST",
+    "difficulty": "Medium",
+    "description": "Construct all structurally distinct BSTs for a specified range of keys.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "binary-tree-to-dll",
+    "title": "Binary Tree to DLL",
+    "topic": "BST",
+    "difficulty": "Hard",
+    "description": "Convert a binary tree to a doubly linked list, preserving a required traversal order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "largest-bst-subtree",
+    "title": "Largest BST Subtree",
+    "topic": "BST",
+    "difficulty": "Hard",
+    "description": "Find the greatest subtree that satisfies the binary-search-tree property.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bst"
+  },
+  {
+    "id": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Reverse the direction of all next pointers in a singly linked list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Determine whether following next pointers eventually visits a node again.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Combine two sorted linked lists into one nondecreasing linked list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "middle-of-the-linked-list",
+    "title": "Middle of the Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Return the central node of a singly linked list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Check whether linked-list values read the same forwards and backwards.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "intersection-of-two-linked-lists",
+    "title": "Intersection of Two Linked Lists",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Find the first shared node referenced by two linked lists.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End of List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Delete the node located n positions from the end of a singly linked list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "reorder-list",
+    "title": "Reorder List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Rearrange nodes so the first and last alternate, then second and second-last, and so on.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "delete-node-in-a-linked-list",
+    "title": "Delete Node in a Linked List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Remove a specified node using only the references permitted by the problem.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Add integers represented as linked lists of digits and return the sum in list form.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "copy-list-with-random-pointer",
+    "title": "Copy List with Random Pointer",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Deep-copy nodes whose links include both next and arbitrary references.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "rotate-list",
+    "title": "Rotate List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Rotate a linked list by a specified number of positions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "flatten-a-multilevel-doubly-linked-list",
+    "title": "Flatten a Multilevel Doubly Linked List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Connect nested doubly linked-list levels into one level in the required traversal order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "swap-nodes-in-pairs",
+    "title": "Swap Nodes in Pairs",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Swap consecutive node pairs by changing their links.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "reverse-linked-list-ii",
+    "title": "Reverse Linked List II",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Reverse only the nodes between two specified list positions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "lru-cache",
+    "title": "LRU Cache",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Design a bounded cache that evicts the least recently used entry while supporting efficient access.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Hard",
+    "description": "Merge multiple sorted linked lists into a single sorted linked list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/linked-list"
+  },
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "description": "Check whether brackets in a string open and close in the correct nesting order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "next-greater-element-i",
+    "title": "Next Greater Element I",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "description": "For each queried value, find its nearest greater element to the right in a reference array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "min-stack",
+    "title": "Min Stack",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Implement push, pop, top, and minimum retrieval efficiently.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Evaluate an expression written using postfix operators and operands.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Generate every correctly nested string using a fixed number of bracket pairs.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "For each day, find how many later days pass before a warmer temperature occurs.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "car-fleet",
+    "title": "Car Fleet",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Count groups of cars that reach a target together without passing one another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "next-greater-element-ii",
+    "title": "Next Greater Element II",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Find each element's next larger value when searching a circular array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "decode-string",
+    "title": "Decode String",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Expand nested repetition expressions such as 3[a2[c]] into their decoded text.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "stock-span-problem",
+    "title": "Stock Span Problem",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Count consecutive earlier days with stock prices not greater than the current day's price.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Simulate collisions of oppositely moving asteroids until a stable sequence remains.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Sum the minimum element of every contiguous subarray under the stated modulo.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "remove-k-digits",
+    "title": "Remove K Digits",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Remove exactly k digits from a number to obtain the smallest valid result.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "topic": "Stack",
+    "difficulty": "Hard",
+    "description": "Find the maximum rectangular area formed by adjacent histogram bars.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "largest-rectangle-in-histogram-stack",
+    "title": "Largest Rectangle in Histogram (Stack)",
+    "topic": "Stack",
+    "difficulty": "Hard",
+    "description": "Find the largest histogram rectangle using monotonic-stack boundaries.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "maximal-rectangle",
+    "title": "Maximal Rectangle",
+    "topic": "Stack",
+    "difficulty": "Hard",
+    "description": "Find the largest all-one rectangular region in a binary matrix.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/stack"
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Return the position of a target in a sorted sequence using interval halving.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "search-insert-position",
+    "title": "Search Insert Position",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Return the index where a target appears or should be inserted into a sorted array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "sqrt-x",
+    "title": "Sqrt(x)",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Return the integer square root rounded down without relying on floating-point precision.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "implement-lower-bound",
+    "title": "Implement Lower Bound",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Find the first sorted-array index whose value is not less than the target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "find-peak-element",
+    "title": "Find Peak Element",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Return the index of an element greater than its immediate neighbors.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the slowest eating speed that meets the given time limit.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity To Ship Packages Within D Days",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the minimum ship capacity needed to ship ordered packages within d days.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "magnetic-force-between-two-balls",
+    "title": "Magnetic Force Between Two Balls",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Place balls into available slots to maximize the minimum pairwise spacing.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "allocate-minimum-pages",
+    "title": "Allocate Minimum Pages",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Partition ordered books among students to minimize the largest assigned page total.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "single-element-in-a-sorted-array",
+    "title": "Single Element in a Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the unpaired value when all other values appear in adjacent pairs.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "row-with-max-1s-in-rowwise-sorted",
+    "title": "Row with Max 1s in Rowwise Sorted",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the index of the binary-matrix row containing the most ones.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "minimum-number-of-days-to-make-m-bouquets",
+    "title": "Minimum Number of Days to Make m Bouquets",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the earliest day enough adjacent flowers have bloomed to form the bouquets.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "find-the-smallest-divisor-given-a-threshold",
+    "title": "Find the Smallest Divisor Given a Threshold",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Find the smallest positive divisor satisfying a ceiling-sum threshold.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "description": "Find the median of two ordered sequences without fully merging them.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "the-painter-s-partition-problem-ii",
+    "title": "The Painter's Partition Problem-II",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "description": "Divide consecutive work sections among painters to minimize the slowest workload.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "topic": "Binary Search",
+    "difficulty": "Hard",
+    "description": "Divide an array into k contiguous pieces, minimizing the maximum piece sum.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/binary-search"
+  },
+  {
+    "id": "assign-cookies",
+    "title": "Assign Cookies",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "description": "Maximize satisfied children by matching cookie sizes to minimum requirements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "lemonade-change",
+    "title": "Lemonade Change",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "description": "Check whether correct change can be given for each customer in arrival order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "activity-selection-n-meetings",
+    "title": "Activity Selection (N Meetings)",
+    "topic": "Greedy",
+    "difficulty": "Easy",
+    "description": "Choose the greatest number of mutually compatible meeting intervals.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "jump-game-greedy",
+    "title": "Jump Game (Greedy)",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Check whether greedy reachability can cover the final position in an array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "activity-selection",
+    "title": "Activity Selection",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Select the maximum number of nonoverlapping activities from their start and end times.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "fractional-knapsack",
+    "title": "Fractional Knapsack",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Maximize value under a weight limit when fractions of items may be chosen.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "gas-station",
+    "title": "Gas Station",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Find a circular route starting point that permits completing the circuit with available fuel.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "hand-of-straights",
+    "title": "Hand of Straights",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Determine whether cards can be partitioned into groups of consecutive values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "merge-triplets-to-form-target-triplet",
+    "title": "Merge Triplets to Form Target Triplet",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Decide whether coordinate-wise maxima of selected triplets can form a target triplet.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "partition-labels",
+    "title": "Partition Labels",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Split a string into as many sections as possible without splitting any letter across sections.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Check whether wildcard parentheses can be assigned so the entire sequence is balanced.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "minimum-number-of-arrows-to-burst-balloons",
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Find the fewest arrow positions covering every interval represented by a balloon.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "job-sequencing-problem",
+    "title": "Job Sequencing Problem",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Choose deadline-constrained jobs to maximize earned profit.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "largest-number",
+    "title": "Largest Number",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Arrange nonnegative integers to create the lexicographically largest concatenated number.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "minimum-platforms",
+    "title": "Minimum Platforms",
+    "topic": "Greedy",
+    "difficulty": "Medium",
+    "description": "Find the minimum number of railway platforms needed for overlapping arrival and departure schedules.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/greedy"
+  },
+  {
+    "id": "kth-largest-element-in-a-stream",
+    "title": "Kth Largest Element in a Stream",
+    "topic": "Heap",
+    "difficulty": "Easy",
+    "description": "Support repeatedly reporting the kth largest value as new numbers arrive.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "topic": "Heap",
+    "difficulty": "Easy",
+    "description": "Repeatedly smash the two heaviest stones and return any final remainder.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Find k points with the smallest Euclidean distance to the origin.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "task-scheduler",
+    "title": "Task Scheduler",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Find the minimum execution time for tasks with matching-task cooldown constraints.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "design-twitter",
+    "title": "Design Twitter",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Design posting, following, and recent-feed operations over multiple user accounts.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Return the k integer values with the highest occurrence counts.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "top-k-frequent-words",
+    "title": "Top K Frequent Words",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Return the most common words, breaking frequency ties using the required word order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "sort-characters-by-frequency",
+    "title": "Sort Characters By Frequency",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Rearrange a string so more frequent characters appear before less frequent ones.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "k-th-largest-sum-contiguous-subarray",
+    "title": "K-th Largest Sum Contiguous Subarray",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Find the kth greatest sum among all contiguous subarrays.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "minimum-cost-to-connect-sticks",
+    "title": "Minimum Cost to Connect Sticks",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Join sticks repeatedly while minimizing total joining cost.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "reorganize-string",
+    "title": "Reorganize String",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Rearrange characters so equal characters never appear next to each other if possible.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "topic": "Heap",
+    "difficulty": "Hard",
+    "description": "Maintain a stream of numbers with efficient median queries after each insertion.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "ipo",
+    "title": "IPO",
+    "topic": "Heap",
+    "difficulty": "Hard",
+    "description": "Choose up to k affordable projects to maximize final capital.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/heap"
+  },
+  {
+    "id": "subsets",
+    "title": "Subsets",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Produce the collection of all possible subsets of an input list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "subsets-ii",
+    "title": "Subsets II",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Generate unique subsets even when input values repeat.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "combination-sum",
+    "title": "Combination Sum",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Find combinations of allowed positive numbers that reach a target, permitting reuse as specified.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Generate unique target-sum combinations while using each candidate at most once.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "permutations",
+    "title": "Permutations",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Generate each possible ordering of the given elements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "permutations-ii",
+    "title": "Permutations II",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "List distinct permutations of values that may contain duplicates.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Produce all ways to divide a string into palindromic substrings.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "rat-in-a-maze",
+    "title": "Rat in a Maze",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Find allowed paths from maze entrance to exit while avoiding blocked cells.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Generate letter strings represented by the supplied keypad digits.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "n-queens",
+    "title": "N-Queens",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "description": "Place n queens on a chessboard so none attacks another.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "sudoku-solver",
+    "title": "Sudoku Solver",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "description": "Fill missing Sudoku cells while satisfying row, column, and subgrid constraints.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "word-search-ii",
+    "title": "Word Search II",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "description": "Find dictionary words that can be traced through adjacent board cells.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/backtracking"
+  },
+  {
+    "id": "single-number",
+    "title": "Single Number",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "Find the only value appearing once when every other value occurs twice.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "Count set bits in the binary representation of an integer.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "counting-bits",
+    "title": "Counting Bits",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "For each integer from zero through n, return its population count of set bits.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "reverse-bits",
+    "title": "Reverse Bits",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "Reverse a fixed-width integer's binary digit order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "missing-number",
+    "title": "Missing Number",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "Find the absent value from a range with one missing element.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "power-of-two",
+    "title": "Power of Two",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "description": "Determine whether an integer is an exact power of two.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "topic": "Bit Manipulation",
+    "difficulty": "Medium",
+    "description": "Compute the sum of two integers using bitwise operations instead of arithmetic addition.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "xor-queries-of-a-subarray",
+    "title": "XOR Queries of a Subarray",
+    "topic": "Bit Manipulation",
+    "difficulty": "Medium",
+    "description": "Compute the XOR across each requested contiguous array range.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "count-all-pairs-with-given-xor",
+    "title": "Count all pairs with given XOR",
+    "topic": "Bit Manipulation",
+    "difficulty": "Medium",
+    "description": "Count pairs of numbers whose bitwise XOR matches a given target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "unique-number-ii",
+    "title": "Unique Number II",
+    "topic": "Bit Manipulation",
+    "difficulty": "Medium",
+    "description": "Find the number occurring once when each other number occurs three times.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "divide-two-integers",
+    "title": "Divide Two Integers",
+    "topic": "Bit Manipulation",
+    "difficulty": "Medium",
+    "description": "Perform signed integer division without multiplication, division, or modulo operators.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/bit-manipulation"
+  },
+  {
+    "id": "gcd-of-two",
+    "title": "GCD of Two",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Compute the greatest positive integer dividing both supplied integers.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "palindrome-number",
+    "title": "Palindrome Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Check whether the decimal digits of a number read the same in both directions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "excel-sheet-column-number",
+    "title": "Excel Sheet Column Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Convert spreadsheet column letters into their numeric column index.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "happy-number",
+    "title": "Happy Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Determine whether repeatedly replacing a number with the sum of squared digits eventually reaches one.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "first-n-fibonacci-using-dp",
+    "title": "First n Fibonacci using DP",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Generate the first n Fibonacci terms using saved previous values.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "all-divisors-of-number",
+    "title": "All Divisors of Number",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "List positive integers that divide the given number exactly.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "armstrong-numbers",
+    "title": "Armstrong Numbers",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "description": "Check whether a number equals the sum of its digits raised to the digit-count power.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "sieve-of-eratosthenes",
+    "title": "Sieve of Eratosthenes",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "description": "List prime numbers up to a limit by eliminating their composite multiples.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "count-primes",
+    "title": "Count Primes",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "description": "Count primes strictly less than a given nonnegative integer.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "reverse-integer",
+    "title": "Reverse Integer",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "description": "Reverse an integer's decimal digits while handling limits and its sign.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "pow-x-n",
+    "title": "Pow(x, n)",
+    "topic": "Math",
+    "difficulty": "Medium",
+    "description": "Compute x raised to the integer exponent n efficiently.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/math"
+  },
+  {
+    "id": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Build a prefix tree supporting word insertion, complete-word lookup, and prefix lookup.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Support dictionary insertion and search with a single-character wildcard.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "maximum-xor-of-two-numbers-in-an-array",
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Find the greatest XOR obtainable from any two input numbers.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "count-distinct-substrings-trie",
+    "title": "Count Distinct Substrings (Trie)",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Count different substrings using a prefix-tree representation.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "longest-word-in-dictionary",
+    "title": "Longest Word in Dictionary",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Find the longest word whose every prefix is itself a stored word.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "count-strings-with-given-prefix",
+    "title": "Count Strings with Given Prefix",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Count stored strings beginning with a requested prefix.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "count-distinct-substrings",
+    "title": "Count Distinct Substrings",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Find the number of unique contiguous substrings within a string.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "complete-string",
+    "title": "Complete String",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "description": "Find the longest word for which all nonempty prefixes also appear in the word list.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "word-search-ii-trie",
+    "title": "Word Search II (Trie)",
+    "topic": "Trie",
+    "difficulty": "Hard",
+    "description": "Search a character grid for multiple dictionary words using a trie to share prefixes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/trie"
+  },
+  {
+    "id": "minimum-size-subarray-sum",
+    "title": "Minimum Size Subarray Sum",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Find the shortest contiguous positive-number segment whose sum reaches a threshold.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "fruit-into-baskets",
+    "title": "Fruit Into Baskets",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Find the longest contiguous run containing at most two distinct fruit types.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "number-of-substrings-containing-all-three-characters",
+    "title": "Number of Substrings Containing All Three Characters",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Count substrings containing at least one occurrence of each of three required characters.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Find the longest sequence of ones after flipping at most k zeroes.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "count-occurrences-of-anagrams",
+    "title": "Count Occurrences of Anagrams",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Count text windows whose character frequencies match a pattern's frequencies.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "maximum-points-you-can-obtain-from-cards",
+    "title": "Maximum Points You Can Obtain from Cards",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Maximize points by choosing a fixed number of cards from either end.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "longest-substring-with-k-uniques",
+    "title": "Longest Substring with K Uniques",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Find the longest substring containing exactly k different characters.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "sliding-window-maximum-two-pointers",
+    "title": "Sliding Window Maximum (Two Pointers)",
+    "topic": "Sliding Window",
+    "difficulty": "Hard",
+    "description": "Report the maximum value in each contiguous window of size k.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sliding-window"
+  },
+  {
+    "id": "bubble-sort",
+    "title": "Bubble Sort",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "description": "Arrange values by repeatedly swapping out-of-order adjacent elements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "selection-sort",
+    "title": "Selection Sort",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "description": "Sort a sequence by repeatedly selecting the smallest remaining element.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "insertion-sort",
+    "title": "Insertion Sort",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "description": "Build a sorted prefix by inserting each next element into its proper position.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "merge-sort",
+    "title": "Merge Sort",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "description": "Recursively split, sort, and merge subarrays into one ordered array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "quick-sort",
+    "title": "Quick Sort",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "description": "Sort values by partitioning around pivots and recursively sorting partitions.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "count-inversions",
+    "title": "Count Inversions",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "description": "Count pairs of indices that occur in increasing index order but decreasing value order.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "nearly-sorted",
+    "title": "Nearly sorted",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "description": "Sort a sequence in which each element is at most k positions from its final place.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/sorting"
+  },
+  {
+    "id": "fibonacci-number",
+    "title": "Fibonacci Number",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "description": "Calculate the nth number in the sequence where each term sums its two predecessors.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "flood-fill-recursion",
+    "title": "Flood Fill (Recursion)",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "description": "Recursively recolor cells connected to a starting grid cell and sharing its initial color.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "factorials-of-large",
+    "title": "Factorials of Large",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "description": "Represent and compute the factorial of an integer beyond ordinary integer limits.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "tower-of-hanoi",
+    "title": "Tower Of Hanoi",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "description": "Move a stack of disks between pegs without placing a larger disk on a smaller disk.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "pow-x-n-fast-exponentiation",
+    "title": "Pow(x, n) (Fast Exponentiation)",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "description": "Calculate integer powers efficiently by squaring intermediate results.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "k-th-symbol-in-grammar",
+    "title": "K-th Symbol in Grammar",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "description": "Find the kth symbol in a recursively defined binary grammar row.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "josephus-problem",
+    "title": "Josephus problem",
+    "topic": "Recursion",
+    "difficulty": "Hard",
+    "description": "Find the final survivor when people are repeatedly eliminated around a circle.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/recursion"
+  },
+  {
+    "id": "count-negative-numbers-in-a-sorted-matrix",
+    "title": "Count Negative Numbers in a Sorted Matrix",
+    "topic": "Matrix",
+    "difficulty": "Easy",
+    "description": "Count negative matrix entries using row and column ordering.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Read matrix elements in a clockwise spiral from the outside toward the center.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Set an entire row and column to zero whenever an original matrix cell is zero.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "rotate-image",
+    "title": "Rotate Image",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Rotate a square matrix by ninety degrees as specified.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Determine whether a target occurs in a sorted two-dimensional matrix.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "word-search",
+    "title": "Word Search",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Determine whether a word can be traced through adjacent unused cells of a character board.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/matrix"
+  },
+  {
+    "id": "valid-palindrome-ii",
+    "title": "Valid Palindrome II",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Decide whether a string can become a palindrome after deleting at most one character.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "move-zeroes",
+    "title": "Move Zeroes",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Shift all zeros to the end of an array while preserving relative order of nonzeros.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "remove-duplicates-from-sorted-array",
+    "title": "Remove Duplicates from Sorted Array",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Compress repeated values in-place and report the number of unique elements.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "squares-of-a-sorted-array",
+    "title": "Squares of a Sorted Array",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Return a nondecreasing list of squared values from an ordered array.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "description": "Find positions of two values summing to the target in a sorted input.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "4sum",
+    "title": "4Sum",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "description": "Find all distinct quadruplets whose sum equals a specified target.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/two-pointers"
+  },
+  {
+    "id": "meeting-rooms",
+    "title": "Meeting Rooms",
+    "topic": "Intervals",
+    "difficulty": "Easy",
+    "description": "Check whether one person can attend every meeting without overlapping schedules.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/intervals"
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Intervals",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "description": "Combine all overlapping numeric intervals into nonoverlapping ranges.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/intervals"
+  },
+  {
+    "id": "insert-interval",
+    "title": "Insert Interval",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "description": "Add a new interval and merge overlaps while preserving the sorted interval structure.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/intervals"
+  },
+  {
+    "id": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "description": "Find the fewest intervals to remove so all remaining ranges are disjoint.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/intervals"
+  },
+  {
+    "id": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "description": "Find the minimum number of rooms required for overlapping meetings.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/intervals"
+  },
+  {
+    "id": "implement-queue-using-stacks",
+    "title": "Implement Queue using Stacks",
+    "topic": "Queue",
+    "difficulty": "Easy",
+    "description": "Support first-in-first-out queue operations using stack storage.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/queue"
+  },
+  {
+    "id": "implement-stack-using-queues",
+    "title": "Implement Stack using Queues",
+    "topic": "Queue",
+    "difficulty": "Easy",
+    "description": "Support last-in-first-out stack operations using queue storage.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/queue"
+  },
+  {
+    "id": "stream-first-non-repeating",
+    "title": "Stream First Non-repeating",
+    "topic": "Queue",
+    "difficulty": "Medium",
+    "description": "Report the earliest character with frequency one as characters arrive in a stream.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/queue"
+  },
+  {
+    "id": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "topic": "Queue",
+    "difficulty": "Hard",
+    "description": "Report the maximum value in every consecutive window of a given size.",
+    "sourceTopicUrl": "https://dsatracker.tech/topic/queue"
+  }
+]
