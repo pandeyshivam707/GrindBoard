@@ -7,6 +7,7 @@ import { problemStatus } from "@/features/problems/selectors";
 import { ProblemStudyNotes } from "@/components/notes/problem-study-notes";
 import { isCustomProblem } from "@/features/problems/catalog";
 import { CustomQuestionControls } from "./custom-question-controls";
+import { workspaceStore } from "@/features/workspace/store";
 import type {
   DateKey,
   Problem,
@@ -24,11 +25,13 @@ export function ProblemDetails({
   workspace,
   today,
   onClose,
+  onNoteSaved,
 }: {
   problem: Problem;
   workspace: Workspace;
   today: DateKey;
   onClose: () => void;
+  onNoteSaved: () => void;
 }) {
   const { dispatch } = useWorkspace();
   const preference = workspace.problemPreferences[problem.id];
@@ -121,8 +124,25 @@ export function ProblemDetails({
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          dispatch({ type: "problem-note", problemId: problem.id, notes });
-          setNotice("Note updated in this workspace.");
+          const accepted = dispatch({
+            type: "problem-note",
+            problemId: problem.id,
+            notes,
+          });
+          if (!accepted) {
+            setNotice(
+              "This note could not be updated. Your draft is still here; please try again.",
+            );
+            return;
+          }
+          const warning = workspaceStore.getSaveWarning();
+          if (warning) {
+            setNotice(
+              `Your note is available in this session, but saving cannot be confirmed. ${warning}`,
+            );
+            return;
+          }
+          onNoteSaved();
         }}
         className="problem-notes-form"
       >
@@ -147,7 +167,11 @@ export function ProblemDetails({
           / 10,000 characters.
         </small>
         <div>
-          <span role="status">{notice}</span>
+          {notice && (
+            <p role="alert" className="form-error">
+              {notice}
+            </p>
+          )}
           <button className="button button-dark" type="submit">
             <Save size={15} />
             Save note

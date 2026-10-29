@@ -107,6 +107,13 @@ test("problem-linked imports open a safe shell-free reader, refresh, and return 
     .getByLabel("Personal notes", { exact: true })
     .fill("My existing plain-text approach.");
   await problem.getByRole("button", { name: "Save note", exact: true }).click();
+  await expect(problem).toHaveCount(0);
+  await expect(page.locator(".problem-save-feedback")).toContainText(
+    "Personal notes saved for Two Sum",
+  );
+  await page
+    .getByRole("button", { name: "Notes for Two Sum", exact: true })
+    .click();
   await problem
     .getByRole("combobox", { name: "Progress status" })
     .selectOption("solved");

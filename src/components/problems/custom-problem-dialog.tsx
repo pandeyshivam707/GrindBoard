@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Plus, Save } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
@@ -10,6 +10,7 @@ import {
   MAX_CUSTOM_PROBLEMS,
 } from "@/features/problems/custom-model";
 import { localDateKey } from "@/lib/calculations/dates";
+import { TopicCombobox } from "./topic-combobox";
 import type {
   CustomProblem,
   Difficulty,
@@ -26,7 +27,6 @@ export function CustomProblemDialog({
   onCreated?: (problem: CustomProblem) => void;
 }) {
   const { workspace, dispatch } = useWorkspace();
-  const topicListId = useId();
   const [title, setTitle] = useState(problem?.title ?? "");
   const [topic, setTopic] = useState(problem?.topic ?? "");
   const [difficulty, setDifficulty] = useState<Difficulty>(
@@ -115,22 +115,11 @@ export function CustomProblemDialog({
             />
           </label>
           <div className="custom-field-grid">
-            <label className="custom-field">
-              Topic
-              <input
-                list={topicListId}
-                required
-                maxLength={60}
-                value={topic}
-                onChange={(event) => setTopic(event.target.value)}
-                placeholder="Choose or enter a topic"
-              />
-              <datalist id={topicListId}>
-                {workspaceTopics(workspace, true).map(({ name }) => (
-                  <option key={name} value={name} />
-                ))}
-              </datalist>
-            </label>
+            <TopicCombobox
+              value={topic}
+              onChange={setTopic}
+              topics={workspaceTopics(workspace, true).map(({ name }) => name)}
+            />
             <label className="custom-field">
               Difficulty
               <select

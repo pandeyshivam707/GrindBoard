@@ -41,6 +41,12 @@ Problems subscribes once per workspace to the shared document store and memoizes
 
 Study Notes appear above Personal Notes in details. Quick text reminders are not auto-converted into Markdown. The existing detail and bookmark actions stay available. Individual document downloads are absent from the library, reader, attached notes and editor; copying code/text still works.
 
+The Problems table uses larger, page-scoped type. The combined title and summary is one keyboard-accessible details target, bounded to that text block rather than the entire row. Actions retain stable slots: bookmark, personal notes/details, external practice (when supplied), then Read study notes at the far right. The fourth slot is empty when no Markdown document is linked.
+
+Saving Personal notes closes details and returns to the Problems library with an accessible, dismissible confirmation; normal in-page filters and pagination are retained. Deep-linked details remove their `problem` query when closed. A failed localStorage write keeps the dialog and draft visible and never claims durable saving. Markdown editor/import behavior remains unchanged. The small confirmation entrance respects reduced motion.
+
+The personal-question Topic field is an editable combobox: type to filter or enter a new topic, use the arrow to reopen the entire list even after selecting, and choose with mouse or Arrow keys/Enter. Escape dismisses suggestions without closing the question form. Focus outlines are inset so the scrolling form cannot clip their left edge.
+
 The library intro and collapsible About credit the three preparation sheets. The reported 667 mapped slots / 297 removed overlaps / 370 selection figures belong to DSA Tracker's consolidation report, not independent Grindboard research. Summaries are educational, not full official statements; no affiliation or new practice-link/difficulty verification is claimed.
 
 ## Verification and files

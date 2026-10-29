@@ -1,8 +1,9 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Bookmark,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Plus,
@@ -48,23 +49,50 @@ const PAGE_SIZE = 15;
 export function ProblemsTracker({ selectedId }: { selectedId?: string }) {
   const { workspace } = useWorkspace();
   const { today } = useLocalClock();
+  const [savedNote, setSavedNote] = useState<{
+    mode: Workspace["mode"];
+    title: string;
+  } | null>(null);
+  useEffect(() => {
+    if (!savedNote) return;
+    const timeout = window.setTimeout(() => setSavedNote(null), 7000);
+    return () => window.clearTimeout(timeout);
+  }, [savedNote]);
   return workspace && today ? (
-    <Tracker
-      key={`${workspace.mode}:${selectedId ?? "catalog"}`}
-      workspace={workspace}
-      today={today}
-      selectedId={selectedId}
-    />
+    <>
+      <Tracker
+        key={workspace.mode}
+        workspace={workspace}
+        today={today}
+        selectedId={selectedId}
+        onNoteSaved={(title) => setSavedNote({ mode: workspace.mode, title })}
+      />
+      {savedNote?.mode === workspace.mode && (
+        <div className="problem-save-feedback">
+          <CheckCircle2 size={20} aria-hidden="true" />
+          <p role="status">Personal notes saved for {savedNote.title}.</p>
+          <button
+            type="button"
+            aria-label="Dismiss saved notification"
+            onClick={() => setSavedNote(null)}
+          >
+            <X size={18} />
+          </button>
+        </div>
+      )}
+    </>
   ) : null;
 }
 function Tracker({
   workspace,
   today,
   selectedId,
+  onNoteSaved,
 }: {
   workspace: Workspace;
   today: string;
   selectedId?: string;
+  onNoteSaved: (title: string) => void;
 }) {
   const { dispatch } = useWorkspace();
   const router = useRouter();
@@ -86,6 +114,18 @@ function Tracker({
   const [openId, setOpenId] = useState<string | null>(
     selectedId && getProblem(workspace, selectedId) ? selectedId : null,
   );
+  const [lastSelectedId, setLastSelectedId] = useState(selectedId);
+  // URL cleanup must not remount the library or erase newly entered filters.
+  // A new deep link still selects its question; clearing an older link must
+  // not close a different question the user has opened in the meantime.
+  if (selectedId !== lastSelectedId) {
+    setLastSelectedId(selectedId);
+    if (selectedId) {
+      setOpenId(getProblem(workspace, selectedId) ? selectedId : null);
+    } else if (openId === lastSelectedId) {
+      setOpenId(null);
+    }
+  }
   const results = filterProblems(workspace, filters, today);
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -106,6 +146,10 @@ function Tracker({
     setPage(1);
   };
   const openProblem = openId ? getProblem(workspace, openId) : undefined;
+  const closeProblem = () => {
+    setOpenId(null);
+    if (selectedId) router.replace("/problems", { scroll: false });
+  };
   return (
     <>
       <div className="page-head">
@@ -378,23 +422,31 @@ function Tracker({
                       {String(start + index + 1).padStart(2, "0")}
                     </td>
                     <td>
-                      <button
-                        className="problem-title-button"
-                        onClick={() => setOpenId(problem.id)}
-                      >
-                        {problem.title}
-                      </button>
-                      {isCustomProblem(problem) && (
-                        <span className="problem-origin problem-origin-inline">
-                          {problem.archived ? "Archived" : "Personal"}
+                      <div className="problem-title-target">
+                        <button
+                          className="problem-title-button"
+                          aria-describedby={`problem-summary-${problem.id}${isCustomProblem(problem) ? ` problem-origin-${problem.id}` : ""}`}
+                          onClick={() => setOpenId(problem.id)}
+                        >
+                          <span className="problem-row-title">
+                            {problem.title}
+                          </span>
+                        </button>
+                        {isCustomProblem(problem) && (
+                          <span
+                            className="problem-origin problem-origin-inline"
+                            id={`problem-origin-${problem.id}`}
+                          >
+                            {problem.archived ? "Archived" : "Personal"}
+                          </span>
+                        )}
+                        <span
+                          className="problem-row-summary"
+                          id={`problem-summary-${problem.id}`}
+                        >
+                          {problem.description}
                         </span>
-                      )}
-                      <p
-                        className="problem-row-summary"
-                        title={problem.description}
-                      >
-                        {problem.description}
-                      </p>
+                      </div>
                     </td>
                     <td>{problem.topic}</td>
                     <td>
@@ -427,11 +479,6 @@ function Tracker({
                     </td>
                     <td>
                       <div className="problem-row-actions">
-                        <ReadStudyNotes
-                          problemId={problem.id}
-                          title={problem.title}
-                          notes={studyNotes.get(problem.id) ?? []}
-                        />
                         <button
                           aria-label={`${preference?.bookmarked ? "Remove bookmark for" : "Bookmark"} ${problem.title}`}
                           aria-pressed={preference?.bookmarked ?? false}
@@ -468,6 +515,11 @@ function Tracker({
                             <ExternalLink size={15} />
                           </a>
                         )}
+                        <ReadStudyNotes
+                          problemId={problem.id}
+                          title={problem.title}
+                          notes={studyNotes.get(problem.id) ?? []}
+                        />
                       </div>
                     </td>
                   </tr>
@@ -560,9 +612,10 @@ function Tracker({
           problem={openProblem}
           workspace={workspace}
           today={today}
-          onClose={() => {
-            setOpenId(null);
-            if (selectedId) router.replace("/problems", { scroll: false });
+          onClose={closeProblem}
+          onNoteSaved={() => {
+            onNoteSaved(openProblem.title);
+            closeProblem();
           }}
         />
       )}

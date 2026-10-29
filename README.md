@@ -62,6 +62,8 @@ The public homepage pairs an editorial hero with optimized screenshots of the re
 
 Phase 02 adds `/problems`: search across original titles/topics/summaries, combined topic/difficulty/status/bookmark filters, sorting and pagination, solved/attempted/not-started progress, bookmarks, private notes, and accessible problem details. The uploaded JSON supplies 370 entries across 22 topics; all 26 legacy IDs and direct reference links survive. The 344 new entries have source-topic references only, with no guessed practice URLs. Original question variants and source difficulty labels are preserved. See `data-imports/phase-02/VALIDATION.md` for limitations and state compatibility.
 
+Click a question's title or description to open details. Successfully saving Personal notes returns to the library with a saved confirmation (storage failures keep the draft open). Read study notes is the rightmost action when Markdown documents are linked. Problems-specific text is enlarged without changing dashboard typography, and the personal-question topic picker can always reopen all existing topics or accept a new one.
+
 Run `node scripts/validate-grindboard-catalog.mjs` for row counts, topic totals, legacy ID coverage and exact CSV/JSON parity. Existing workspace data loads without reseeding or changing saved events, settings, or reviews. Quick notes, attempted state and bookmarks use an additive, default-empty `problemPreferences` field in the existing v1 schema. Dashboard solved/streak/goal calculations remain event-derived; total tracked problems and topic denominators expand to match the catalog. The topic card scrolls internally to show all 22 topics without stretching the dashboard.
 
 ## Phase 02.2 Markdown notes and Focus Reader

@@ -40,7 +40,7 @@ test("370-entry library supports combined filters, sorting, pagination, and empt
   await page
     .getByRole("combobox", { name: "Sort problems" })
     .selectOption("title");
-  const titles = await page.locator(".problem-title-button").allTextContents();
+  const titles = await page.locator(".problem-row-title").allTextContents();
   expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
 });
 
@@ -80,7 +80,16 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
     .getByRole("textbox", { name: "Personal notes" })
     .fill("Use three rolling values. My private notes.");
   await dialog.getByRole("button", { name: "Save note" }).click();
-  await expect(dialog.getByRole("status")).toContainText("Note updated");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".problem-save-feedback")).toContainText(
+    "Personal notes saved",
+  );
+  await page
+    .getByRole("button", {
+      name: "Notes for N-th Tribonacci Number",
+      exact: true,
+    })
+    .click();
   await dialog
     .getByRole("combobox", { name: "Progress status" })
     .selectOption("solved");
