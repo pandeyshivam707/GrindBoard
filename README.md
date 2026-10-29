@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` on your development machine. `/` is the minimal landing page; `/dashboard` opens the workspace. The dev server binds to `0.0.0.0`. Set `PORT` if 3000 is in use.
+Open `http://localhost:3000` on your development machine. `/` is the public product homepage; `/dashboard` opens the workspace. The dev server binds to `0.0.0.0`. Set `PORT` if 3000 is in use.
 
 On Windows, install Node.js LTS, then use the same commands in PowerShell or Windows Terminal. No WSL or global framework installation is needed. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run dev` rather than changing machine execution policy.
 
@@ -51,6 +51,12 @@ TZ=America/New_York npm test
 - Isolated fresh/demo workspaces, local name and goal settings, and explicitly confirmed reset.
 - Nine honest placeholder modules and a minimal landing skeleton. No fake authentication, social activity, or unsupported retention claims.
 - Strict TypeScript, Tailwind theme tokens, Lucide icons, accessible Radix/shadcn-style primitives, and locally bundled Inter (no Google Fonts build requests).
+
+## Phase 01.5 public homepage
+
+The public homepage pairs an editorial hero with optimized screenshots of the real Demo Workspace, three capability sections, a three-step workflow, accessible responsive navigation, and clear browser-local persistence information. The dashboard and its state/calculations remain unchanged. Landing styles live in `src/styles/landing.css`, loaded by the public page with page-specific selectors.
+
+`public/images/README.md` documents the captured sample date and regeneration command. `scripts/capture-landing-preview.mjs` uses an isolated Playwright context and the existing Next.js image encoder to create lossless WebP previews, without introducing dependencies or changing personal workspace data. Homepage examples use the existing catalog and tested demo calculations. Run the focused homepage checks with `npm run test:e2e -- tests/e2e/landing.spec.ts`; the full existing dashboard suite remains required.
 
 ## Structure
 
