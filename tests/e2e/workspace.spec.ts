@@ -27,8 +27,8 @@ test("all routes navigate, highlight the active link, and load without browser e
   });
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Get better/ })).toBeVisible();
-  await page.getByRole("link", { name: "Start your journey" }).click();
+  await expect(page.getByRole("heading", { name: "Less planning. More progress." })).toBeVisible();
+  await page.getByRole("navigation", { name: "Public navigation" }).getByRole("link", { name: "Open Workspace" }).click();
   const routes = [
     "Problems",
     "Roadmap",
