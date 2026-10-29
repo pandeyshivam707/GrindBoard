@@ -1,0 +1,166 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Plus, Save } from "lucide-react";
+import { Dialog } from "@/components/ui/dialog";
+import { PROBLEMS, PROBLEM_BY_ID } from "@/data/problems";
+import { useWorkspace } from "@/hooks/use-workspace";
+import { localDateKey } from "@/lib/calculations/dates";
+import type { StudyTask, TaskCategory } from "@/types/workspace";
+
+export function TaskDialog({
+  task,
+  onClose,
+}: {
+  task: StudyTask | null;
+  onClose: () => void;
+}) {
+  const { dispatch } = useWorkspace();
+  const [title, setTitle] = useState(task?.title ?? "");
+  const [category, setCategory] = useState<TaskCategory>(
+    task?.category ?? "DSA",
+  );
+  const [problemId, setProblemId] = useState(task?.problemId ?? "");
+  const [url, setUrl] = useState(task?.url ?? "");
+  const [error, setError] = useState("");
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!title.trim()) {
+      setError("Give your task a short name.");
+      return;
+    }
+    if (url) {
+      try {
+        if (!["https:", "http:"].includes(new URL(url).protocol))
+          throw new Error();
+      } catch {
+        setError("Use a complete https:// or http:// practice URL.");
+        return;
+      }
+    }
+    dispatch({
+      type: "save-task",
+      id: task?.id ?? crypto.randomUUID(),
+      date: localDateKey(),
+      task: {
+        title: title.trim(),
+        category,
+        problemId: category === "DSA" && problemId ? problemId : null,
+        url: url.trim(),
+      },
+    });
+    onClose();
+  };
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title={task ? "Edit your task" : "One small step for today"}
+      description="A focused task is a good place to start. Make it something you can finish."
+    >
+      <form className="form-stack" onSubmit={submit}>
+        <div className="form-field">
+          <label htmlFor="task-name">Task name</label>
+          <input
+            id="task-name"
+            autoFocus
+            required
+            maxLength={120}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            placeholder="e.g. Practice binary search"
+          />
+        </div>
+        <div className="form-field">
+          <label htmlFor="task-category">Category</label>
+          <select
+            id="task-category"
+            value={category}
+            onChange={(event) => {
+              setCategory(event.target.value as TaskCategory);
+              setProblemId("");
+            }}
+          >
+            {(
+              [
+                "DSA",
+                "Core CS",
+                "Aptitude",
+                "Communication",
+                "General study",
+              ] as const
+            ).map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+          </select>
+        </div>
+        {category === "DSA" && (
+          <div className="form-field">
+            <label htmlFor="task-problem">
+              Link a catalog problem{" "}
+              <span className="optional">(optional)</span>
+            </label>
+            <select
+              id="task-problem"
+              aria-describedby="task-problem-help"
+              value={problemId}
+              onChange={(event) => {
+                const id = event.target.value;
+                setProblemId(id);
+                const problem = PROBLEM_BY_ID[id];
+                if (problem) {
+                  setTitle(problem.title);
+                  setUrl(problem.url);
+                }
+              }}
+            >
+              <option value="">Custom DSA study task</option>
+              {PROBLEMS.map((problem) => (
+                <option key={problem.id} value={problem.id}>
+                  {problem.title} · {problem.difficulty}
+                </option>
+              ))}
+            </select>
+            <small id="task-problem-help">
+              Only tasks linked to a catalog problem update the DSA solved
+              count. All completed tasks count as study activity.
+            </small>
+          </div>
+        )}
+        <div className="form-field">
+          <label htmlFor="task-url">
+            Practice link <span className="optional">(optional)</span>
+          </label>
+          <input
+            id="task-url"
+            type="url"
+            maxLength={2048}
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+            placeholder="https://…"
+          />
+        </div>
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+        <div className="dialog-actions">
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={onClose}
+          >
+            Cancel
+          </button>
+          <button className="button button-dark" type="submit">
+            {task ? <Save size={16} /> : <Plus size={16} />}
+            {task ? "Save changes" : "Add task"}
+          </button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
