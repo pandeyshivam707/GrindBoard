@@ -1,2 +1,109 @@
-# GrindBoard
-A plaform for interview preparation and grinding
+# Grindboard
+
+A focused interview-preparation workspace for engineering students. Practice DSA, build a study habit, and remember what you learn. Phase 01 follows the supplied approved design and implements a functional dashboard with consistent local data.
+
+## Setup
+
+Requires Node.js 22+ (Node 24 tested), npm, and a modern browser. No database, login, API keys, or hosting provider is required.
+
+```sh
+git clone https://github.com/pandeyshivam707/GrindBoard.git
+cd GrindBoard
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000` on your development machine. `/` is the minimal landing page; `/dashboard` opens the workspace. The dev server binds to `0.0.0.0`. Set `PORT` if 3000 is in use.
+
+On Windows, install Node.js LTS, then use the same commands in PowerShell or Windows Terminal. No WSL or global framework installation is needed. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run dev` rather than changing machine execution policy.
+
+## Verification
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+For browser checks, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. The suite starts a dev server automatically or reuses port 3000 outside CI. It exercises navigation, tasks, persistence, workspaces, settings/reset, revisions, keyboard search, mobile behavior, accessibility, and overflow at 1600/1440/1280/768/390px. Captures are saved in `.cache/screenshots/`; failed traces are in `test-results/`.
+
+If system Chromium is already installed in a managed cloud environment:
+
+```sh
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run test:e2e
+```
+
+Normally use Playwright's installed browser. PowerShell also supports an explicit browser path: `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE = 'C:\path\to\chrome.exe'` followed by `npm run test:e2e`.
+
+Calendar tests can be rerun under other time zones on Unix:
+
+```sh
+TZ=Asia/Kolkata npm test
+TZ=America/New_York npm test
+```
+
+## Phase 01 functionality
+
+- Shared responsive shell, all grouped navigation routes, persisted desktop collapse, accessible mobile drawer, breadcrumbs, local date, and workspace menu.
+- Ctrl/Cmd+K search for pages, dashboard sections, and 26 curated DSA problems with real LeetCode URLs. A searched problem can be opened externally while the library remains a placeholder.
+- Complete dashboard: unique solves, streaks, due/overdue reviews, weekly goals, task CRUD/completion/undo, responsive activity calendar, six topic progress bars, and review recording.
+- Isolated fresh/demo workspaces, local name and goal settings, and explicitly confirmed reset.
+- Nine honest placeholder modules and a minimal landing skeleton. No fake authentication, social activity, or unsupported retention claims.
+- Strict TypeScript, Tailwind theme tokens, Lucide icons, accessible Radix/shadcn-style primitives, and locally bundled Inter (no Google Fonts build requests).
+
+## Structure
+
+```text
+design-references/          Original approved PNGs and HTML/CSS; never runtime code
+public/                    Original vector brand icon
+src/
+  app/                     Landing, workspace route group, metadata, 404
+    (workspace)/
+      dashboard/           Complete dashboard
+      settings/            Real Phase 01 settings
+      [module]/            Registered future-module placeholders
+  components/
+    layout/                Shared shell, sidebar, topbar, search, branding
+    dashboard/             Tasks, activity, topics, and revisions
+    settings/              Preferences and confirmed reset
+    ui/                    Small accessible primitives
+  data/                    Navigation, problem catalog, workspace seeds
+  features/workspace/      Typed actions, pure reducers, external store
+  hooks/                   Hydration-safe state and local clock
+  lib/calculations/        Dates, statistics, streaks, and revision intervals
+  lib/storage/             Versioned schema, recovery, replaceable repository
+  lib/utils/               Safe practice URLs
+  styles/                  Reference-derived tokens and responsive CSS
+  types/                   Shared domain model
+tests/e2e/                 Browser functional, visual, and accessibility checks
+AGENTS.md                  Durable project conventions for future sessions
+```
+
+## Persistence and calculation rules
+
+`grindboard:workspace:v1` holds both isolated workspaces, the selected mode, and sidebar preference in this browser's localStorage. Schema validation rejects malformed data. An unreadable original is preserved in `grindboard:recovery:v1` before replacement; existing recovery copies are never overwritten. Storage failures show a warning and retain changes in memory.
+
+The demo opens initially for exploration and is explicitly labeled. Switch to **Fresh workspace** in a workspace menu or Settings to start personal preparation at zero. Relative demo dates are generated once at creation, persisted across refreshes, and regenerated only on explicit demo reset.
+
+One completed task creates one stable dated event. A catalog-linked DSA task records a solve; general and unlinked DSA tasks count only as study activity. Solved counts and topic progress deduplicate problem IDs. Weekly goals count unique problems **first solved** that week; repeats do not inflate them. Undo retracts that action; re-completion records one event on its new local date. Deleting a completed checklist entry preserves its recorded history—undo first if completion was a mistake.
+
+Dates follow the device's local calendar, with Monday as week start. Opening the app never creates activity. Streaks ending yesterday remain current until today ends. Calendar arithmetic handles DST, leap days, and year boundaries. The heatmap displays up to 33 complete weeks, reducing to 26/18/13 weeks when needed for readable cells. Future days are muted. Hover, focus, or tap a day for counts and a breakdown.
+
+The first solve schedules a review in **1 day**. Completed due reviews advance to **3, 7, 14, 30 days**, then repeat 30 days. Next dates use the actual review day, even when overdue. Only one review per problem per local day is accepted. Dashboard review controls work while the full Revision page remains a placeholder. This is a documented scheduling rule, not a scientifically measured retention model.
+
+## Self-hosting considerations
+
+```sh
+npm ci
+npm run build
+npm run start
+```
+
+Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output for future packaging or containers. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. No Vercel services are used. Optional environment settings are in `.env.example`. Production deployment is intentionally not configured in this phase.
+
+Progress is local to the current browser/device. It does not sync across devices or survive clearing browser data. Accounts, a database, and backend APIs are not part of Phase 01.
+
+## Future work
+
+Phase 02 will implement Problems in a separate focused request. Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, notes, friends, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.

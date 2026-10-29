@@ -1,0 +1,225 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Check, HardDrive, RotateCcw, Save } from "lucide-react";
+import { Dialog } from "@/components/ui/dialog";
+import { useWorkspace } from "@/hooks/use-workspace";
+import { localDateKey } from "@/lib/calculations/dates";
+import type { Workspace, WorkspaceMode } from "@/types/workspace";
+
+function SettingsForm({ workspace }: { workspace: Workspace }) {
+  const { dispatch } = useWorkspace();
+  const [name, setName] = useState(workspace.displayName);
+  const [goal, setGoal] = useState(String(workspace.weeklyGoal));
+  const [saved, setSaved] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [error, setError] = useState("");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const weeklyGoal = Number(goal);
+    if (!Number.isInteger(weeklyGoal) || weeklyGoal < 1 || weeklyGoal > 100) {
+      setError("Choose a whole number from 1 to 100.");
+      return;
+    }
+    dispatch({ type: "settings", displayName: name, weeklyGoal });
+    setSaved(true);
+    setError("");
+  };
+  return (
+    <div className="settings-grid">
+      <section className="panel settings-panel">
+        <div className="panel-head">
+          <div>
+            <h2>A workspace that feels like you</h2>
+            <p>These settings apply only to your {workspace.mode} workspace.</p>
+          </div>
+        </div>
+        <form
+          className="form-stack settings-form"
+          onSubmit={submit}
+          onChange={() => setSaved(false)}
+        >
+          <label>
+            Display name
+            <input
+              value={name}
+              maxLength={40}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="What should we call you?"
+            />
+            <small>
+              Optional. Leave blank for a neutral greeting. This is not an
+              account or profile.
+            </small>
+          </label>
+          <label id="weekly-goal">
+            Weekly problem goal
+            <input
+              type="number"
+              required
+              min={1}
+              max={100}
+              step={1}
+              value={goal}
+              onChange={(event) => setGoal(event.target.value)}
+            />
+            <small>
+              Unique problems first solved from Monday through Sunday. Choose a
+              sustainable target.
+            </small>
+          </label>
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="settings-save">
+            <button className="button button-dark" type="submit">
+              <Save size={16} />
+              Save preferences
+            </button>
+            <span role="status">
+              {saved && (
+                <>
+                  <Check size={15} /> Preferences applied
+                </>
+              )}
+            </span>
+          </div>
+        </form>
+      </section>
+      <div className="settings-side">
+        <section className="panel settings-panel">
+          <div className="panel-head">
+            <div>
+              <h2>Choose your workspace</h2>
+              <p>Separate data. A fresh start whenever you need.</p>
+            </div>
+          </div>
+          <div className="workspace-options">
+            {(["fresh", "demo"] as const).map((mode) => (
+              <button
+                key={mode}
+                aria-pressed={workspace.mode === mode}
+                className={`workspace-option ${workspace.mode === mode ? "active" : ""}`}
+                onClick={() =>
+                  dispatch({
+                    type: "switch-workspace",
+                    mode: mode as WorkspaceMode,
+                  })
+                }
+              >
+                <span>
+                  <b>
+                    {mode === "fresh" ? "Fresh workspace" : "Demo workspace"}
+                  </b>
+                  <small>
+                    {mode === "fresh"
+                      ? "Your real preparation. Starts at zero."
+                      : "Explore with sample tasks and history."}
+                  </small>
+                </span>
+                {workspace.mode === mode && <Check size={18} />}
+              </button>
+            ))}
+          </div>
+        </section>
+        <div className="local-note">
+          <HardDrive size={20} />
+          <div>
+            <b>Local, by design. For now.</b>
+            <p>
+              Progress stays in this browser on this device. Clearing browser
+              data removes it. Accounts and cloud sync are planned for a later
+              phase.
+            </p>
+          </div>
+        </div>
+      </div>
+      <section className="panel reset-panel">
+        <div>
+          <h2>Reset this workspace</h2>
+          <p>
+            {workspace.mode === "demo"
+              ? "Restore sample tasks and regenerate demo dates relative to today."
+              : "Remove this workspace’s tasks, study history, reviews, name, and goal."}{" "}
+            Your other workspace stays intact.
+          </p>
+        </div>
+        <button
+          className="button button-danger-outline"
+          onClick={() => setResetOpen(true)}
+        >
+          <RotateCcw size={15} />
+          Reset {workspace.mode} workspace
+        </button>
+      </section>
+      <Dialog
+        open={resetOpen}
+        onOpenChange={setResetOpen}
+        title={`Reset ${workspace.mode} workspace?`}
+        description={
+          workspace.mode === "fresh"
+            ? "This removes your personal tasks, progress, revision history, and settings from this browser. This cannot be undone."
+            : "This replaces your demo data and preferences with the original sample workspace, using today’s local date."
+        }
+      >
+        <p className="reset-description">
+          Your {workspace.mode === "fresh" ? "demo" : "fresh"} workspace will
+          not be affected.
+        </p>
+        <div className="dialog-actions">
+          <button
+            className="button button-outline"
+            onClick={() => setResetOpen(false)}
+          >
+            Keep my workspace
+          </button>
+          <button
+            className="button button-danger"
+            onClick={() => {
+              dispatch({
+                type: "reset-workspace",
+                mode: workspace.mode,
+                date: localDateKey(),
+              });
+              setName("");
+              setGoal("15");
+              setSaved(false);
+              setResetOpen(false);
+            }}
+          >
+            Yes, reset {workspace.mode} workspace
+          </button>
+        </div>
+      </Dialog>
+    </div>
+  );
+}
+
+export function SettingsPage() {
+  const { workspace } = useWorkspace();
+  if (!workspace) return null;
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <div className="eyebrow">
+            <span className="eyebrow-dot" />
+            Your space, your pace
+          </div>
+          <h1>
+            Make it <em>your own.</em>
+          </h1>
+          <p>A few thoughtful preferences for your daily preparation.</p>
+        </div>
+        <span className="subtle-chip">
+          {workspace.mode === "demo"
+            ? "Demo workspace · sample data"
+            : "Fresh workspace · personal data"}
+        </span>
+      </div>
+      <SettingsForm key={workspace.mode} workspace={workspace} />
+    </>
+  );
+}
