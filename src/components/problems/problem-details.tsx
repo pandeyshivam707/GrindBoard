@@ -4,6 +4,7 @@ import { Bookmark, ExternalLink, Save } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { problemStatus } from "@/features/problems/selectors";
+import { ProblemStudyNotes } from "@/components/notes/problem-study-notes";
 import type {
   DateKey,
   Problem,
@@ -64,14 +65,6 @@ export function ProblemDetails({
         ) : (
           <p>No verified direct practice link is available for this entry.</p>
         )}
-        <a
-          href={problem.sourceTopicUrl}
-          className="button button-outline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Source topic <ExternalLink size={14} />
-        </a>
       </div>
       <div className="problem-detail-controls">
         <label htmlFor="detail-status">Progress status</label>
@@ -144,6 +137,7 @@ export function ProblemDetails({
           </button>
         </div>
       </form>
+      <ProblemStudyNotes problemId={problem.id} mode={workspace.mode} />
     </Dialog>
   );
 }

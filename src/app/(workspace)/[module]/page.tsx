@@ -3,7 +3,8 @@ import { PAGES } from "@/data/navigation";
 import { Placeholder } from "@/components/layout/placeholder";
 
 const modules = PAGES.filter(
-  (page) => !["/dashboard", "/settings", "/problems"].includes(page.href),
+  (page) =>
+    !["/dashboard", "/settings", "/problems", "/notes"].includes(page.href),
 );
 
 export function generateStaticParams() {

@@ -5,6 +5,8 @@ import { Check, HardDrive, RotateCcw, Save } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { localDateKey } from "@/lib/calculations/dates";
+import { notesStores } from "@/features/notes/store";
+import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { Workspace, WorkspaceMode } from "@/types/workspace";
 
 function SettingsForm({ workspace }: { workspace: Workspace }) {
@@ -13,6 +15,8 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
   const [goal, setGoal] = useState(String(workspace.weeklyGoal));
   const [saved, setSaved] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState("");
   const [error, setError] = useState("");
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -143,12 +147,16 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
             {workspace.mode === "demo"
               ? "Restore sample tasks and regenerate demo dates relative to today."
               : "Remove this workspace’s tasks, study history, reviews, name, and goal."}{" "}
-            Your other workspace stays intact.
+            Its Markdown documents will also be deleted. Your other workspace
+            stays intact.
           </p>
         </div>
         <button
           className="button button-danger-outline"
-          onClick={() => setResetOpen(true)}
+          onClick={() => {
+            setResetError("");
+            setResetOpen(true);
+          }}
         >
           <RotateCcw size={15} />
           Reset {workspace.mode} workspace
@@ -156,7 +164,9 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
       </section>
       <Dialog
         open={resetOpen}
-        onOpenChange={setResetOpen}
+        onOpenChange={(open) => {
+          if (!resetting) setResetOpen(open);
+        }}
         title={`Reset ${workspace.mode} workspace?`}
         description={
           workspace.mode === "fresh"
@@ -166,18 +176,38 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
       >
         <p className="reset-description">
           Your {workspace.mode === "fresh" ? "demo" : "fresh"} workspace will
-          not be affected.
+          not be affected. Markdown documents in this workspace will be
+          permanently deleted.
         </p>
+        {resetError && (
+          <p className="form-error" role="alert">
+            {resetError}
+          </p>
+        )}
         <div className="dialog-actions">
           <button
             className="button button-outline"
+            disabled={resetting}
             onClick={() => setResetOpen(false)}
           >
             Keep my workspace
           </button>
           <button
             className="button button-danger"
-            onClick={() => {
+            disabled={resetting}
+            onClick={async () => {
+              setResetting(true);
+              setResetError("");
+              try {
+                // Do not reset progress when the confirmed note deletion fails.
+                await notesStores[workspace.mode].clear();
+              } catch (failure) {
+                setResetError(
+                  `Workspace was not reset. ${noteStorageMessage(failure)}`,
+                );
+                setResetting(false);
+                return;
+              }
               dispatch({
                 type: "reset-workspace",
                 mode: workspace.mode,
@@ -187,9 +217,12 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
               setGoal("15");
               setSaved(false);
               setResetOpen(false);
+              setResetting(false);
             }}
           >
-            Yes, reset {workspace.mode} workspace
+            {resetting
+              ? "Resetting…"
+              : `Yes, reset ${workspace.mode} workspace`}
           </button>
         </div>
       </Dialog>

@@ -427,23 +427,21 @@ function Tracker({
       <details className="problem-attribution">
         <summary>About this question catalog and its links</summary>
         <p>
-          Question catalog researched from public topic indexes at{" "}
-          <a
-            href="https://dsatracker.tech"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            dsatracker.tech
-          </a>{" "}
-          and standard DSA resources; short summaries supplied independently.
-          Unaffiliated with the listed platforms.
+          This question bank brings together commonly practiced DSA problems
+          from preparation resources including Striver A2Z, Love Babbar 450, and
+          Apna College. The initial consolidated topic index was assembled with
+          reference to DSA Tracker. Grindboard provides concise, independently
+          written summaries and personal tracking features, rather than
+          reproducing full official problem statements. Unaffiliated with the
+          listed platforms and resources.
         </p>
         <p>
-          Source topic links are category references, not verified direct
-          practice pages. {PROBLEMS.filter((problem) => !problem.url).length}{" "}
-          entries have no verified direct practice URL. Difficulties follow the
-          supplied index. Separately indexed variants, including the two inorder
-          traversal entries, are retained.
+          {PROBLEMS.filter((problem) => !problem.url).length} entries have no
+          direct practice URL. Existing Phase 01 practice links are retained,
+          not newly verified. Difficulties follow the supplied index and have
+          not been independently verified. Separately indexed variants,
+          including the two inorder traversal entries, are retained. Source
+          references are retained internally for auditing.
         </p>
       </details>
       {openProblem && (

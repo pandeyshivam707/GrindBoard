@@ -58,11 +58,29 @@ The public homepage pairs an editorial hero with optimized screenshots of the re
 
 `public/images/README.md` documents the captured sample date and regeneration command. `scripts/capture-landing-preview.mjs` uses an isolated Playwright context and the existing Next.js image encoder to create lossless WebP previews, without introducing dependencies or changing personal workspace data. Homepage examples use the existing catalog and tested demo calculations. Run the focused homepage checks with `npm run test:e2e -- tests/e2e/landing.spec.ts`; the full existing dashboard suite remains required.
 
-## Structure
+## Phase 02 Problems Tracker
 
 Phase 02 adds `/problems`: search across original titles/topics/summaries, combined topic/difficulty/status/bookmark filters, sorting and pagination, solved/attempted/not-started progress, bookmarks, private notes, and accessible problem details. The uploaded JSON supplies 370 entries across 22 topics; all 26 legacy IDs and direct reference links survive. The 344 new entries have source-topic references only, with no guessed practice URLs. Original question variants and source difficulty labels are preserved. See `data-imports/phase-02/VALIDATION.md` for limitations and state compatibility.
 
-Run `node scripts/validate-grindboard-catalog.mjs` for row counts, topic totals, legacy ID coverage and exact CSV/JSON parity. Existing workspace data loads without reseeding or changing saved events, settings, or reviews. Notes, attempted state and bookmarks use an additive, default-empty `problemPreferences` field in the existing v1 schema. Dashboard solved/streak/goal calculations remain event-derived; total tracked problems and topic denominators expand to match the catalog. The topic card scrolls internally to show all 22 topics without stretching the dashboard.
+Run `node scripts/validate-grindboard-catalog.mjs` for row counts, topic totals, legacy ID coverage and exact CSV/JSON parity. Existing workspace data loads without reseeding or changing saved events, settings, or reviews. Quick notes, attempted state and bookmarks use an additive, default-empty `problemPreferences` field in the existing v1 schema. Dashboard solved/streak/goal calculations remain event-derived; total tracked problems and topic denominators expand to match the catalog. The topic card scrolls internally to show all 22 topics without stretching the dashboard.
+
+## Phase 02.2 Markdown notes and Focus Reader
+
+- From a problem's details, use **Study notes → Import Markdown**. Pick a UTF-8 `.md` or `.markdown` file, check the preview, edit the title or linked problems, then choose **Import note**. Cancel makes no storage change. Same-filename imports get separate UUIDs, never overwrite each other.
+- **Create Markdown note** in a problem or **Create Note** in `/notes` opens a source editor with a Preview toggle. Save explicitly; successful save/import messages appear only after storage commits. Existing plain-text **Personal notes** remain separate and unchanged.
+- `/notes` is a searchable, sortable library. A document can link to multiple existing problems or remain general. Edit links in the editor; unlink from a problem with confirmation without deleting the document. Library deletion asks for confirmation and never changes solve history.
+- **Open in Focus Mode** opens `/notes/[noteId]`, outside the sidebar/topbar shell. It supports headings, lists/checklists, quotes, tables, math, syntax-highlighted code with copy controls, an optional heading outline, refresh, print, and safe return navigation. Edit or download Markdown from its minimal toolbar.
+- **Download** exports the current editable Markdown string, not HTML, without adding metadata or changing line endings. Imported filenames are sanitized for `.md` downloads.
+
+Documents are stored in browser-local IndexedDB, isolated by Fresh/Demo, not in the existing progress localStorage payload. Notes include original Markdown, filename, timestamps and linked IDs; the versioned repository can enumerate them for a future complete workspace backup. No full workspace backup/restore, cloud sync, or Phase 02.1 link verification is implemented. **Download individual notes to keep copies.** Browser-data clearing removes local documents and progress.
+
+Limits: 512 KiB UTF-8 text per note; no binary/empty files. Raw HTML/JSX is not rendered or executed. Unsafe links are blocked; all images are omitted (relative image assets are not imported, remote images are not fetched). Common programming languages are highlighted; unknown languages remain plain code. Math uses KaTeX's supported syntax with untrusted commands disabled. Storage/quota failures leave drafts open with an error, not a saved confirmation. Corrupt records are retained and reported, not silently reset.
+
+Catalog provenance is now subtle text in the collapsible About section; source-topic navigation is removed. All 370 IDs and original short summaries remain intact, along with existing practice links; no new URL research or difficulty verification was done.
+
+See [Markdown notes architecture and file map](docs/markdown-notes.md). Run the focused checks with `npm run test:e2e -- tests/e2e/notes.spec.ts`; the full existing suite remains required.
+
+## Structure
 
 ```text
 design-references/          Original approved PNGs and HTML/CSS; never runtime code
@@ -72,17 +90,21 @@ src/
     (workspace)/
       dashboard/           Complete dashboard
       settings/            Real Phase 01 settings
+      notes/               Markdown Notes Library
       [module]/            Registered future-module placeholders
+    (reader)/notes/[noteId]/ Full-page Focus Reader, no workspace shell
   components/
     layout/                Shared shell, sidebar, topbar, search, branding
     dashboard/             Tasks, activity, topics, and revisions
-    settings/              Preferences and confirmed reset
+    settings/              Preferences and confirmed workspace/document reset
+    notes/                 Library, safe Markdown, editor, reader and attached notes
     ui/                    Small accessible primitives
   data/                    Navigation, problem catalog, workspace seeds
   features/workspace/      Typed actions, pure reducers, external store
+  features/notes/          Document validation, outlines, download, async stores
   hooks/                   Hydration-safe state and local clock
   lib/calculations/        Dates, statistics, streaks, and revision intervals
-  lib/storage/             Versioned schema, recovery, replaceable repository
+  lib/storage/             Progress repository and separate IndexedDB document repository
   lib/utils/               Safe practice URLs
   styles/                  Reference-derived tokens and responsive CSS
   types/                   Shared domain model
@@ -116,4 +138,4 @@ Progress is local to the current browser/device. It does not sync across devices
 
 ## Future work
 
-Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, standalone notes, friends, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
+Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, friends, complete workspace backup, direct practice-link verification, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.

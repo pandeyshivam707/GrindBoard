@@ -73,11 +73,8 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
   await expect(
     dialog.getByRole("link", { name: "Practice on LeetCode" }),
   ).toHaveCount(0);
-  await expect(
-    dialog.getByRole("link", { name: "Source topic" }),
-  ).toHaveAttribute(
-    "href",
-    "https://dsatracker.tech/topic/dynamic-programming",
+  await expect(dialog.getByRole("link", { name: "Source topic" })).toHaveCount(
+    0,
   );
   await dialog
     .getByRole("textbox", { name: "Personal notes" })

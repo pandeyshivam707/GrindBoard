@@ -42,7 +42,6 @@ test("all routes navigate, highlight the active link, and load without browser e
     "Aptitude",
     "Communication",
     "Friends",
-    "Notes",
   ];
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   const problemsLink = nav.getByRole("link", { name: "Problems", exact: true });
@@ -54,6 +53,13 @@ test("all routes navigate, highlight the active link, and load without browser e
   await expect(
     page.getByRole("heading", { name: "Problem library 370" }),
   ).toBeVisible();
+  await nav.getByRole("link", { name: "Notes", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your knowledge, organized." }),
+  ).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "Notes", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
   for (const label of routes) {
     const link = nav.getByRole("link", { name: label, exact: true });
     await link.click();
