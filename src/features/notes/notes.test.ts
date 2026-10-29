@@ -8,7 +8,6 @@ import {
   newNote,
   noteSchema,
   readMarkdownFile,
-  safeMarkdownFilename,
 } from "./model";
 import { markdownOutline, safeMarkdownUrl } from "./markdown";
 import {
@@ -76,19 +75,18 @@ describe("Markdown file boundaries and original source", () => {
       "too large",
     );
   });
-  it("uses safe Markdown filenames without altering Markdown content", () => {
-    expect(
-      safeMarkdownFilename({ title: "../../CON", originalFilename: null }),
-    ).toBe("-..-CON.md");
-    expect(safeMarkdownFilename({ title: "CON", originalFilename: null })).toBe(
-      "study-note.md",
+  it("retains original filenames and editable text when a note title changes", async () => {
+    const markdown = "# Original\r\n\n**Keep** the source.\r\n";
+    const imported = await readMarkdownFile(
+      new File([markdown], "source.markdown"),
     );
-    expect(
-      safeMarkdownFilename({
-        title: "Changed title",
-        originalFilename: "source.markdown",
-      }),
-    ).toBe("source.md");
+    const renamed = {
+      ...newNote("fresh"),
+      ...imported,
+      title: "Changed title",
+    };
+    expect(renamed.markdown).toBe(markdown);
+    expect(renamed.originalFilename).toBe("source.markdown");
   });
   it("validates note identity, links, workspace, timestamps, and content", () => {
     const original = note();

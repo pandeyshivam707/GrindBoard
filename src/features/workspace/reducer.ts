@@ -1,5 +1,6 @@
 import { createWorkspace } from "@/data/workspaces";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem } from "@/features/problems/catalog";
+import { customProblemReducer } from "@/features/problems/custom-reducer";
 import {
   advanceRevision,
   synchronizeRevisions,
@@ -15,9 +16,11 @@ import type {
   WorkspaceAction,
 } from "@/types/workspace";
 
-function taskEvent(task: StudyTask): StudyEvent {
+function taskEvent(task: StudyTask, workspace: Workspace): StudyEvent {
   const known =
-    task.category === "DSA" && task.problemId && PROBLEM_BY_ID[task.problemId];
+    task.category === "DSA" &&
+    task.problemId &&
+    getProblem(workspace, task.problemId);
   return {
     id: `task:${task.id}`,
     kind: known ? "solve" : "task",
@@ -32,6 +35,9 @@ export function workspaceReducer(
   action: WorkspaceAction,
 ): Workspace {
   switch (action.type) {
+    case "save-custom-problem":
+    case "archive-custom-problem":
+      return customProblemReducer(workspace, action);
     case "problem-status":
     case "problem-bookmark":
     case "problem-note":
@@ -44,7 +50,7 @@ export function workspaceReducer(
       if (!isPracticeUrl(input.url)) return workspace;
       if (
         input.problemId &&
-        (input.category !== "DSA" || !PROBLEM_BY_ID[input.problemId])
+        (input.category !== "DSA" || !getProblem(workspace, input.problemId))
       )
         return workspace;
       const task: StudyTask = {
@@ -61,7 +67,7 @@ export function workspaceReducer(
             ...workspace.events.filter(
               (event) => event.id !== `task:${task.id}`,
             ),
-            taskEvent(task),
+            taskEvent(task, workspace),
           ]
         : workspace.events;
       return {
@@ -81,7 +87,8 @@ export function workspaceReducer(
       let events = workspace.events.filter(
         (event) => event.id !== `task:${task.id}`,
       );
-      if (nextTask.completedOn) events = [...events, taskEvent(nextTask)];
+      if (nextTask.completedOn)
+        events = [...events, taskEvent(nextTask, workspace)];
       return {
         ...workspace,
         tasks: workspace.tasks.map((item) =>
@@ -123,7 +130,9 @@ export function workspaceReducer(
             kind: "revision",
             date: action.date,
             problemId: action.problemId,
-            label: PROBLEM_BY_ID[action.problemId]?.title ?? "Problem review",
+            label:
+              getProblem(workspace, action.problemId)?.title ??
+              "Problem review",
           },
         ],
       };

@@ -147,8 +147,8 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
             {workspace.mode === "demo"
               ? "Restore sample tasks and regenerate demo dates relative to today."
               : "Remove this workspace’s tasks, study history, reviews, name, and goal."}{" "}
-            Its Markdown documents will also be deleted. Your other workspace
-            stays intact.
+            Its personal questions, bookmarks, quick notes and Markdown
+            documents will also be deleted. Your other workspace stays intact.
           </p>
         </div>
         <button
@@ -176,8 +176,8 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
       >
         <p className="reset-description">
           Your {workspace.mode === "fresh" ? "demo" : "fresh"} workspace will
-          not be affected. Markdown documents in this workspace will be
-          permanently deleted.
+          not be affected. Personal questions, bookmarks, quick notes and
+          Markdown documents in this workspace will be permanently deleted.
         </p>
         {resetError && (
           <p className="form-error" role="alert">

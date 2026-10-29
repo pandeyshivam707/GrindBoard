@@ -2,13 +2,16 @@ import { z } from "zod";
 import { PROBLEMS } from "@/data/problems";
 import { isDateKey } from "@/lib/calculations/dates";
 import { isPracticeUrl } from "@/lib/utils/urls";
+import {
+  customProblemSchema,
+  problemReferenceSchema,
+  MAX_CUSTOM_PROBLEMS,
+} from "@/features/problems/custom-model";
 import type { AppData } from "@/types/workspace";
 
 const ids = new Set(PROBLEMS.map((problem) => problem.id));
 const date = z.string().refine(isDateKey, "Invalid calendar date");
-const problemId = z
-  .string()
-  .refine((id) => ids.has(id), "Unknown catalog problem");
+const problemId = problemReferenceSchema;
 const category = z.enum([
   "DSA",
   "Core CS",
@@ -52,7 +55,11 @@ const workspace = z
     weeklyGoal: z.number().int().min(1).max(100),
     tasks: z.array(task).max(1000),
     events: z.array(event).max(100_000),
-    revisions: z.array(revision).max(PROBLEMS.length),
+    revisions: z.array(revision).max(PROBLEMS.length + MAX_CUSTOM_PROBLEMS),
+    customProblems: z
+      .array(customProblemSchema)
+      .max(MAX_CUSTOM_PROBLEMS)
+      .default([]),
     // Additive v1 upgrade: preserve old events and schedules, default only new preferences.
     problemPreferences: z
       .record(
@@ -66,6 +73,30 @@ const workspace = z
       .default({}),
   })
   .superRefine((value, context) => {
+    const known = new Set([
+      ...ids,
+      ...value.customProblems.map((problem) => problem.id),
+    ]);
+    const references = [
+      ...value.tasks.map((task) => task.problemId),
+      ...value.events.map((event) => event.problemId),
+      ...value.revisions.map((review) => review.problemId),
+      ...Object.keys(value.problemPreferences),
+    ];
+    if (references.some((id) => id !== null && !known.has(id)))
+      context.addIssue({
+        code: "custom",
+        message: "Unknown question in this workspace",
+      });
+    if (
+      new Set(value.customProblems.map((problem) => problem.id)).size !==
+      value.customProblems.length
+    )
+      context.addIssue({
+        code: "custom",
+        path: ["customProblems"],
+        message: "Duplicate personal question ID",
+      });
     for (const [field, keys] of [
       ["tasks", value.tasks.map((item) => item.id)],
       ["events", value.events.map((item) => item.id)],
@@ -93,7 +124,7 @@ const workspace = z
 
 export const appDataSchema: z.ZodType<AppData> = z
   .strictObject({
-    version: z.literal(1),
+    version: z.union([z.literal(1), z.literal(2)]),
     activeWorkspace: z.enum(["fresh", "demo"]),
     sidebarCollapsed: z.boolean(),
     workspaces: z.strictObject({ fresh: workspace, demo: workspace }),
@@ -102,7 +133,8 @@ export const appDataSchema: z.ZodType<AppData> = z
     (data) =>
       data.workspaces.fresh.mode === "fresh" &&
       data.workspaces.demo.mode === "demo",
-  );
+  )
+  .transform((data) => ({ ...data, version: 2 as const }));
 
 export function parseStoredData(raw: string): AppData | null {
   try {

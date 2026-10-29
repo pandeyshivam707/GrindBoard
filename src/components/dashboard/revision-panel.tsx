@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, ExternalLink, RefreshCcw } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem } from "@/features/problems/catalog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { relativeDueDate } from "@/lib/calculations/dates";
 import { advanceRevision } from "@/lib/calculations/revision";
@@ -26,7 +26,7 @@ export function RevisionPanel({
       a.problemId.localeCompare(b.problemId),
   );
   const due = records.filter((record) => record.nextReviewOn <= today).length;
-  const problem = review ? PROBLEM_BY_ID[review.problemId] : null;
+  const problem = review ? getProblem(workspace, review.problemId) : null;
   return (
     <section
       className="panel revision-panel"
@@ -42,7 +42,8 @@ export function RevisionPanel({
       </div>
       {records.length ? (
         records.slice(0, 3).map((record, index) => {
-          const problem = PROBLEM_BY_ID[record.problemId]!;
+          const problem = getProblem(workspace, record.problemId);
+          if (!problem) return null;
           const isDue = record.nextReviewOn <= today;
           return (
             <div className="review-item" key={record.problemId}>
@@ -117,14 +118,22 @@ export function RevisionPanel({
               ).toLowerCase()}
               . One review per problem per local day is recorded.
             </p>
-            <a
+            {problem.url && (
+              <a
+                className="link-label"
+                href={problem.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open practice problem <ExternalLink size={14} />
+              </a>
+            )}
+            <Link
+              href={`/problems?problem=${encodeURIComponent(problem.id)}`}
               className="link-label"
-              href={problem.url}
-              target="_blank"
-              rel="noopener noreferrer"
             >
-              Open practice problem <ExternalLink size={14} />
-            </a>
+              Open question and notes <ArrowRight size={14} />
+            </Link>
           </div>
           <div className="dialog-actions">
             <button

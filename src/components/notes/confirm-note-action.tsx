@@ -25,7 +25,7 @@ export function ConfirmNoteAction({
       description={
         problemId
           ? "The document stays in your Notes Library and remains linked to any other problems."
-          : `“${note.title}” will be permanently removed from this workspace. Download a copy first if needed. Problem progress and quick notes will not change.`
+          : `“${note.title}” will be permanently removed from this workspace. Copy any text you need before deleting. Problem progress and quick notes will not change.`
       }
     >
       {error && (

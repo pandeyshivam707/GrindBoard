@@ -1,4 +1,4 @@
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem } from "./catalog";
 import {
   firstSolveDates,
   synchronizeRevisions,
@@ -13,7 +13,7 @@ export function problemReducer(
   workspace: Workspace,
   action: Action,
 ): Workspace {
-  const problem = PROBLEM_BY_ID[action.problemId];
+  const problem = getProblem(workspace, action.problemId);
   if (!problem) return workspace;
   const old = workspace.problemPreferences[problem.id] ?? {
     attempted: false,

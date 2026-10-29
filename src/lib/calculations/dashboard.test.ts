@@ -22,6 +22,10 @@ describe("dashboard calculations", () => {
     expect(dashboardStats(createWorkspace("fresh", today), today)).toEqual({
       solved: 0,
       total: 370,
+      curatedSolved: 0,
+      curatedTotal: 370,
+      personalSolved: 0,
+      personalTotal: 0,
       weeklySolved: 0,
       weeklyGoal: 15,
       weeklyPercentage: 0,

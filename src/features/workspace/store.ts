@@ -26,12 +26,13 @@ export function createWorkspaceStore(repository: WorkspaceRepository) {
       };
     },
     dispatch: (action: AppAction) => {
-      if (!snapshot) return;
+      if (!snapshot) return false;
       const data = appReducer(snapshot.data, action);
-      if (data === snapshot.data) return;
+      if (data === snapshot.data) return false;
       const warning = repository.save(data);
       snapshot = { data, warning: warning ?? snapshot.warning };
       listeners.forEach((notify) => notify());
+      return true;
     },
   };
 }

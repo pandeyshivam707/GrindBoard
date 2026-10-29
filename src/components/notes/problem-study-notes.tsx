@@ -1,17 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  Download,
-  Link2Off,
-  Pencil,
-  Plus,
-  Upload,
-} from "lucide-react";
+import { ArrowUpRight, Link2Off, Pencil, Plus, Upload } from "lucide-react";
 import { useNotes } from "@/hooks/use-notes";
 import { useNoteComposer } from "@/hooks/use-note-composer";
-import { downloadMarkdown } from "@/features/notes/download";
 import { ConfirmNoteAction } from "./confirm-note-action";
 import { NotesFeedback } from "./notes-feedback";
 import type { MarkdownNote } from "@/types/notes";
@@ -80,13 +72,6 @@ export function ProblemStudyNotes({
                 onClick={() => composer.edit(note)}
               >
                 <Pencil size={15} />
-              </button>
-              <button
-                aria-label={`Download ${note.title}`}
-                title="Download Markdown"
-                onClick={() => downloadMarkdown(note)}
-              >
-                <Download size={15} />
               </button>
               <button
                 aria-label={`Unlink ${note.title}`}

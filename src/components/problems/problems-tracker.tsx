@@ -1,11 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
-  CodeXml,
+  Plus,
   ExternalLink,
   Search,
   StickyNote,
@@ -13,10 +13,21 @@ import {
 } from "lucide-react";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useLocalClock } from "@/hooks/use-local-clock";
-import { PROBLEMS, PROBLEM_BY_ID, TOPICS } from "@/data/problems";
+import { PROBLEMS } from "@/data/problems";
+import {
+  getProblem,
+  workspaceProblems,
+  workspaceTopics,
+  isCustomProblem,
+} from "@/features/problems/catalog";
+import { useNotes } from "@/hooks/use-notes";
+import { CustomProblemDialog } from "./custom-problem-dialog";
+import { ReadStudyNotes } from "./read-study-notes";
+import { indexStudyNotes } from "@/features/notes/selectors";
+import { ProblemsProgressBanner } from "./progress-banner";
 import {
   filterProblems,
-  problemStatus,
+  problemStatusLookup,
   type ProblemFilters,
 } from "@/features/problems/selectors";
 import { dashboardStats } from "@/lib/calculations/dashboard";
@@ -25,6 +36,7 @@ import "@/styles/problems.css";
 import type { Difficulty, ProblemStatus, Workspace } from "@/types/workspace";
 
 const INITIAL_FILTERS: ProblemFilters = {
+  origin: "all",
   query: "",
   topic: "",
   difficulty: "",
@@ -38,7 +50,7 @@ export function ProblemsTracker({ selectedId }: { selectedId?: string }) {
   const { today } = useLocalClock();
   return workspace && today ? (
     <Tracker
-      key={selectedId ?? "catalog"}
+      key={`${workspace.mode}:${selectedId ?? "catalog"}`}
       workspace={workspace}
       today={today}
       selectedId={selectedId}
@@ -58,8 +70,21 @@ function Tracker({
   const router = useRouter();
   const [filters, setFilters] = useState<ProblemFilters>(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
+  const [adding, setAdding] = useState(false);
+  const { snapshot: notesSnapshot } = useNotes(workspace.mode);
+  const studyNotes = useMemo(
+    () => indexStudyNotes(notesSnapshot?.notes ?? []),
+    [notesSnapshot?.notes],
+  );
+  const catalog = workspaceProblems(workspace);
+  const statusFor = problemStatusLookup(workspace, today);
+  const personal = workspace.customProblems.filter(
+    (problem) => !problem.archived,
+  );
+  const archived = workspace.customProblems.length - personal.length;
+  const topics = workspaceTopics(workspace, filters.origin === "archived");
   const [openId, setOpenId] = useState<string | null>(
-    selectedId && PROBLEM_BY_ID[selectedId] ? selectedId : null,
+    selectedId && getProblem(workspace, selectedId) ? selectedId : null,
   );
   const results = filterProblems(workspace, filters, today);
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
@@ -67,18 +92,20 @@ function Tracker({
   const start = (currentPage - 1) * PAGE_SIZE;
   const visible = results.slice(start, start + PAGE_SIZE);
   const stats = dashboardStats(workspace, today);
-  const bookmarked = Object.values(workspace.problemPreferences).filter(
-    (entry) => entry.bookmarked,
+  const bookmarked = catalog.filter(
+    (problem) => workspace.problemPreferences[problem.id]?.bookmarked,
   ).length;
-  const attempted = Object.entries(workspace.problemPreferences).filter(
-    ([id, entry]) =>
-      entry.attempted && problemStatus(workspace, id, today) !== "solved",
+  const attempted = catalog.filter(
+    (problem) => statusFor(problem.id) === "attempted",
+  ).length;
+  const activeSolved = catalog.filter(
+    (problem) => statusFor(problem.id) === "solved",
   ).length;
   const update = (changes: Partial<ProblemFilters>) => {
     setFilters((previous) => ({ ...previous, ...changes }));
     setPage(1);
   };
-  const openProblem = openId ? PROBLEM_BY_ID[openId] : undefined;
+  const openProblem = openId ? getProblem(workspace, openId) : undefined;
   return (
     <>
       <div className="page-head">
@@ -98,34 +125,13 @@ function Tracker({
             : "Personal workspace · browser-local"}
         </span>
       </div>
-      {selectedId && !PROBLEM_BY_ID[selectedId] && (
+      {selectedId && !getProblem(workspace, selectedId) && (
         <p className="problem-link-notice" role="status">
           No catalog problem matches this link. Browse or search the library
           below.
         </p>
       )}
-      <section className="problems-banner" aria-label="Catalog progress">
-        <div>
-          <span>Your practice, your pace</span>
-          <h2>
-            Patterns over memorization<span>.</span>
-          </h2>
-          <p>A good session is one where something finally clicks.</p>
-          <div className="problems-banner-stats">
-            <span>
-              <b>{PROBLEMS.length}</b>Curated
-            </span>
-            <span>
-              <b>{stats.solved}</b>Solved
-            </span>
-            <span>
-              <b>{Math.round((stats.solved / PROBLEMS.length) * 100)}%</b>
-              Complete
-            </span>
-          </div>
-        </div>
-        <CodeXml size={72} strokeWidth={1.1} aria-hidden="true" />
-      </section>
+      <ProblemsProgressBanner stats={stats} archived={archived} />
       <section
         className="panel problems-library"
         aria-labelledby="library-heading"
@@ -133,25 +139,39 @@ function Tracker({
         <div className="panel-head">
           <div>
             <h2 id="library-heading">
-              Problem library <span className="count">{PROBLEMS.length}</span>
+              Problem library <span className="count">{catalog.length}</span>
             </h2>
-            <p>Find your next challenge · {TOPICS.length} topics</p>
+            <p>Find your next challenge · {topics.length} topics</p>
           </div>
-          <label className="problem-sort">
-            <span className="sr-only">Sort problems</span>
-            <select
-              aria-label="Sort problems"
-              value={filters.sort}
-              onChange={(event) =>
-                update({ sort: event.target.value as ProblemFilters["sort"] })
-              }
+          <div className="problem-library-tools">
+            <button
+              className="button button-dark"
+              onClick={() => setAdding(true)}
             >
-              <option value="catalog">Catalog order</option>
-              <option value="title">Title A–Z</option>
-              <option value="difficulty">Difficulty: easy first</option>
-            </select>
-          </label>
+              <Plus size={15} />
+              Add Problem
+            </button>
+            <label className="problem-sort">
+              <span className="sr-only">Sort problems</span>
+              <select
+                aria-label="Sort problems"
+                value={filters.sort}
+                onChange={(event) =>
+                  update({ sort: event.target.value as ProblemFilters["sort"] })
+                }
+              >
+                <option value="catalog">Catalog order</option>
+                <option value="title">Title A–Z</option>
+                <option value="difficulty">Difficulty: easy first</option>
+              </select>
+            </label>
+          </div>
         </div>
+        <p className="problem-collection-intro">
+          370 carefully selected DSA questions spanning Striver A2Z, Love Babbar
+          450, and Apna College, organized into 22 topics to reduce repetitive
+          practice.
+        </p>
         <div className="problem-filters">
           <label className="problem-search">
             <Search size={16} />
@@ -176,7 +196,7 @@ function Tracker({
             onChange={(event) => update({ topic: event.target.value })}
           >
             <option value="">All topics</option>
-            {TOPICS.map((topic) => (
+            {topics.map((topic) => (
               <option key={topic.name}>{topic.name}</option>
             ))}
           </select>
@@ -215,27 +235,85 @@ function Tracker({
           {[
             {
               label: "All problems",
+              count: catalog.length,
+              active:
+                filters.origin === "all" &&
+                !filters.status &&
+                !filters.bookmarked,
+              changes: {
+                origin: "all" as const,
+                status: "" as const,
+                bookmarked: false,
+              },
+            },
+            {
+              label: "Curated",
               count: PROBLEMS.length,
-              active: !filters.status && !filters.bookmarked,
-              changes: { status: "" as const, bookmarked: false },
+              active:
+                filters.origin === "curated" &&
+                !filters.status &&
+                !filters.bookmarked,
+              changes: {
+                origin: "curated" as const,
+                status: "" as const,
+                bookmarked: false,
+              },
+            },
+            {
+              label: "My Questions",
+              count: personal.length,
+              active:
+                filters.origin === "custom" &&
+                !filters.status &&
+                !filters.bookmarked,
+              changes: {
+                origin: "custom" as const,
+                status: "" as const,
+                bookmarked: false,
+              },
             },
             {
               label: "Attempted",
               count: attempted,
               active: filters.status === "attempted" && !filters.bookmarked,
-              changes: { status: "attempted" as const, bookmarked: false },
+              changes: {
+                origin: "all" as const,
+                status: "attempted" as const,
+                bookmarked: false,
+              },
             },
             {
               label: "Solved",
-              count: stats.solved,
+              count: activeSolved,
               active: filters.status === "solved" && !filters.bookmarked,
-              changes: { status: "solved" as const, bookmarked: false },
+              changes: {
+                origin: "all" as const,
+                status: "solved" as const,
+                bookmarked: false,
+              },
             },
             {
               label: "Bookmarked",
               count: bookmarked,
               active: filters.bookmarked,
-              changes: { bookmarked: !filters.bookmarked },
+              changes: {
+                origin: "all" as const,
+                status: "" as const,
+                bookmarked: !filters.bookmarked,
+              },
+            },
+            {
+              label: "Archived",
+              count: archived,
+              active:
+                filters.origin === "archived" &&
+                !filters.status &&
+                !filters.bookmarked,
+              changes: {
+                origin: "archived" as const,
+                status: "" as const,
+                bookmarked: false,
+              },
             },
           ].map((tab) => (
             <button
@@ -257,9 +335,18 @@ function Tracker({
             Reset filters
           </button>
         </div>
+        {notesSnapshot?.error && (
+          <p className="problem-link-notice" role="alert">
+            Study note shortcuts are unavailable. Open question details to retry
+            note storage. {notesSnapshot.error}
+          </p>
+        )}
         <p className="problem-result-count" role="status">
           {results.length} {results.length === 1 ? "problem" : "problems"} match
           your filters
+          <span className="problem-scroll-hint">
+            Swipe the table sideways for progress and actions.
+          </span>
         </p>
         <div
           className="problem-table-scroll"
@@ -284,7 +371,7 @@ function Tracker({
             <tbody>
               {visible.map((problem, index) => {
                 const preference = workspace.problemPreferences[problem.id];
-                const status = problemStatus(workspace, problem.id, today);
+                const status = statusFor(problem.id);
                 return (
                   <tr key={problem.id}>
                     <td className="problem-row-index">
@@ -297,6 +384,11 @@ function Tracker({
                       >
                         {problem.title}
                       </button>
+                      {isCustomProblem(problem) && (
+                        <span className="problem-origin problem-origin-inline">
+                          {problem.archived ? "Archived" : "Personal"}
+                        </span>
+                      )}
                       <p
                         className="problem-row-summary"
                         title={problem.description}
@@ -335,6 +427,11 @@ function Tracker({
                     </td>
                     <td>
                       <div className="problem-row-actions">
+                        <ReadStudyNotes
+                          problemId={problem.id}
+                          title={problem.title}
+                          notes={studyNotes.get(problem.id) ?? []}
+                        />
                         <button
                           aria-label={`${preference?.bookmarked ? "Remove bookmark for" : "Bookmark"} ${problem.title}`}
                           aria-pressed={preference?.bookmarked ?? false}
@@ -425,15 +522,18 @@ function Tracker({
         </div>
       </section>
       <details className="problem-attribution">
-        <summary>About this question catalog and its links</summary>
+        <summary>About this question bank</summary>
         <p>
-          This question bank brings together commonly practiced DSA problems
-          from preparation resources including Striver A2Z, Love Babbar 450, and
-          Apna College. The initial consolidated topic index was assembled with
-          reference to DSA Tracker. Grindboard provides concise, independently
-          written summaries and personal tracking features, rather than
-          reproducing full official problem statements. Unaffiliated with the
-          listed platforms and resources.
+          This 370-question selection draws on the Striver A2Z, Love Babbar 450,
+          and Apna College preparation sheets. The original consolidated index,
+          assembled by DSA Tracker, reports eliminating 297 overlapping entries
+          from 667 mapped problem slots. Those are the source curator’s reported
+          consolidation figures, not independent research by Grindboard.
+          Grindboard provides its own tracking, personal notes, and
+          custom-question features. Short task descriptions are educational
+          summaries, not complete official problem statements. Grindboard is not
+          affiliated with the sheet creators or listed platforms and does not
+          currently offer role-specific roadmaps.
         </p>
         <p>
           {PROBLEMS.filter((problem) => !problem.url).length} entries have no
@@ -444,6 +544,16 @@ function Tracker({
           references are retained internally for auditing.
         </p>
       </details>
+      {adding && (
+        <CustomProblemDialog
+          onClose={() => setAdding(false)}
+          onCreated={(problem) => {
+            setFilters({ ...INITIAL_FILTERS, origin: "custom" });
+            setPage(1);
+            setOpenId(problem.id);
+          }}
+        />
+      )}
       {openProblem && (
         <ProblemDetails
           key={`${workspace.mode}:${openProblem.id}`}

@@ -1,6 +1,11 @@
-import { PROBLEMS, TOPICS } from "@/data/problems";
+import { PROBLEMS } from "@/data/problems";
 import { addDays, daysBetween, startOfWeek } from "./dates";
 import { firstSolveDates } from "./revision";
+import {
+  getProblem,
+  workspaceProblems,
+  workspaceTopics,
+} from "@/features/problems/catalog";
 import type { DateKey, StudyEvent, Workspace } from "@/types/workspace";
 
 export function aggregateActivity(
@@ -36,7 +41,17 @@ export function calculateStreaks(
 }
 
 export function dashboardStats(workspace: Workspace, today: DateKey) {
-  const solved = firstSolveDates(workspace.events, today);
+  const solved = new Map(
+    [...firstSolveDates(workspace.events, today)].filter(
+      ([id]) => !!getProblem(workspace, id),
+    ),
+  );
+  const curatedSolved = PROBLEMS.filter((problem) =>
+    solved.has(problem.id),
+  ).length;
+  const personalSolved = workspace.customProblems.filter((problem) =>
+    solved.has(problem.id),
+  ).length;
   const weekStart = startOfWeek(today);
   const weeklySolved = [...solved.values()].filter(
     (day) => day >= weekStart && day <= today,
@@ -46,7 +61,11 @@ export function dashboardStats(workspace: Workspace, today: DateKey) {
   );
   return {
     solved: solved.size,
-    total: PROBLEMS.length,
+    total: PROBLEMS.length + workspace.customProblems.length,
+    curatedSolved,
+    curatedTotal: PROBLEMS.length,
+    personalSolved,
+    personalTotal: workspace.customProblems.length,
     weeklySolved,
     weeklyGoal: workspace.weeklyGoal,
     weeklyPercentage: Math.round((weeklySolved / workspace.weeklyGoal) * 100),
@@ -58,8 +77,10 @@ export function dashboardStats(workspace: Workspace, today: DateKey) {
 
 export function topicProgress(workspace: Workspace, today: DateKey) {
   const solved = firstSolveDates(workspace.events, today);
-  return TOPICS.map((topic) => {
-    const problems = PROBLEMS.filter((problem) => problem.topic === topic.name);
+  return workspaceTopics(workspace, true).map((topic) => {
+    const problems = workspaceProblems(workspace, true).filter(
+      (problem) => problem.topic === topic.name,
+    );
     const completed = problems.filter((problem) =>
       solved.has(problem.id),
     ).length;

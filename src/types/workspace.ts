@@ -14,6 +14,13 @@ export interface Problem {
   sourceTopicUrl: string;
 }
 
+export interface CustomProblem extends Problem {
+  origin: "custom";
+  archived: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type ProblemStatus = "not-started" | "attempted" | "solved";
 export interface ProblemPreference {
   attempted: boolean;
@@ -53,10 +60,11 @@ export interface Workspace {
   events: StudyEvent[];
   revisions: RevisionRecord[];
   problemPreferences: Record<string, ProblemPreference>;
+  customProblems: CustomProblem[];
 }
 
 export interface AppData {
-  version: 1;
+  version: 2;
   activeWorkspace: WorkspaceMode;
   sidebarCollapsed: boolean;
   workspaces: Record<WorkspaceMode, Workspace>;
@@ -68,6 +76,20 @@ export type TaskInput = Pick<
 >;
 
 export type WorkspaceAction =
+  | {
+      type: "save-custom-problem";
+      problem: CustomProblem;
+      date: DateKey;
+      expectedUpdatedAt?: string;
+      initialStatus?: ProblemStatus;
+      quickNotes?: string;
+    }
+  | {
+      type: "archive-custom-problem";
+      problemId: string;
+      archived: boolean;
+      timestamp: string;
+    }
   | {
       type: "problem-status";
       problemId: string;

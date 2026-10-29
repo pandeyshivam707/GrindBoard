@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowUpRight,
-  Download,
   FileText,
   Pencil,
   Plus,
@@ -14,9 +13,8 @@ import {
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useNotes } from "@/hooks/use-notes";
 import { useNoteComposer } from "@/hooks/use-note-composer";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { problemLabel } from "@/features/problems/catalog";
 import { noteExcerpt } from "@/features/notes/model";
-import { downloadMarkdown } from "@/features/notes/download";
 import { ConfirmNoteAction } from "./confirm-note-action";
 import { NotesFeedback } from "./notes-feedback";
 import type { MarkdownNote } from "@/types/notes";
@@ -30,6 +28,8 @@ export function NotesLibrary() {
   ) : null;
 }
 function Library({ mode }: { mode: WorkspaceMode }) {
+  const { data } = useWorkspace();
+  const workspace = data?.workspaces[mode];
   const { snapshot, store } = useNotes(mode);
   const composer = useNoteComposer(mode);
   const [query, setQuery] = useState("");
@@ -41,7 +41,7 @@ function Library({ mode }: { mode: WorkspaceMode }) {
       [
         note.title,
         note.markdown,
-        ...note.linkedProblemIds.map((id) => PROBLEM_BY_ID[id]?.title || ""),
+        ...note.linkedProblemIds.map((id) => problemLabel(workspace, id)),
       ].some((text) => text.toLowerCase().includes(search)),
     )
     .sort((a, b) =>
@@ -186,7 +186,7 @@ function Library({ mode }: { mode: WorkspaceMode }) {
                         key={id}
                         href={`/problems?problem=${encodeURIComponent(id)}`}
                       >
-                        {PROBLEM_BY_ID[id]?.title}
+                        {problemLabel(workspace, id)}
                       </Link>
                     ))}
                   </div>
@@ -209,13 +209,6 @@ function Library({ mode }: { mode: WorkspaceMode }) {
                   <Pencil size={16} />
                 </button>
                 <button
-                  aria-label={`Download ${note.title}`}
-                  title="Download Markdown"
-                  onClick={() => downloadMarkdown(note)}
-                >
-                  <Download size={16} />
-                </button>
-                <button
                   aria-label={`Delete ${note.title}`}
                   title="Delete note"
                   onClick={() => setDeleting(note)}
@@ -228,8 +221,8 @@ function Library({ mode }: { mode: WorkspaceMode }) {
         </div>
       </section>
       <p className="note-local-footnote">
-        Stored in this browser only. Download Markdown to keep a copy. Complete
-        workspace backup and cloud sync are not available.
+        Stored in this browser only. Clearing browser data removes your notes.
+        Complete workspace backup and cloud sync are not available.
       </p>
       {composer.elements}
       {deleting && (

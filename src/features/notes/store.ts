@@ -1,10 +1,19 @@
 import {
-  notesRepository,
+  createNotesRepository,
   noteStorageMessage,
   type NotesRepository,
 } from "@/lib/storage/notes-repository";
 import type { MarkdownNote } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
+import { workspaceStore } from "@/features/workspace/store";
+import { getProblem } from "@/features/problems/catalog";
+
+export const notesRepository = createNotesRepository(
+  undefined,
+  undefined,
+  (mode, id) =>
+    !!getProblem(workspaceStore.getSnapshot()?.data.workspaces[mode], id),
+);
 
 export interface NotesSnapshot {
   notes: MarkdownNote[];
@@ -52,7 +61,10 @@ export function createNotesStore(
     getSnapshot: () => snapshot,
     subscribe(listener: () => void) {
       listeners.add(listener);
-      if (!snapshot) void reload();
+      if (!snapshot) {
+        snapshot = { notes: [], loading: true, error: null, warning: null };
+        void reload();
+      }
       return () => {
         listeners.delete(listener);
       };

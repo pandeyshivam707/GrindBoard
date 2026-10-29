@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Save, X } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { MarkdownView } from "./markdown-view";
-import { PROBLEMS, PROBLEM_BY_ID } from "@/data/problems";
+import { workspaceProblems, problemLabel } from "@/features/problems/catalog";
+import { useWorkspace } from "@/hooks/use-workspace";
 import { markdownError } from "@/features/notes/model";
 import { notesStores } from "@/features/notes/store";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
@@ -21,6 +22,8 @@ export function NoteEditor({
   onClose: () => void;
   onSaved: (note: MarkdownNote) => void;
 }) {
+  const { data } = useWorkspace();
+  const workspace = data?.workspaces[draft.workspace];
   const [title, setTitle] = useState(draft.title);
   const [markdown, setMarkdown] = useState(draft.markdown);
   const [links, setLinks] = useState(draft.linkedProblemIds);
@@ -139,22 +142,23 @@ export function NoteEditor({
               }}
             >
               <option value="">General note, or choose a problem…</option>
-              {PROBLEMS.filter((problem) => !links.includes(problem.id)).map(
-                (problem) => (
+              {workspaceProblems(workspace)
+                .filter((problem) => !links.includes(problem.id))
+                .map((problem) => (
                   <option key={problem.id} value={problem.id}>
                     {problem.title} · {problem.topic}
+                    {problem.id.startsWith("custom:") ? " · Personal" : ""}
                   </option>
-                ),
-              )}
+                ))}
             </select>
           </label>
           <ul className="note-linked-chips">
             {links.map((id) => (
               <li key={id}>
-                <span>{PROBLEM_BY_ID[id]?.title}</span>
+                <span>{problemLabel(workspace, id)}</span>
                 <button
                   type="button"
-                  aria-label={`Unlink ${PROBLEM_BY_ID[id]?.title}`}
+                  aria-label={`Unlink ${problemLabel(workspace, id)}`}
                   onClick={() =>
                     setLinks((old) => old.filter((link) => link !== id))
                   }

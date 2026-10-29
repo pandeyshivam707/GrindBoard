@@ -5,6 +5,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { problemStatus } from "@/features/problems/selectors";
 import { ProblemStudyNotes } from "@/components/notes/problem-study-notes";
+import { isCustomProblem } from "@/features/problems/catalog";
+import { CustomQuestionControls } from "./custom-question-controls";
 import type {
   DateKey,
   Problem,
@@ -46,11 +48,15 @@ export function ProblemDetails({
       <span className={`tag ${problem.difficulty.toLowerCase()}`}>
         {problem.difficulty}
       </span>
+      {isCustomProblem(problem) && <CustomQuestionControls problem={problem} />}
       <h3 className="problem-detail-label">Task summary</h3>
-      <p className="problem-summary">{problem.description}</p>
+      <p className="problem-summary">
+        {problem.description || "No short description added yet."}
+      </p>
       <p className="problem-source-note">
-        Original supplied short summary, not a full platform problem statement.
-        Check the source for exact constraints and examples.
+        {isCustomProblem(problem)
+          ? "Your personal question. Metadata edits keep its ID, progress and study notes connected."
+          : "Original supplied short summary, not a full platform problem statement. Check the source for exact constraints and examples."}
       </p>
       <div className="problem-detail-links">
         {problem.url ? (
@@ -60,10 +66,17 @@ export function ProblemDetails({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Practice on LeetCode <ExternalLink size={14} />
+            {isCustomProblem(problem)
+              ? "Open practice problem"
+              : "Practice on LeetCode"}{" "}
+            <ExternalLink size={14} />
           </a>
         ) : (
-          <p>No verified direct practice link is available for this entry.</p>
+          <p>
+            {isCustomProblem(problem)
+              ? "No external practice link added."
+              : "No verified direct practice link is available for this entry."}
+          </p>
         )}
       </div>
       <div className="problem-detail-controls">
@@ -104,6 +117,7 @@ export function ProblemDetails({
         Changing Solved to another status also unchecks linked DSA tasks and
         retracts their solve progress.
       </p>
+      <ProblemStudyNotes problemId={problem.id} mode={workspace.mode} />
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -113,6 +127,9 @@ export function ProblemDetails({
         className="problem-notes-form"
       >
         <label htmlFor="problem-notes">Personal notes</label>
+        <p className="problem-source-note">
+          Quick reminders, separate from full Markdown study documents.
+        </p>
         <textarea
           id="problem-notes"
           maxLength={10000}
@@ -137,7 +154,6 @@ export function ProblemDetails({
           </button>
         </div>
       </form>
-      <ProblemStudyNotes problemId={problem.id} mode={workspace.mode} />
     </Dialog>
   );
 }

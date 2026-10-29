@@ -1,4 +1,5 @@
 import { noteSchema } from "@/features/notes/model";
+import { PROBLEM_BY_ID } from "@/data/problems";
 import type { MarkdownNote, NoteCollection } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
 
@@ -35,6 +36,10 @@ function noteError(message: string) {
 export function createNotesRepository(
   factory: () => IDBFactory = () => indexedDB,
   databaseName = NOTES_DATABASE,
+  resolvesProblem: (workspace: WorkspaceMode, id: string) => boolean = (
+    _workspace,
+    id,
+  ) => !!PROBLEM_BY_ID[id],
 ): NotesRepository {
   const open = () =>
     new Promise<IDBDatabase>((resolve, reject) => {
@@ -126,18 +131,33 @@ export function createNotesRepository(
       request.onsuccess = () => {
         const notes: MarkdownNote[] = [];
         let corrupt = 0;
+        let unresolved = 0;
         const records: unknown[] = request.result;
         for (const raw of records) {
           const parsed = noteSchema.safeParse(raw);
-          if (parsed.success && parsed.data.workspace === workspace)
+          if (parsed.success && parsed.data.workspace === workspace) {
             notes.push(parsed.data);
-          else corrupt++;
+            if (
+              parsed.data.linkedProblemIds.some(
+                (id) => !resolvesProblem(workspace, id),
+              )
+            )
+              unresolved++;
+          } else corrupt++;
         }
         done({
           notes,
-          warning: corrupt
-            ? `${corrupt} unreadable Markdown record(s) were preserved in storage, not replaced or displayed. Other notes remain available.`
-            : null,
+          warning:
+            [
+              corrupt
+                ? `${corrupt} unreadable Markdown record(s) were preserved in storage, not replaced or displayed. Other notes remain available.`
+                : "",
+              unresolved
+                ? `${unresolved} note(s) reference unavailable questions. Their Markdown and links are preserved; you can still read them or edit to unlink unavailable references.`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" ") || null,
         });
       };
     });
@@ -145,6 +165,12 @@ export function createNotesRepository(
     list,
     async save(input, expectedUpdatedAt) {
       const note = noteSchema.parse(input);
+      if (
+        note.linkedProblemIds.some((id) => !resolvesProblem(note.workspace, id))
+      )
+        throw noteError(
+          "A linked question is unavailable in this workspace. Your note was not saved. Refresh or unlink the unavailable question before saving.",
+        );
       return transaction<void>("readwrite", (store, done, fail) => {
         const get = store.get([note.workspace, note.id]);
         get.onsuccess = () => {
@@ -217,5 +243,3 @@ export function createNotesRepository(
     },
   };
 }
-
-export const notesRepository = createNotesRepository();

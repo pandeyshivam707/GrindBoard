@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import {
+  problemReferenceSchema,
+  MAX_CUSTOM_PROBLEMS,
+} from "@/features/problems/custom-model";
+import { newUuid } from "@/lib/utils/ids";
 import type { MarkdownNote } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
 
@@ -25,8 +29,8 @@ export const noteSchema: z.ZodType<MarkdownNote> = z
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
     linkedProblemIds: z
-      .array(z.string().refine((id) => !!PROBLEM_BY_ID[id]))
-      .max(370),
+      .array(problemReferenceSchema)
+      .max(370 + MAX_CUSTOM_PROBLEMS),
   })
   .refine(
     (note) =>
@@ -91,7 +95,7 @@ export function newNote(
 ): MarkdownNote {
   const now = new Date().toISOString();
   return {
-    id: newNoteId(),
+    id: newUuid(),
     workspace,
     title: "",
     markdown: "",
@@ -100,29 +104,6 @@ export function newNote(
     updatedAt: now,
     linkedProblemIds,
   };
-}
-
-function newNoteId(): string {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  // getRandomValues also works on non-HTTPS local-network development hosts.
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6] & 15) | 64;
-  bytes[8] = (bytes[8] & 63) | 128;
-  const hex = Array.from(bytes, (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
-
-export function safeMarkdownFilename(
-  note: Pick<MarkdownNote, "title" | "originalFilename">,
-): string {
-  const base = (note.originalFilename || note.title)
-    .replace(/\.(md|markdown)$/i, "")
-    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
-    .replace(/^[.\s]+|[.\s]+$/g, "")
-    .slice(0, 120);
-  return `${!base || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(base) ? "study-note" : base}.md`;
 }
 
 export function noteExcerpt(markdown: string): string {

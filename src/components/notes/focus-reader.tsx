@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect } from "react";
-import { ArrowLeft, Download, Pencil } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { useNotes } from "@/hooks/use-notes";
 import { useNoteComposer } from "@/hooks/use-note-composer";
-import { downloadMarkdown } from "@/features/notes/download";
 import { markdownDocument } from "@/features/notes/markdown";
-import { PROBLEM_BY_ID } from "@/data/problems";
+import { getProblem, problemLabel } from "@/features/problems/catalog";
 import { MarkdownView } from "./markdown-view";
 import { NotesFeedback } from "./notes-feedback";
 import type { WorkspaceMode } from "@/types/workspace";
@@ -49,9 +48,11 @@ function Reader({
   workspaceWarning?: string | null;
 }) {
   const { snapshot, store } = useNotes(mode);
+  const { data } = useWorkspace();
+  const workspace = data?.workspaces[mode];
   const composer = useNoteComposer(mode);
   const note = snapshot?.notes.find((item) => item.id === noteId);
-  const origin = from && PROBLEM_BY_ID[from] ? from : null;
+  const origin = from && getProblem(workspace, from) ? from : null;
   const back = origin
     ? `/problems?problem=${encodeURIComponent(origin)}`
     : "/notes";
@@ -83,13 +84,6 @@ function Reader({
               >
                 <Pencil size={14} />
                 Edit
-              </button>
-              <button
-                className="button button-dark"
-                onClick={() => downloadMarkdown(note)}
-              >
-                <Download size={14} />
-                <span>Download Markdown</span>
               </button>
             </div>
           )}
@@ -133,7 +127,7 @@ function Reader({
                       key={id}
                       href={`/problems?problem=${encodeURIComponent(id)}`}
                     >
-                      {PROBLEM_BY_ID[id]?.title}
+                      {problemLabel(workspace, id)}
                     </Link>
                   ))}
                 </div>

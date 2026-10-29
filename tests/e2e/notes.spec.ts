@@ -1,5 +1,4 @@
 import { test, expect, type Page } from "@playwright/test";
-import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 
 const SOURCE =
@@ -40,7 +39,7 @@ async function pickFile(
     .setInputFiles({ name, mimeType, buffer: Buffer.from(source) });
 }
 
-test("import previews can be cancelled; repeated filenames stay separate; Markdown downloads are lossless", async ({
+test("import previews can be cancelled; repeated filenames stay separate; original Markdown is preserved without downloads", async ({
   page,
 }) => {
   await fresh(page);
@@ -68,13 +67,29 @@ test("import previews can be cancelled; repeated filenames stay separate; Markdo
     await expect(editor).toHaveCount(0);
   }
   await expect(page.locator(".note-list-row")).toHaveCount(2);
-  const downloadPromise = page.waitForEvent("download");
-  await page
-    .getByRole("button", { name: "Download Hash maps 1", exact: true })
-    .click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("hash-maps.md");
-  expect(await readFile((await download.path())!, "utf8")).toBe(SOURCE);
+  await expect(page.getByRole("button", { name: /Download/i })).toHaveCount(0);
+  const sources = await page.evaluate(
+    () =>
+      new Promise<string[]>((resolve, reject) => {
+        const open = indexedDB.open("grindboard:markdown-notes", 1);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction("documents", "readonly");
+          const rows = tx
+            .objectStore("documents")
+            .index("workspace")
+            .getAll("fresh");
+          rows.onsuccess = () =>
+            resolve(
+              rows.result.map((note: { markdown: string }) => note.markdown),
+            );
+          tx.oncomplete = () => db.close();
+          tx.onerror = () => reject(tx.error);
+        };
+        open.onerror = () => reject(open.error);
+      }),
+  );
+  expect(sources).toEqual([SOURCE, SOURCE]);
   await page.reload();
   await expect(page.locator(".note-list-row")).toHaveCount(2);
 });

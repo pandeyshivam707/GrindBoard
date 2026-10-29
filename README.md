@@ -68,17 +68,30 @@ Run `node scripts/validate-grindboard-catalog.mjs` for row counts, topic totals,
 
 - From a problem's details, use **Study notes → Import Markdown**. Pick a UTF-8 `.md` or `.markdown` file, check the preview, edit the title or linked problems, then choose **Import note**. Cancel makes no storage change. Same-filename imports get separate UUIDs, never overwrite each other.
 - **Create Markdown note** in a problem or **Create Note** in `/notes` opens a source editor with a Preview toggle. Save explicitly; successful save/import messages appear only after storage commits. Existing plain-text **Personal notes** remain separate and unchanged.
-- `/notes` is a searchable, sortable library. A document can link to multiple existing problems or remain general. Edit links in the editor; unlink from a problem with confirmation without deleting the document. Library deletion asks for confirmation and never changes solve history.
-- **Open in Focus Mode** opens `/notes/[noteId]`, outside the sidebar/topbar shell. It supports headings, lists/checklists, quotes, tables, math, syntax-highlighted code with copy controls, an optional heading outline, refresh, print, and safe return navigation. Edit or download Markdown from its minimal toolbar.
-- **Download** exports the current editable Markdown string, not HTML, without adding metadata or changing line endings. Imported filenames are sanitized for `.md` downloads.
+- `/notes` is a searchable, sortable library. A document can link to multiple curated or workspace-owned personal questions, including retained archived references, or remain general. Edit links in the editor; unlink from a problem with confirmation without deleting the document. Library deletion asks for confirmation and never changes solve history.
+- **Open in Focus Mode** opens `/notes/[noteId]`, outside the sidebar/topbar shell. It supports headings, lists/checklists, quotes, tables, math, syntax-highlighted code with copy controls, an optional heading outline, refresh, print, and safe return navigation. Edit Markdown from its minimal toolbar. Individual Markdown download controls have been removed; original editable source and filenames remain stored.
 
-Documents are stored in browser-local IndexedDB, isolated by Fresh/Demo, not in the existing progress localStorage payload. Notes include original Markdown, filename, timestamps and linked IDs; the versioned repository can enumerate them for a future complete workspace backup. No full workspace backup/restore, cloud sync, or Phase 02.1 link verification is implemented. **Download individual notes to keep copies.** Browser-data clearing removes local documents and progress.
+Documents are stored in browser-local IndexedDB, isolated by Fresh/Demo, not in the existing progress localStorage payload. Notes include original Markdown, filename, timestamps and linked IDs; the versioned repository can enumerate them for a future complete workspace backup. No full workspace backup/restore, cloud sync, or Phase 02.1 link verification is implemented. Browser-data clearing removes local documents and progress. Do not clear browser data to update the application.
 
 Limits: 512 KiB UTF-8 text per note; no binary/empty files. Raw HTML/JSX is not rendered or executed. Unsafe links are blocked; all images are omitted (relative image assets are not imported, remote images are not fetched). Common programming languages are highlighted; unknown languages remain plain code. Math uses KaTeX's supported syntax with untrusted commands disabled. Storage/quota failures leave drafts open with an error, not a saved confirmation. Corrupt records are retained and reported, not silently reset.
 
 Catalog provenance is now subtle text in the collapsible About section; source-topic navigation is removed. All 370 IDs and original short summaries remain intact, along with existing practice links; no new URL research or difficulty verification was done.
 
 See [Markdown notes architecture and file map](docs/markdown-notes.md). Run the focused checks with `npm run test:e2e -- tests/e2e/notes.spec.ts`; the full existing suite remains required.
+
+## Problems refinements and personal questions
+
+The compact progress banner separates curated, personal and overall progress. The library introduction explains the 370-question selection; About attributes the reported 667 mapped slots and 297 removed overlaps to DSA Tracker, not independent Grindboard research. Educational summaries are not full official statements. No source-topic buttons or guessed practice links are added.
+
+Use **Add Problem** in the library header to create a personal question with title, an existing or new topic, difficulty, optional summary/HTTP(S) URL, initial status and quick notes. It appears under **My Questions** and supports the same tracking, bookmarks, quick notes, Markdown documents, search, tasks and reviews as curated questions. Edit metadata in its details without changing its `custom:<uuid>` ID. Curated metadata stays read-only.
+
+**Archive question** requires confirmation and only hides it from active views. History, tasks, bookmarks, quick notes, study documents and revision schedules remain intact; use **Archived → Restore question** to bring it back. Permanent personal-question deletion is intentionally not provided. Up to 1,000 personal questions per workspace are supported, including archived records.
+
+The BookOpen **Read study notes** action appears in a table row only when Markdown documents are linked: one opens directly, multiple open a keyboard-accessible chooser. The existing details icon still opens quick notes. Study Notes now appear above Personal Notes in details.
+
+Progress rules: curated completion = curated solves / **370**; personal completion = personal solves / all retained personal questions; overall completion = all unique known solves / (370 + all retained personal questions). Personal/overall totals include archived questions so archiving never erases achievements or changes historical weekly-goal/streak/review activity. Active library counts exclude archived questions, and the banner explains archived totals when present. Dashboard cards show matching overall denominators plus a curated/personal breakdown when needed.
+
+Progress payload **v2** keeps the existing `grindboard:workspace:v1` storage key, reads v1 without reseeding, defaults `customProblems` to an empty array, and preserves existing history and preferences. Valid old storage is not rewritten merely by loading it; the next explicit state change saves v2. IndexedDB notes need no database upgrade. Notes validate custom links against their own workspace, including archived questions; unresolved links never cause the original Markdown document to be deleted. See [custom-question model and migration](docs/custom-questions.md).
 
 ## Structure
 
@@ -101,7 +114,8 @@ src/
     ui/                    Small accessible primitives
   data/                    Navigation, problem catalog, workspace seeds
   features/workspace/      Typed actions, pure reducers, external store
-  features/notes/          Document validation, outlines, download, async stores
+  features/notes/          Document validation, outlines, batched lookups, async stores
+  features/problems/       Workspace-aware catalogs, custom metadata and shared tracking
   hooks/                   Hydration-safe state and local clock
   lib/calculations/        Dates, statistics, streaks, and revision intervals
   lib/storage/             Progress repository and separate IndexedDB document repository
@@ -114,7 +128,7 @@ AGENTS.md                  Durable project conventions for future sessions
 
 ## Persistence and calculation rules
 
-`grindboard:workspace:v1` holds both isolated workspaces, the selected mode, and sidebar preference in this browser's localStorage. Schema validation rejects malformed data. An unreadable original is preserved in `grindboard:recovery:v1` before replacement; existing recovery copies are never overwritten. Storage failures show a warning and retain changes in memory.
+`grindboard:workspace:v1` holds the v2 payload with both isolated workspaces, personal questions, the selected mode, and sidebar preference in this browser's localStorage. Schema validation rejects malformed data and supports valid v1 migration. An unreadable original is preserved in `grindboard:recovery:v1` before replacement; existing recovery copies are never overwritten. Storage failures show a warning and retain changes in memory.
 
 The demo opens initially for exploration and is explicitly labeled. Switch to **Fresh workspace** in a workspace menu or Settings to start personal preparation at zero. Relative demo dates are generated once at creation, persisted across refreshes, and regenerated only on explicit demo reset.
 
