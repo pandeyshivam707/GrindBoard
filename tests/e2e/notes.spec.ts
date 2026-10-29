@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const SOURCE =
@@ -71,7 +72,10 @@ test("import previews can be cancelled; repeated filenames stay separate; origin
   const sources = await page.evaluate(
     () =>
       new Promise<string[]>((resolve, reject) => {
-        const open = indexedDB.open("grindboard:markdown-notes", 1);
+        const open = indexedDB.open(
+          "grindboard:account:00000000-0000-4000-8000-000000000001:markdown-notes",
+          1,
+        );
         open.onsuccess = () => {
           const db = open.result;
           const tx = db.transaction("documents", "readonly");
@@ -125,8 +129,11 @@ test("problem-linked imports open a safe shell-free reader, refresh, and return 
   ).toHaveAttribute("href", "https://leetcode.com/problems/two-sum/");
   const before = await page.evaluate(
     () =>
-      JSON.parse(localStorage.getItem("grindboard:workspace:v1")!).workspaces
-        .fresh,
+      JSON.parse(
+        localStorage.getItem(
+          "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+        )!,
+      ).workspaces.fresh,
   );
   await pickFile(page);
   await page
@@ -182,8 +189,11 @@ test("problem-linked imports open a safe shell-free reader, refresh, and return 
   ).toHaveValue("My existing plain-text approach.");
   const after = await page.evaluate(
     () =>
-      JSON.parse(localStorage.getItem("grindboard:workspace:v1")!).workspaces
-        .fresh,
+      JSON.parse(
+        localStorage.getItem(
+          "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+        )!,
+      ).workspaces.fresh,
   );
   expect(after).toEqual(before);
   await page.keyboard.press("Escape");

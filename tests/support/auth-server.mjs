@@ -1,0 +1,225 @@
+// Isolated Supabase Auth protocol double. Never loaded by the application.
+import { createServer } from "node:http";
+import { createHmac, randomUUID } from "node:crypto";
+
+const port = 54329;
+const key = "sb_publishable_grindboard_isolated_tests_only";
+const defaultId = "00000000-0000-4000-8000-000000000001";
+const users = new Map();
+const sessions = new Map();
+const flows = new Map();
+function user(email, id = randomUUID()) {
+  return {
+    id,
+    email,
+    password: "Test-password-123",
+    aud: "authenticated",
+    role: "authenticated",
+    created_at: new Date().toISOString(),
+    email_confirmed_at: "2026-01-01T00:00:00Z",
+    user_metadata: { display_name: "Test Student" },
+    app_metadata: { provider: "email", providers: ["email"] },
+    identities: [
+      { id, user_id: id, provider: "email", identity_data: { sub: id, email } },
+    ],
+  };
+}
+users.set("student@example.test", user("student@example.test", defaultId));
+users.set(
+  "other@example.test",
+  user("other@example.test", "00000000-0000-4000-8000-000000000002"),
+);
+users.get("other@example.test").user_metadata.display_name = "Other Student";
+users.set(
+  "recovery@example.test",
+  user("recovery@example.test", "00000000-0000-4000-8000-000000000003"),
+);
+users.set(
+  "refresh@example.test",
+  user("refresh@example.test", "00000000-0000-4000-8000-000000000004"),
+);
+let refreshCount = 0;
+function publicUser(record) {
+  const rest = { ...record };
+  delete rest.password;
+  return rest;
+}
+function session(record, lifetime = 3600) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(
+    JSON.stringify({ alg: "HS256", typ: "JWT" }),
+  ).toString("base64url");
+  const payload = Buffer.from(
+    JSON.stringify({
+      sub: record.id,
+      session_id: randomUUID(),
+      aud: "authenticated",
+      role: "authenticated",
+      exp: now + lifetime,
+      iat: now,
+      email: record.email,
+    }),
+  ).toString("base64url");
+  const signature = createHmac(
+    "sha256",
+    "test-service-only-not-a-real-credential",
+  )
+    .update(`${header}.${payload}`)
+    .digest("base64url");
+  const value = {
+    access_token: `${header}.${payload}.${signature}`,
+    refresh_token: randomUUID(),
+    expires_in: lifetime,
+    expires_at: now + lifetime,
+    token_type: "bearer",
+    user: publicUser(record),
+  };
+  sessions.set(value.access_token, { value, record });
+  sessions.set(value.refresh_token, { value, record });
+  return value;
+}
+const server = createServer(async (request, response) => {
+  response.setHeader("Content-Type", "application/json");
+  response.setHeader(
+    "Access-Control-Allow-Origin",
+    request.headers.origin || "http://127.0.0.1:3100",
+  );
+  response.setHeader(
+    "Access-Control-Allow-Headers",
+    "authorization, apikey, content-type, x-client-info, x-supabase-api-version",
+  );
+  response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
+  const send = (status, value) => {
+    response.writeHead(status);
+    response.end(JSON.stringify(value));
+  };
+  if (request.method === "OPTIONS") return send(200, {});
+  const url = new URL(request.url, `http://127.0.0.1:${port}`);
+  if (url.pathname === "/auth/v1/authorize") {
+    response.writeHead(302, {
+      Location: `${url.searchParams.get("redirect_to")}&error=access_denied`,
+    });
+    return response.end();
+  }
+  if (url.pathname === "/health") return send(200, { isolated: true });
+  if (url.pathname === "/__test/stats") return send(200, { refreshCount });
+  if (url.pathname === "/__test/revoke" && request.method === "POST") {
+    let text = "";
+    for await (const chunk of request) text += chunk;
+    const { userId } = JSON.parse(text);
+    for (const [key, value] of sessions)
+      if (value.record.id === userId) sessions.delete(key);
+    return send(200, {});
+  }
+  if (url.pathname === "/__test/flow" && request.method === "POST") {
+    let text = "";
+    for await (const chunk of request) text += chunk;
+    const body = JSON.parse(text);
+    const token = randomUUID();
+    flows.set(token, {
+      email: body.email || "student@example.test",
+      type: body.type || "recovery",
+      used: false,
+    });
+    return send(200, { token });
+  }
+  if (request.headers.apikey !== key)
+    return send(401, {
+      message: "Isolated test service requires its own test key",
+      code: "bad_key",
+    });
+  let body = {};
+  if (["POST", "PUT"].includes(request.method)) {
+    let text = "";
+    for await (const chunk of request) text += chunk;
+    try {
+      body = text ? JSON.parse(text) : {};
+    } catch {
+      return send(400, { message: "Invalid JSON" });
+    }
+  }
+  const invalid = (code = "invalid_credentials") =>
+    send(400, {
+      error_code: code,
+      code,
+      msg: "Request failed",
+      message: "Request failed",
+    });
+  const token = request.headers.authorization?.replace(/^Bearer /, "");
+  const active = sessions.get(token);
+  if (url.pathname === "/auth/v1/settings")
+    return send(200, {
+      external: { email: true, google: true },
+      mailer_autoconfirm: false,
+    });
+  if (url.pathname === "/auth/v1/token") {
+    if (url.searchParams.get("grant_type") === "refresh_token") {
+      refreshCount++;
+      const current = sessions.get(body.refresh_token);
+      if (!current) return invalid("refresh_token_not_found");
+      return send(200, session(current.record));
+    }
+    if (url.searchParams.get("grant_type") === "pkce")
+      return invalid("flow_state_not_found");
+    const record = users.get(body.email);
+    if (body.email === "unconfirmed@example.test")
+      return invalid("email_not_confirmed");
+    if (!record || body.password !== record.password) return invalid();
+    return send(
+      200,
+      session(record, record.email === "refresh@example.test" ? -60 : 3600),
+    );
+  }
+  if (url.pathname === "/auth/v1/signup") {
+    let record = users.get(body.email);
+    if (!record) {
+      record = user(body.email);
+      record.password = body.password;
+      record.user_metadata.display_name =
+        body.data?.display_name || "New student";
+      record.email_confirmed_at = null;
+      users.set(body.email, record);
+    }
+    return send(200, { ...publicUser(record), identities: [] });
+  }
+  if (url.pathname === "/auth/v1/recover") {
+    if (body.email === "unavailable@example.test")
+      return send(503, {
+        code: "unexpected_failure",
+        message: "Service unavailable",
+      });
+    return send(200, {});
+  }
+  if (url.pathname === "/auth/v1/verify") {
+    const flow = flows.get(body.token_hash);
+    if (!flow || flow.used || flow.type !== body.type)
+      return invalid("otp_expired");
+    flow.used = true;
+    const record = users.get(flow.email);
+    if (!record) return invalid("otp_expired");
+    record.email_confirmed_at = new Date().toISOString();
+    return send(200, session(record));
+  }
+  if (url.pathname === "/auth/v1/user") {
+    if (!active || active.value.expires_at <= Math.floor(Date.now() / 1000))
+      return send(401, { message: "Invalid session", code: "bad_jwt" });
+    if (request.method === "PUT") {
+      if (body.password) active.record.password = body.password;
+    }
+    return send(200, publicUser(active.record));
+  }
+  if (url.pathname === "/auth/v1/logout") {
+    if (active) {
+      sessions.delete(active.value.access_token);
+      sessions.delete(active.value.refresh_token);
+    }
+    response.writeHead(204);
+    return response.end();
+  }
+  return send(404, { error: "Unknown test endpoint" });
+});
+server.listen(port, "127.0.0.1", () =>
+  console.log(`Isolated Auth test service ready on 127.0.0.1:${port}`),
+);
+for (const signal of ["SIGTERM", "SIGINT"])
+  process.on(signal, () => server.close(() => process.exit(0)));

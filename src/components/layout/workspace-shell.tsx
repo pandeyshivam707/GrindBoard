@@ -50,6 +50,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             </p>
           )}
           <main id="main-content" className="main" tabIndex={-1}>
+            {data.activeWorkspace === "fresh" && (
+              <p className="account-local-banner">
+                Account-local workspace · Progress stays in this browser. Cloud
+                sync is not active yet.
+              </p>
+            )}
             {children}
           </main>
         </div>

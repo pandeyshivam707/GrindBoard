@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function fresh(page: Page) {
@@ -41,7 +42,11 @@ async function add(
     page.getByRole("dialog", { name: title, exact: true }),
   ).toBeVisible();
   return page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem("grindboard:workspace:v1")!);
+    const data = JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    );
     return data.workspaces[data.activeWorkspace].customProblems.at(-1)
       .id as string;
   });
@@ -71,7 +76,11 @@ async function studyNote(page: Page, title: string, alsoLink?: string) {
 }
 async function state(page: Page) {
   return page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
 }
 

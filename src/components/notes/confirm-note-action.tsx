@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
-import { notesStores } from "@/features/notes/store";
+import { useNotes } from "@/hooks/use-notes";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { MarkdownNote } from "@/types/notes";
 export function ConfirmNoteAction({
@@ -13,6 +13,7 @@ export function ConfirmNoteAction({
   problemId?: string;
   onClose: () => void;
 }) {
+  const { store } = useNotes(note.workspace);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -48,7 +49,7 @@ export function ConfirmNoteAction({
             setBusy(true);
             try {
               if (problemId)
-                await notesStores[note.workspace].save(
+                await store.save(
                   {
                     ...note,
                     linkedProblemIds: note.linkedProblemIds.filter(
@@ -60,7 +61,7 @@ export function ConfirmNoteAction({
                   },
                   note.updatedAt,
                 );
-              else await notesStores[note.workspace].remove(note);
+              else await store.remove(note);
               onClose();
             } catch (failure) {
               setError(noteStorageMessage(failure));

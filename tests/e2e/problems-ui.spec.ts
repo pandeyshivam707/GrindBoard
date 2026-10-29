@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function fresh(page: Page) {
@@ -188,7 +189,10 @@ test("failed note persistence retains the draft instead of closing or claiming a
   await page.evaluate(() => {
     const original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === "grindboard:workspace:v1")
+      if (
+        key ===
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1"
+      )
         throw new DOMException("Full", "QuotaExceededError");
       return original.call(this, key, value);
     };
@@ -203,7 +207,11 @@ test("failed note persistence retains the draft instead of closing or claiming a
   ).toHaveValue("Do not lose this draft.");
   await expect(page.locator(".problem-save-feedback")).toHaveCount(0);
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
   expect(
     saved.workspaces.fresh.problemPreferences["two-sum"]?.notes,
@@ -294,7 +302,11 @@ test("topic picker reopens the full list after selection, supports keyboard and 
     page.getByRole("dialog", { name: "Topic chooser regression", exact: true }),
   ).toBeVisible();
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
   expect(saved.workspaces.fresh.customProblems[0].topic).toBe(
     "My original topic",

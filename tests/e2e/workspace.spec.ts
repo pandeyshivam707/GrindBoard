@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function switchWorkspace(page: Page, mode: "Fresh" | "Demo") {
@@ -234,7 +235,11 @@ test("due reviews record once and persist their next scheduled date", async ({
   await page.getByRole("button", { name: "I reviewed this" }).click();
   await expect(page.locator(".review-notice")).toContainText("review recorded");
   const stored = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
   const revisions = stored.workspaces.demo.revisions as {
     problemId: string;
@@ -248,7 +253,9 @@ test("due reviews record once and persist their next scheduled date", async ({
   expect(recorded, title).toBeTruthy();
   await page.reload();
   const storedAfter = await page.evaluate(() =>
-    localStorage.getItem("grindboard:workspace:v1"),
+    localStorage.getItem(
+      "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+    ),
   );
   expect(JSON.parse(storedAfter!).workspaces.demo.revisions).toEqual(revisions);
 });

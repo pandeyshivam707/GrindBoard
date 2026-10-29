@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function fresh(page: Page) {
@@ -119,7 +120,11 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
     page.getByText("N-th Tribonacci Number", { exact: true }),
   ).toBeVisible();
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
   expect(saved.workspaces.fresh.revisions).toHaveLength(1);
   expect(
@@ -152,12 +157,19 @@ test("old v1 workspaces retain saved events, reviews, settings, and linked tasks
   await page.goto("/dashboard");
   await expect(page.getByTestId("solved-count")).toHaveText("14 / 370");
   const legacy = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem("grindboard:workspace:v1")!);
+    const data = JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    );
     delete data.workspaces.demo.problemPreferences;
     delete data.workspaces.fresh.problemPreferences;
     data.workspaces.demo.displayName = "Existing student";
     data.workspaces.demo.weeklyGoal = 25;
-    localStorage.setItem("grindboard:workspace:v1", JSON.stringify(data));
+    localStorage.setItem(
+      "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      JSON.stringify(data),
+    );
     return data;
   });
   await page.reload();
@@ -169,7 +181,11 @@ test("old v1 workspaces retain saved events, reviews, settings, and linked tasks
     page.getByRole("combobox", { name: "Status for Two Sum", exact: true }),
   ).toHaveValue("solved");
   const loaded = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("grindboard:workspace:v1")!),
+    JSON.parse(
+      localStorage.getItem(
+        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      )!,
+    ),
   );
   expect(loaded.workspaces.demo.events).toEqual(legacy.workspaces.demo.events);
   expect(loaded.workspaces.demo.revisions).toEqual(

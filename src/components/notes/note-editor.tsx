@@ -6,7 +6,7 @@ import { MarkdownView } from "./markdown-view";
 import { workspaceProblems, problemLabel } from "@/features/problems/catalog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { markdownError } from "@/features/notes/model";
-import { notesStores } from "@/features/notes/store";
+import { useNotes } from "@/hooks/use-notes";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { MarkdownNote } from "@/types/notes";
 import "@/styles/notes.css";
@@ -23,6 +23,7 @@ export function NoteEditor({
   onSaved: (note: MarkdownNote) => void;
 }) {
   const { data } = useWorkspace();
+  const { store } = useNotes(draft.workspace);
   const workspace = data?.workspaces[draft.workspace];
   const [title, setTitle] = useState(draft.title);
   const [markdown, setMarkdown] = useState(draft.markdown);
@@ -66,10 +67,7 @@ export function NoteEditor({
             ).toISOString(),
           };
           try {
-            await notesStores[draft.workspace].save(
-              note,
-              existing ? draft.updatedAt : undefined,
-            );
+            await store.save(note, existing ? draft.updatedAt : undefined);
             onSaved(note);
           } catch (failure) {
             setError(noteStorageMessage(failure));

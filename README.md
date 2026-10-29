@@ -4,7 +4,7 @@ A focused interview-preparation workspace for engineering students. Practice DSA
 
 ## Setup
 
-Requires Node.js 22+ (Node 24 tested), npm, and a modern browser. No database, login, API keys, or hosting provider is required.
+Requires Node.js 22+ (Node 24 tested), npm, and a modern browser. The public Demo Workspace works without credentials. Phase 03A accounts require the public Supabase configuration described in [authentication setup](docs/authentication.md); no application database tables are used.
 
 ```sh
 git clone https://github.com/pandeyshivam707/GrindBoard.git
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-For browser checks, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. The suite starts a dev server automatically or reuses port 3000 outside CI. It exercises navigation, tasks, persistence, workspaces, settings/reset, revisions, keyboard search, mobile behavior, accessibility, and overflow at 1600/1440/1280/768/390px. Captures are saved in `.cache/screenshots/`; failed traces are in `test-results/`.
+For browser checks, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. The suite starts an isolated local app on port 3100 and a loopback-only mocked Auth service on 54329; it never submits credentials, sends emails or creates users in your real Supabase project. Stop other dev servers for this checkout first (Next.js uses one development lock). It exercises authentication plus navigation, tasks, persistence, workspaces, settings/reset, revisions, keyboard search, mobile behavior, accessibility, and overflow at 1600/1440/1280/768/390px. Captures are saved in `.cache/screenshots/`; failed traces are in `test-results/`.
 
 If system Chromium is already installed in a managed cloud environment:
 
@@ -95,6 +95,12 @@ Progress rules: curated completion = curated solves / **370**; personal completi
 
 Progress payload **v2** keeps the existing `grindboard:workspace:v1` storage key, reads v1 without reseeding, defaults `customProblems` to an empty array, and preserves existing history and preferences. Valid old storage is not rewritten merely by loading it; the next explicit state change saves v2. IndexedDB notes need no database upgrade. Notes validate custom links against their own workspace, including archived questions; unresolved links never cause the original Markdown document to be deleted. See [custom-question model and migration](docs/custom-questions.md).
 
+## Phase 03A accounts
+
+Email/password registration, sign-in, verification callbacks, recovery/password update, session refresh and local sign-out now use Supabase Auth. `/login`, `/signup`, `/forgot-password`, `/reset-password`, and server-protected `/account` reuse Grindboard's design. Google OAuth is prepared but hidden unless explicitly enabled after provider setup. Settings and the existing workspace menus show verified account identity separately from local workspace preferences.
+
+Progress and documents still stay on the device. Signing in opens an isolated local Fresh workspace for that verified account; Demo remains public and clearly labeled. Earlier unclaimed Fresh data and Markdown documents remain intact in their original storage, but are not silently assigned to the next account. No application tables, cloud sync, data upload or destructive migration is included. See [authentication setup and security boundaries](docs/authentication.md) before enabling accounts or deploying.
+
 ## Structure
 
 ```text
@@ -150,7 +156,7 @@ npm run start
 
 Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output for future packaging or containers. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. No Vercel services are used. Optional environment settings are in `.env.example`. Production deployment is intentionally not configured in this phase.
 
-Progress is local to the current browser/device. It does not sync across devices or survive clearing browser data. Accounts, a database, and backend APIs are not part of Phase 01.
+Progress is local to the current browser/device. It does not sync across devices or survive clearing browser data. Accounts were added in Phase 03A; application database tables and cloud persistence remain future phases.
 
 ## Future work
 
