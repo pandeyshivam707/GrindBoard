@@ -101,6 +101,14 @@ Email/password registration, sign-in, verification callbacks, recovery/password 
 
 Progress and documents still stay on the device. Signing in opens an isolated local Fresh workspace for that verified account; Demo remains public and clearly labeled. Earlier unclaimed Fresh data and Markdown documents remain intact in their original storage, but are not silently assigned to the next account. No application tables, cloud sync, data upload or destructive migration is included. See [authentication setup and security boundaries](docs/authentication.md) before enabling accounts or deploying.
 
+## Phase 03B database foundation
+
+Version-controlled Supabase PostgreSQL migrations now define ten tables: profiles, personal settings, one shared curated-ID registry, custom questions, preferences/quick notes, tasks, authoritative study events, revision records, original Markdown documents and many-to-many note links. Private tables use owner RLS plus explicit column grants. Composite/generated-column foreign keys reject unknown or cross-user problem/document references without privileged lookup functions. Existing IDs, local dates and revision calculations are preserved.
+
+**The application still uses browser-local persistence.** No UI, repository, Auth provider setting or saved data is migrated to the database. Hosted deployment has not been performed: the configured target reference is `shkbidttombdzfbplqed` (`grindboard-dev`), but management/database credentials are not available. Never deploy to the older production project as a fallback.
+
+See [database architecture, ER diagram, limits, mappings, test results and deployment checklist](docs/supabase-database.md). For local PostgreSQL: `npm run db:start`, `npm run db:migrate`, `npm run db:catalog`, `npm run db:test`, `npm run db:test:concurrency`, `npm run db:types:check`, `npm run db:lint`, and `npm run db:advisors`. API tests additionally require the local Auth/PostgREST stack (`npm run db:test:api`). All database commands are explicitly local; the documented hosted deployment requires separate identity/schema verification. Supabase CLI 2.122.0 is pinned as a development dependency.
+
 ## Structure
 
 ```text
