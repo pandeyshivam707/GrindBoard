@@ -5,7 +5,14 @@ export function PersistenceStatus({ loading = false }: { loading?: boolean }) {
   const { persistence, refresh, dispatch } = useWorkspace();
   const failed =
     persistence &&
-    ["error", "conflict", "offline", "session"].includes(persistence.status);
+    [
+      "error",
+      "conflict",
+      "offline",
+      "session",
+      "permission",
+      "uncertain",
+    ].includes(persistence.status);
   return (
     <div className="account-local-banner cloud-persistence-status">
       <span role={failed ? "alert" : undefined} aria-live="polite">

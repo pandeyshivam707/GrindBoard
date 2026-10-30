@@ -53,6 +53,8 @@ export function browserCloudRepository(
       signal.throwIfAborted();
       const { data: session, error: sessionError } =
         await browser.auth.getSession();
+      if (sessionError?.name === "AuthRetryableFetchError")
+        throw cloudError(sessionError);
       if (sessionError || !session.session)
         throw new CloudError(
           "session",
@@ -61,6 +63,9 @@ export function browserCloudRepository(
       const token = session.session.access_token;
       const { data, error } = await browser.auth.getUser(token);
       signal.throwIfAborted();
+      // A transport failure is not evidence of an expired or different account.
+      // Keep the existing verified-user requirement, but report recovery honestly.
+      if (error?.name === "AuthRetryableFetchError") throw cloudError(error);
       if (error || data.user?.id !== owner)
         throw new CloudError(
           "session",

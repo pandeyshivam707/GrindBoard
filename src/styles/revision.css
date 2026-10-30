@@ -1,0 +1,635 @@
+.revision-page {
+  min-width: 0;
+}
+.revision-page .page-head {
+  align-items: center;
+}
+.revision-page .stat-grid {
+  margin-bottom: 22px;
+}
+.revision-page .stat-card {
+  height: auto;
+  min-height: 132px;
+}
+.revision-page .stat-foot {
+  line-height: 1.5;
+}
+.revision-demo-note {
+  font-size: 12px;
+  color: #526959;
+  margin: -5px 0 20px;
+}
+.revision-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(275px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+.revision-queue,
+.revision-side,
+.revision-main {
+  min-width: 0;
+}
+.revision-queue .panel-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.revision-filters {
+  padding: 18px 22px 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.revision-search {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #d6e0d4;
+  border-radius: 7px;
+  padding: 0 12px;
+  color: #5b7260;
+}
+.revision-filters input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 12px 0;
+  color: #233e2c;
+  font: inherit;
+}
+.revision-search:focus-within {
+  outline: 2px solid #4c8056;
+  outline-offset: 2px;
+}
+.revision-search input:focus-visible {
+  outline: none;
+}
+.revision-filters label {
+  min-width: 0;
+}
+.revision-filters select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d6e0d4;
+  border-radius: 7px;
+  background: #fff;
+  color: #38563f;
+  padding: 8px 9px;
+  font: inherit;
+  font-size: 12px;
+}
+.revision-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 22px 16px;
+  color: #5c7061;
+  font-size: 12px;
+}
+.revision-queue-list,
+.revision-history-list,
+.revision-upcoming-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.revision-queue-list > li {
+  display: flex;
+  gap: 13px;
+  padding: 20px 22px;
+  border-top: 1px solid #e5ebe2;
+  align-items: center;
+  transition: background-color 0.15s;
+}
+.revision-queue-list > li:hover {
+  background: #fafbf8;
+}
+.revision-row-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #426d49;
+  background: #edf4e9;
+}
+.revision-problem-copy {
+  min-width: 0;
+  flex: 1;
+}
+.revision-problem-copy > a {
+  font-size: 14px;
+  font-weight: 650;
+  color: #263e2e;
+  overflow-wrap: anywhere;
+}
+.revision-problem-copy > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.revision-problem-copy p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0;
+  color: #536d59;
+  font-size: 12px;
+}
+.revision-problem-copy small {
+  font-size: 11px;
+  color: #627564;
+}
+.revision-notes-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  color: #416c4a;
+  font-size: 11px;
+}
+.revision-row-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.revision-row-actions .button {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.revision-due {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5e642d;
+  border-radius: 5px;
+  background: #f6f2dd;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.revision-due.is-overdue {
+  color: #9c4c2a;
+  background: #fcf0e9;
+}
+.revision-side {
+  display: grid;
+  gap: 20px;
+}
+.revision-upcoming .panel-head {
+  padding: 21px;
+}
+.revision-upcoming-list > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  margin: 0 21px;
+  padding: 13px 0;
+  border-top: 1px solid #e8ece5;
+  font-size: 12px;
+}
+.revision-upcoming-list time {
+  color: #304b37;
+  font-weight: 600;
+}
+.revision-upcoming-list > li > span {
+  color: #627364;
+}
+.revision-upcoming-list details {
+  grid-column: 1/-1;
+  color: #55735a;
+}
+.revision-upcoming-list summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.revision-upcoming-list ul {
+  padding: 6px 0 0 17px;
+  overflow-wrap: anywhere;
+}
+.revision-upcoming-list ul li {
+  margin-bottom: 7px;
+}
+.revision-guide {
+  background: #eef2e8;
+  border: 1px solid #dfe6d9;
+  border-radius: 12px;
+  padding: 24px;
+}
+.revision-guide h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 13px 0;
+  line-height: 1.3;
+}
+.revision-guide em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #477953;
+}
+.revision-guide > .eyebrow {
+  color: #45664a;
+}
+.revision-guide p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #526b57;
+}
+.revision-intervals {
+  display: flex;
+  gap: 7px;
+  margin: 20px 0;
+}
+.revision-intervals > span {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #dce5d7;
+  border-radius: 7px;
+  text-align: center;
+  padding: 9px 3px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.revision-intervals small {
+  display: block;
+  font-size: 10px;
+  color: #60705e;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.revision-muted {
+  font-size: 12px !important;
+  line-height: 1.6;
+  color: #5b6e60;
+}
+.revision-history {
+  margin-top: 22px;
+}
+.revision-history-list > li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #e6ebe2;
+  padding: 15px 24px;
+  font-size: 12px;
+}
+.revision-history-list > li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.revision-history-list b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.revision-history-list small {
+  display: block;
+  margin-top: 5px;
+  color: #647564;
+  font-size: 11px;
+}
+.revision-history-list time {
+  color: #526a56;
+  font-variant-numeric: tabular-nums;
+}
+.revision-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-top: 1px solid #e6ebe2;
+  gap: 10px;
+  font-size: 12px;
+  color: #5b705e;
+}
+.revision-pagination .button {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.revision-empty {
+  padding: 55px 24px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: #52705a;
+  gap: 12px;
+}
+.revision-empty h3 {
+  font-size: 19px;
+  color: #2a4332;
+  margin: 4px 0 0;
+}
+.revision-empty p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin: 0 0 4px;
+}
+.revision-empty-copy,
+.revision-data-note {
+  padding: 15px 24px 25px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5b705d;
+}
+.revision-data-note {
+  color: #8b542d;
+}
+.revision-finished-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #3b6d44;
+  background: #eaf2e3;
+}
+.revision-neutral-icon {
+  background: #f1f3ee;
+  color: #64705e;
+}
+.revision-session.dialog-content {
+  width: min(650px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+}
+.revision-session .dialog-header {
+  padding: 24px 50px 20px 25px;
+  margin-bottom: 0;
+  border-bottom: 1px solid #e5eade;
+}
+.revision-session-body {
+  padding: 0 25px 22px;
+}
+.revision-session-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #576c5c;
+  font-size: 12px;
+  padding-top: 15px;
+}
+.revision-session progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #587f3d;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 3px;
+}
+.revision-session-heading {
+  padding: 20px 0;
+}
+.revision-session-heading h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.revision-session-heading p {
+  font-size: 13px;
+  color: #5c715f;
+  margin: 0;
+}
+.revision-recall {
+  border: 1px solid #e0e7d9;
+  border-radius: 9px;
+  background: #f5f7f1;
+  padding: 20px;
+}
+.revision-recall h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.revision-recall p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5e715e;
+  margin: 8px 0 12px;
+}
+.revision-recall ul {
+  padding-left: 19px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+}
+.revision-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+.revision-resource-links .button {
+  font-size: 12px;
+  min-height: 40px;
+  padding: 9px 12px;
+}
+.revision-resource-links .problem-read-notes {
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #d5dfce;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.revision-resource-links .link-label {
+  font-size: 12px;
+}
+.revision-confirmation {
+  border-top: 1px solid #e2e8dd;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.revision-confirmation b {
+  font-size: 14px;
+}
+.revision-confirmation p {
+  font-size: 12px;
+  color: #5c715f;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+.revision-session-actions {
+  padding: 12px 0 20px;
+  border: 0;
+}
+.revision-session-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e1e7dc;
+  padding-top: 15px;
+}
+.revision-session-bottom .text-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.revision-message:not(:empty),
+.revision-recovery {
+  background: #eef5e7;
+  border: 1px solid #d5e2cd;
+  color: #365d40;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.revision-message.is-error,
+.revision-recovery {
+  background: #fbf5e9;
+  border-color: #e7dac0;
+  color: #81532d;
+}
+.revision-session-finished {
+  padding: 36px 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 15px;
+}
+.revision-session-finished h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.revision-session-finished p {
+  font-size: 13px;
+  color: #5c715f;
+  line-height: 1.8;
+  margin: 0;
+}
+@media (min-width: 1280px) {
+  .revision-page .stat-number {
+    font-size: 30px;
+  }
+}
+@media (max-width: 1279px) {
+  .revision-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.85fr);
+    gap: 16px;
+  }
+  .revision-queue-list > li {
+    padding: 18px 16px;
+    gap: 10px;
+  }
+  .revision-row-icon {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .revision-layout {
+    grid-template-columns: 1fr;
+  }
+  .revision-side {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .revision-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .revision-page .page-head {
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .revision-page .page-head > .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .revision-page .stat-card {
+    padding: 15px;
+    min-height: 132px;
+  }
+  .revision-page .stat-top {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .revision-page .stat-symbol {
+    display: none;
+  }
+  .revision-side {
+    grid-template-columns: 1fr;
+  }
+  .revision-filters {
+    padding: 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .revision-filters > label:last-child {
+    grid-column: 1/-1;
+  }
+  .revision-results {
+    padding: 0 16px 14px;
+  }
+  .revision-queue-list > li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px 16px;
+  }
+  .revision-problem-copy {
+    flex-basis: calc(100% - 5px);
+  }
+  .revision-row-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+  }
+  .revision-history-list > li {
+    flex-wrap: wrap;
+    padding: 15px 18px;
+    gap: 10px;
+  }
+  .revision-history-list > li > div {
+    flex-basis: 100%;
+  }
+  .revision-history-list .text-button {
+    margin-left: auto;
+  }
+  .revision-session-body {
+    padding: 0 18px 18px;
+  }
+  .revision-session .dialog-header {
+    padding: 22px 40px 18px 18px;
+  }
+  .revision-session-heading h2 {
+    font-size: 23px;
+  }
+  .revision-session-actions {
+    flex-wrap: wrap;
+  }
+  .revision-session-actions .button {
+    flex: 1;
+    justify-content: center;
+  }
+  .revision-session-bottom {
+    align-items: center;
+  }
+  .revision-session-bottom .text-button {
+    font-size: 11px;
+  }
+  .revision-recall {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revision-queue-list > li {
+    transition: none;
+  }
+}

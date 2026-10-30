@@ -9,10 +9,14 @@ export function ReadStudyNotes({
   problemId,
   title,
   notes,
+  newTab = false,
+  showLabel = false,
 }: {
   problemId: string;
   title: string;
   notes: readonly MarkdownNote[];
+  newTab?: boolean;
+  showLabel?: boolean;
 }) {
   if (!notes.length) return null;
   const href = (note: MarkdownNote) =>
@@ -23,9 +27,12 @@ export function ReadStudyNotes({
         <Link
           className="problem-read-notes"
           href={href(notes[0])}
+          target={newTab ? "_blank" : undefined}
+          rel={newTab ? "noopener noreferrer" : undefined}
           aria-label={`Read study notes for ${title}`}
         >
           <BookOpen size={16} />
+          {showLabel && "Open linked notes"}
         </Link>
       </Tooltip>
     );
@@ -37,6 +44,7 @@ export function ReadStudyNotes({
           aria-label={`Read study notes for ${title}`}
         >
           <BookOpen size={16} />
+          {showLabel && `Open linked notes (${notes.length})`}
         </DropdownMenu.Trigger>
       </Tooltip>
       <DropdownMenu.Portal>
@@ -51,7 +59,12 @@ export function ReadStudyNotes({
           </DropdownMenu.Label>
           {notes.map((note) => (
             <DropdownMenu.Item key={note.id} asChild>
-              <Link href={href(note)} className="dropdown-item">
+              <Link
+                href={href(note)}
+                className="dropdown-item"
+                target={newTab ? "_blank" : undefined}
+                rel={newTab ? "noopener noreferrer" : undefined}
+              >
                 <BookOpen size={14} />
                 {note.title}
               </Link>
