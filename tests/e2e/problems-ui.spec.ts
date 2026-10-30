@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, cloudWorkspace } from "./fixtures";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -186,33 +186,17 @@ test("failed note persistence retains the draft instead of closing or claiming a
   await details
     .getByLabel("Personal notes", { exact: true })
     .fill("Do not lose this draft.");
-  await page.evaluate(() => {
-    const original = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (key, value) {
-      if (
-        key ===
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1"
-      )
-        throw new DOMException("Full", "QuotaExceededError");
-      return original.call(this, key, value);
-    };
-  });
+  await page.route("**/rest/v1/rpc/workspace_save_problem", (route) => route.abort("failed"));
   await details.getByRole("button", { name: "Save note", exact: true }).click();
   await expect(details).toBeVisible();
   await expect(details.getByRole("alert")).toContainText(
-    "saving cannot be confirmed",
+    "could not be confirmed",
   );
   await expect(
     details.getByLabel("Personal notes", { exact: true }),
   ).toHaveValue("Do not lose this draft.");
   await expect(page.locator(".problem-save-feedback")).toHaveCount(0);
-  const saved = await page.evaluate(() =>
-    JSON.parse(
-      localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-      )!,
-    ),
-  );
+  const saved = await cloudWorkspace(page);
   expect(
     saved.workspaces.fresh.problemPreferences["two-sum"]?.notes,
   ).toBeUndefined();
@@ -301,13 +285,7 @@ test("topic picker reopens the full list after selection, supports keyboard and 
   await expect(
     page.getByRole("dialog", { name: "Topic chooser regression", exact: true }),
   ).toBeVisible();
-  const saved = await page.evaluate(() =>
-    JSON.parse(
-      localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-      )!,
-    ),
-  );
+  const saved = await cloudWorkspace(page);
   expect(saved.workspaces.fresh.customProblems[0].topic).toBe(
     "My original topic",
   );

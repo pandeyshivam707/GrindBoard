@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, cloudWorkspace } from "./fixtures";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -41,15 +41,12 @@ async function add(
   await expect(
     page.getByRole("dialog", { name: title, exact: true }),
   ).toBeVisible();
-  return page.evaluate(() => {
-    const data = JSON.parse(
-      localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-      )!,
-    );
-    return data.workspaces[data.activeWorkspace].customProblems.at(-1)
-      .id as string;
-  });
+  const personal = (await cloudWorkspace(page)).workspaces.fresh.customProblems.find((p) => p.title === title);
+  if (personal) return personal.id;
+  return page.evaluate((title) => {
+    const demo = JSON.parse(localStorage.getItem("grindboard:public-demo:v1")!);
+    return demo.workspaces.demo.customProblems.find((p: { title: string; id: string }) => p.title === title).id as string;
+  }, title);
 }
 async function studyNote(page: Page, title: string, alsoLink?: string) {
   await page
@@ -75,13 +72,7 @@ async function studyNote(page: Page, title: string, alsoLink?: string) {
   await expect(editor).toHaveCount(0);
 }
 async function state(page: Page) {
-  return page.evaluate(() =>
-    JSON.parse(
-      localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-      )!,
-    ),
-  );
+  return cloudWorkspace(page);
 }
 
 test("a personal question is a valid Notes Library link, direct reader origin, search result and persistent progress record", async ({
@@ -365,21 +356,22 @@ test("custom task undo, archiving and due reviews preserve history and honest de
       name: "Complete Archived interval practice",
       exact: true,
     })
-    .check();
+    .click();
   await expect(page.getByTestId("solved-count")).toHaveText("1 / 371");
   await page
     .getByRole("checkbox", {
       name: "Complete Archived interval practice",
       exact: true,
     })
-    .uncheck();
+    .click();
   await expect(page.getByTestId("solved-count")).toHaveText("0 / 371");
   await page
     .getByRole("checkbox", {
       name: "Complete Archived interval practice",
       exact: true,
     })
-    .check();
+    .click();
+  await expect(page.getByTestId("solved-count")).toHaveText("1 / 371");
   const before = (await state(page)).workspaces.fresh;
   await page.goto(`/problems?problem=${encodeURIComponent(id)}`);
   await page
@@ -427,6 +419,7 @@ test("custom task undo, archiving and due reviews preserve history and honest de
   await page
     .getByRole("button", { name: "I reviewed this", exact: true })
     .click();
+  await expect(page.locator(".review-notice")).toContainText("review recorded");
   expect((await state(page)).workspaces.fresh.revisions[0].nextReviewOn).toBe(
     "2026-11-02",
   );
@@ -438,6 +431,7 @@ test("custom task undo, archiving and due reviews preserve history and honest de
     .getByRole("dialog", { name: "Restore personal question?", exact: true })
     .getByRole("button", { name: "Restore question", exact: true })
     .click();
+  await expect(page.getByRole("dialog", { name: "Restore personal question?", exact: true })).toHaveCount(0);
   expect((await state(page)).workspaces.fresh.customProblems[0]).toMatchObject({
     id,
     archived: false,

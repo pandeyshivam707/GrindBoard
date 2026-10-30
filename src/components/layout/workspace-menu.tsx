@@ -37,7 +37,7 @@ export function WorkspaceMenu({ compact = false }: { compact?: boolean }) {
               <small>
                 {workspace.mode === "demo"
                   ? "Demo · sample data"
-                  : "Personal · browser only"}
+                  : "Personal · cloud workspace"}
               </small>
             </span>
             <ChevronDown size={15} />

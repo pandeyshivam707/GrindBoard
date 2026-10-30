@@ -1,6 +1,26 @@
 // Isolated Supabase Auth protocol double. Never loaded by the application.
 import { createServer } from "node:http";
 import { createHmac, randomUUID } from "node:crypto";
+import { localStatus, localSql } from "./local-database.mjs";
+
+// Auth remains a protocol double for deterministic email/OAuth/session tests.
+// Database requests go to REAL local PostgREST with ordinary authenticated JWTs.
+// Separate API tests obtain actual GoTrue sessions; no service-role API client.
+const fixtureIds = new Set();
+function provision(record) {
+  if (fixtureIds.has(record.id)) return;
+  if (!/^[0-9a-f-]{36}$/.test(record.id)) throw new Error("Invalid fixture ID");
+  const existing = localSql(`select email from auth.users where id='${record.id}'`);
+  const fixtureEmail = `fixture-${record.id}@example.test`;
+  if (existing && existing !== fixtureEmail)
+    throw new Error("Refusing to adopt a non-fixture Auth user.");
+  if (existing) {
+    // Recover ONLY our exact local fixture namespace after an interrupted test
+    // runner. No hosted URL, arbitrary account ID, or user data is accepted.
+    localSql(`delete from public.profiles where id='${record.id}'`);
+  } else localSql(`insert into auth.users(id,email) values('${record.id}','${fixtureEmail}')`);
+  fixtureIds.add(record.id);
+}
 
 const port = 54329;
 const key = "sb_publishable_grindboard_isolated_tests_only";
@@ -62,7 +82,7 @@ function session(record, lifetime = 3600) {
   ).toString("base64url");
   const signature = createHmac(
     "sha256",
-    "test-service-only-not-a-real-credential",
+    localStatus.JWT_SECRET,
   )
     .update(`${header}.${payload}`)
     .digest("base64url");
@@ -86,9 +106,10 @@ const server = createServer(async (request, response) => {
   );
   response.setHeader(
     "Access-Control-Allow-Headers",
-    "authorization, apikey, content-type, x-client-info, x-supabase-api-version",
+    "authorization, apikey, content-type, x-client-info, x-supabase-api-version, prefer, range, range-unit, accept-profile, content-profile, x-upsert",
   );
-  response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
+  response.setHeader("Access-Control-Allow-Methods", "GET, HEAD, POST, PATCH, DELETE, PUT, OPTIONS");
+  response.setHeader("Access-Control-Expose-Headers", "content-range, range-unit, preference-applied");
   const send = (status, value) => {
     response.writeHead(status);
     response.end(JSON.stringify(value));
@@ -102,6 +123,11 @@ const server = createServer(async (request, response) => {
     return response.end();
   }
   if (url.pathname === "/health") return send(200, { isolated: true });
+  if (url.pathname === "/__test/reset" && request.method === "POST") {
+    // Only fixture IDs created by THIS process. Never reset the database/users.
+    for (const id of fixtureIds) localSql(`delete from public.profiles where id='${id}'`);
+    return send(200, {});
+  }
   if (url.pathname === "/__test/stats") return send(200, { refreshCount });
   if (url.pathname === "/__test/revoke" && request.method === "POST") {
     let text = "";
@@ -129,7 +155,7 @@ const server = createServer(async (request, response) => {
       code: "bad_key",
     });
   let body = {};
-  if (["POST", "PUT"].includes(request.method)) {
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method)) {
     let text = "";
     for await (const chunk of request) text += chunk;
     try {
@@ -147,6 +173,43 @@ const server = createServer(async (request, response) => {
     });
   const token = request.headers.authorization?.replace(/^Bearer /, "");
   const active = sessions.get(token);
+  if (url.pathname.startsWith("/rest/v1/")) {
+    if (!active) return send(401, { code: "PGRST301", message: "Sign in again" });
+    const headers = { apikey: localStatus.PUBLISHABLE_KEY, authorization: `Bearer ${token}` };
+    for (const name of ["content-type", "accept", "prefer", "range", "range-unit", "accept-profile", "content-profile"])
+      if (request.headers[name]) headers[name] = request.headers[name];
+    const upstream = await fetch(localStatus.API_URL + url.pathname + url.search, {
+      method: request.method, headers,
+      ...(["GET", "HEAD"].includes(request.method) ? {} : { body: JSON.stringify(body) }),
+      signal: AbortSignal.timeout(20000),
+    });
+    for (const name of ["content-type", "content-range", "range-unit", "preference-applied"])
+      if (upstream.headers.has(name)) response.setHeader(name, upstream.headers.get(name));
+    response.writeHead(upstream.status);
+    return response.end(await upstream.text());
+  }
+  if (url.pathname === "/__test/workspace") {
+    const id = url.searchParams.get("userId") ?? defaultId;
+    if (!fixtureIds.has(id)) return send(404, {});
+    const rows = (table) => JSON.parse(localSql(`select coalesce(json_agg(t),'[]') from public.${table} t where user_id='${id}'`));
+    const settings = rows("user_settings")[0];
+    return send(200, { version: 2, activeWorkspace: "fresh", workspaces: { fresh: {
+      mode: "fresh", displayName: settings?.workspace_display_name ?? "", weeklyGoal: settings?.weekly_goal ?? 15,
+      tasks: rows("study_tasks").map((t) => ({ id: t.id, title: t.title, category: t.category, problemId: t.problem_id, url: t.url, completedOn: t.completed_on })),
+      events: rows("study_events").map((e) => ({ id: e.id, kind: e.kind, date: e.date, problemId: e.problem_id, label: e.label })),
+      revisions: rows("revision_records").map((r) => ({ problemId: r.problem_id, lastReviewedOn: r.last_reviewed_on, nextReviewOn: r.next_review_on, step: r.step })),
+      problemPreferences: Object.fromEntries(rows("problem_preferences").map((p) => [p.problem_id, { attempted: p.attempted, bookmarked: p.bookmarked, notes: p.notes }])),
+      customProblems: rows("custom_problems").map((p) => ({ id: p.id, title: p.title, topic: p.topic, difficulty: p.difficulty, description: p.description, url: p.url, archived: p.archived, origin: "custom", sourceTopicUrl: "", createdAt: p.created_at, updatedAt: p.updated_at })),
+    } } });
+  }
+  if (url.pathname === "/__test/notes") {
+    if (!fixtureIds.has(defaultId)) return send(404, {});
+    const notes = JSON.parse(localSql(`select coalesce(json_agg(t),'[]') from public.markdown_notes t where user_id='${defaultId}'`));
+    const links = JSON.parse(localSql(`select coalesce(json_agg(t),'[]') from public.note_problem_links t where user_id='${defaultId}'`));
+    return send(200, notes.map((n) => ({ id: n.id, workspace: "fresh", title: n.title, markdown: n.markdown,
+      originalFilename: n.original_filename, createdAt: n.created_at, updatedAt: n.updated_at,
+      linkedProblemIds: links.filter((l) => l.note_id === n.id).map((l) => l.problem_id) })));
+  }
   if (url.pathname === "/auth/v1/settings")
     return send(200, {
       external: { email: true, google: true },
@@ -165,6 +228,7 @@ const server = createServer(async (request, response) => {
     if (body.email === "unconfirmed@example.test")
       return invalid("email_not_confirmed");
     if (!record || body.password !== record.password) return invalid();
+    provision(record);
     return send(
       200,
       session(record, record.email === "refresh@example.test" ? -60 : 3600),
@@ -198,6 +262,7 @@ const server = createServer(async (request, response) => {
     const record = users.get(flow.email);
     if (!record) return invalid("otp_expired");
     record.email_confirmed_at = new Date().toISOString();
+    provision(record);
     return send(200, session(record));
   }
   if (url.pathname === "/auth/v1/user") {
@@ -222,4 +287,10 @@ server.listen(port, "127.0.0.1", () =>
   console.log(`Isolated Auth test service ready on 127.0.0.1:${port}`),
 );
 for (const signal of ["SIGTERM", "SIGINT"])
-  process.on(signal, () => server.close(() => process.exit(0)));
+  process.on(signal, () => {
+    server.closeAllConnections();
+    server.close(() => {
+    for (const id of fixtureIds) localSql(`delete from auth.users where id='${id}'`);
+    process.exit(0);
+    });
+  });

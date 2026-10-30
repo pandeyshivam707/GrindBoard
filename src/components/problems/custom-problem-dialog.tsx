@@ -11,6 +11,7 @@ import {
 } from "@/features/problems/custom-model";
 import { localDateKey } from "@/lib/calculations/dates";
 import { TopicCombobox } from "./topic-combobox";
+import { workspaceStore } from "@/features/workspace/store";
 import type {
   CustomProblem,
   Difficulty,
@@ -38,20 +39,23 @@ export function CustomProblemDialog({
     useState<ProblemStatus>("not-started");
   const [quickNotes, setQuickNotes] = useState("");
   const [error, setError] = useState("");
+  const [expectedUpdatedAt] = useState(problem?.updatedAt);
+  const [saving, setSaving] = useState(false);
+  const [createdProblem, setCreatedProblem] = useState<CustomProblem | null>(null);
   if (!workspace) return null;
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open && !saving) onClose();
       }}
       title={problem ? "Edit personal question" : "Add personal question"}
-      description="Your own DSA question, kept in this local workspace. The curated collection stays unchanged."
+      description={`Your own DSA question, kept in ${workspace.mode === "demo" ? "this local Demo" : "your personal cloud"} workspace. The curated collection stays unchanged.`}
       className="custom-problem-dialog"
     >
       <form
         className="form-stack custom-problem-form"
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
           setError("");
           const parsed = customFieldsSchema.safeParse({
@@ -84,18 +88,21 @@ export function CustomProblemDialog({
           ).toISOString();
           const next = problem
             ? { ...problem, ...parsed.data, updatedAt: now }
-            : createCustomProblem(parsed.data, now);
-          const accepted = dispatch({
+            : { ...(createdProblem ?? createCustomProblem(parsed.data, now)), ...parsed.data };
+          if (!problem) setCreatedProblem(next);
+          setSaving(true);
+          const accepted = await dispatch({
             type: "save-custom-problem",
             problem: next,
-            expectedUpdatedAt: problem?.updatedAt,
+            expectedUpdatedAt,
             date: localDateKey(),
             initialStatus: problem ? undefined : initialStatus,
             quickNotes: problem ? undefined : quickNotes,
           });
-          if (!accepted) {
+          setSaving(false);
+          if (!accepted || workspaceStore.getSaveWarning()) {
             setError(
-              "This question changed or could not be updated. Your draft is still here; close and reopen the question to retry.",
+              workspaceStore.getSaveWarning() ?? "This question changed or could not be updated. Your draft is still here; close and reopen the question to retry.",
             );
             return;
           }
@@ -207,7 +214,7 @@ export function CustomProblemDialog({
           >
             Cancel
           </button>
-          <button type="submit" className="button button-dark">
+          <button type="submit" className="button button-dark" disabled={saving}>
             {problem ? <Save size={15} /> : <Plus size={15} />}
             {problem ? "Save question" : "Add question"}
           </button>

@@ -13,9 +13,16 @@ export function useWorkspace() {
     serverSnapshot,
   );
   const scopeVersion = workspaceStore.getScopeVersion();
+  const mode = snapshot?.data.activeWorkspace;
+  const persistence = useSyncExternalStore(
+    workspaceStore.subscribe,
+    workspaceStore.getPersistence,
+    serverSnapshot,
+  );
   const dispatch = useCallback(
-    (action: AppAction) => workspaceStore.dispatch(action, scopeVersion),
-    [scopeVersion],
+    (action: AppAction, expectedVersion?: string) =>
+      workspaceStore.dispatch(action, scopeVersion, expectedVersion, mode),
+    [scopeVersion, mode],
   );
   return {
     data: snapshot?.data ?? null,
@@ -23,6 +30,8 @@ export function useWorkspace() {
       ? snapshot.data.workspaces[snapshot.data.activeWorkspace]
       : null,
     warning: snapshot?.warning,
+    persistence,
+    refresh: workspaceStore.refresh,
     dispatch,
   };
 }

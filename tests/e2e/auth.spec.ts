@@ -4,9 +4,17 @@ import {
   TEST_ACCOUNT_ID,
   TEST_STORAGE_KEY,
   TEST_NOTES_DATABASE,
+  cloudWorkspace,
 } from "./fixtures";
 
 test.use({ viewport: { width: 1600, height: 1000 } });
+test.beforeEach(async ({ page, request }) => {
+  await request.post("http://127.0.0.1:54329/__test/reset");
+  // Existing account-local bytes must remain untouched during the rollout.
+  await page.addInitScript((key) => {
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, "Legacy account bytes — do not adopt or overwrite");
+  }, TEST_STORAGE_KEY);
+});
 
 async function login(
   page: Page,
@@ -185,6 +193,8 @@ test("verified sessions restore after refresh, show real account information, an
     .getByLabel("Personal notes", { exact: true })
     .fill("Only this account should see this.");
   await page.getByRole("button", { name: "Save note", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect((await cloudWorkspace(page)).workspaces.fresh.problemPreferences["two-sum"].notes).toBe("Only this account should see this.");
   const saved = await page.evaluate(
     (key) => localStorage.getItem(key),
     TEST_STORAGE_KEY,

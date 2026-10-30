@@ -33,9 +33,12 @@ export function ProblemDetails({
   onClose: () => void;
   onNoteSaved: () => void;
 }) {
-  const { dispatch } = useWorkspace();
+  const { dispatch, persistence } = useWorkspace();
+  const pending = workspace.mode === "fresh" && ["saving", "loading"].includes(persistence?.status ?? "");
   const preference = workspace.problemPreferences[problem.id];
   const [notes, setNotes] = useState(preference?.notes ?? "");
+  const [originalNotes] = useState(preference?.notes ?? "");
+  const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const status = problemStatus(workspace, problem.id, today);
   return (
@@ -87,6 +90,7 @@ export function ProblemDetails({
         <select
           id="detail-status"
           value={status}
+          disabled={pending}
           onChange={(event) =>
             dispatch({
               type: "problem-status",
@@ -105,6 +109,7 @@ export function ProblemDetails({
         <button
           className="button button-outline"
           aria-pressed={preference?.bookmarked ?? false}
+          disabled={pending}
           onClick={() =>
             dispatch({ type: "problem-bookmark", problemId: problem.id })
           }
@@ -122,16 +127,22 @@ export function ProblemDetails({
       </p>
       <ProblemStudyNotes problemId={problem.id} mode={workspace.mode} />
       <form
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault();
-          const accepted = dispatch({
+          if ((preference?.notes ?? "") !== originalNotes) {
+            setNotice("This note changed elsewhere. Your draft is still here; copy it, then close and reopen this question to review the latest note.");
+            return;
+          }
+          setSaving(true);
+          const accepted = await dispatch({
             type: "problem-note",
             problemId: problem.id,
             notes,
           });
+          setSaving(false);
           if (!accepted) {
             setNotice(
-              "This note could not be updated. Your draft is still here; please try again.",
+              workspaceStore.getSaveWarning() ?? "This note could not be updated. Your draft is still here; please try again.",
             );
             return;
           }
@@ -163,7 +174,7 @@ export function ProblemDetails({
           aria-describedby="notes-help"
         />
         <small id="notes-help">
-          Private to this browser and workspace. {notes.length.toLocaleString()}{" "}
+          {workspace.mode === "demo" ? "Private to this browser and Demo workspace." : "Private to your account."} {notes.length.toLocaleString()}{" "}
           / 10,000 characters.
         </small>
         <div>
@@ -172,7 +183,7 @@ export function ProblemDetails({
               {notice}
             </p>
           )}
-          <button className="button button-dark" type="submit">
+          <button className="button button-dark" type="submit" disabled={saving || pending}>
             <Save size={15} />
             Save note
           </button>

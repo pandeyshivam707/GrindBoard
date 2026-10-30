@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, cloudWorkspace, cloudNotes } from "./fixtures";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -69,30 +69,7 @@ test("import previews can be cancelled; repeated filenames stay separate; origin
   }
   await expect(page.locator(".note-list-row")).toHaveCount(2);
   await expect(page.getByRole("button", { name: /Download/i })).toHaveCount(0);
-  const sources = await page.evaluate(
-    () =>
-      new Promise<string[]>((resolve, reject) => {
-        const open = indexedDB.open(
-          "grindboard:account:00000000-0000-4000-8000-000000000001:markdown-notes",
-          1,
-        );
-        open.onsuccess = () => {
-          const db = open.result;
-          const tx = db.transaction("documents", "readonly");
-          const rows = tx
-            .objectStore("documents")
-            .index("workspace")
-            .getAll("fresh");
-          rows.onsuccess = () =>
-            resolve(
-              rows.result.map((note: { markdown: string }) => note.markdown),
-            );
-          tx.oncomplete = () => db.close();
-          tx.onerror = () => reject(tx.error);
-        };
-        open.onerror = () => reject(open.error);
-      }),
-  );
+  const sources = (await cloudNotes(page)).map((note) => note.markdown);
   expect(sources).toEqual([SOURCE, SOURCE]);
   await page.reload();
   await expect(page.locator(".note-list-row")).toHaveCount(2);
@@ -127,21 +104,14 @@ test("problem-linked imports open a safe shell-free reader, refresh, and return 
   await expect(
     problem.getByRole("link", { name: "Practice on LeetCode" }),
   ).toHaveAttribute("href", "https://leetcode.com/problems/two-sum/");
-  const before = await page.evaluate(
-    () =>
-      JSON.parse(
-        localStorage.getItem(
-          "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-        )!,
-      ).workspaces.fresh,
-  );
+  const before = (await cloudWorkspace(page)).workspaces.fresh;
   await pickFile(page);
   await page
     .getByRole("dialog", { name: "Import Markdown", exact: true })
     .getByRole("button", { name: "Import note", exact: true })
     .click();
   await expect(
-    problem.getByText(/saved in this browser’s fresh workspace/),
+    problem.getByText(/saved to your account/),
   ).toBeVisible();
   await problem.locator(".problem-study-notes").scrollIntoViewIfNeeded();
   await page.screenshot({
@@ -187,14 +157,7 @@ test("problem-linked imports open a safe shell-free reader, refresh, and return 
   await expect(
     problem.getByLabel("Personal notes", { exact: true }),
   ).toHaveValue("My existing plain-text approach.");
-  const after = await page.evaluate(
-    () =>
-      JSON.parse(
-        localStorage.getItem(
-          "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-        )!,
-      ).workspaces.fresh,
-  );
+  const after = (await cloudWorkspace(page)).workspaces.fresh;
   expect(after).toEqual(before);
   await page.keyboard.press("Escape");
   await page.goto("/dashboard");
@@ -307,7 +270,9 @@ test("create, edit, search, sorting, shared problem links, confirmed unlink and 
 test("invalid imports and quota failures keep drafts without reporting a successful save", async ({
   page,
 }) => {
-  await fresh(page);
+  // IndexedDB quota is a Demo contract; personal cloud failures are covered by
+  // cloud-persistence.spec.ts and real database transaction tests.
+  await page.goto("/notes");
   for (const [filename, content, mime] of [
     ["wrong.txt", "text", "text/plain"],
     ["empty.md", "", "text/markdown"],
@@ -393,7 +358,7 @@ test("workspace isolation and confirmed reset include only the selected workspac
   ).toBeVisible();
 });
 
-test("unavailable IndexedDB is explicit and never clears existing progress", async ({
+test("unavailable Demo IndexedDB is explicit and never clears existing progress", async ({
   page,
 }) => {
   await page.addInitScript(() =>
@@ -403,7 +368,7 @@ test("unavailable IndexedDB is explicit and never clears existing progress", asy
       },
     }),
   );
-  await fresh(page);
+  await page.goto("/notes");
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
     "unavailable",
   );
@@ -433,10 +398,10 @@ test("unavailable IndexedDB is explicit and never clears existing progress", asy
     .getByRole("button", { name: "Save preferences", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Reset fresh workspace", exact: true })
+    .getByRole("button", { name: "Reset demo workspace", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Yes, reset fresh workspace", exact: true })
+    .getByRole("button", { name: "Yes, reset demo workspace", exact: true })
     .click();
   await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
     "Workspace was not reset",
@@ -448,7 +413,7 @@ test("unavailable IndexedDB is explicit and never clears existing progress", asy
     "Keep this setting",
   );
   await page.goto("/dashboard");
-  await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");
+  await expect(page.getByTestId("solved-count")).toHaveText("14 / 370");
 });
 
 test("notes and Focus Mode are accessible, responsive and quiet at every requested width", async ({

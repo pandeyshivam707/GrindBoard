@@ -94,7 +94,10 @@ function Tracker({
   selectedId?: string;
   onNoteSaved: (title: string) => void;
 }) {
-  const { dispatch } = useWorkspace();
+  const { dispatch, persistence } = useWorkspace();
+  const pending =
+    workspace.mode === "fresh" &&
+    ["saving", "loading"].includes(persistence?.status ?? "");
   const router = useRouter();
   const [filters, setFilters] = useState<ProblemFilters>(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
@@ -115,6 +118,7 @@ function Tracker({
     selectedId && getProblem(workspace, selectedId) ? selectedId : null,
   );
   const [lastSelectedId, setLastSelectedId] = useState(selectedId);
+  const [pendingUrlClear, setPendingUrlClear] = useState<string | null>(null);
   // URL cleanup must not remount the library or erase newly entered filters.
   // A new deep link still selects its question; clearing an older link must
   // not close a different question the user has opened in the meantime.
@@ -122,9 +126,13 @@ function Tracker({
     setLastSelectedId(selectedId);
     if (selectedId) {
       setOpenId(getProblem(workspace, selectedId) ? selectedId : null);
-    } else if (openId === lastSelectedId) {
+    } else if (
+      openId === lastSelectedId &&
+      pendingUrlClear !== lastSelectedId
+    ) {
       setOpenId(null);
     }
+    setPendingUrlClear(null);
   }
   const results = filterProblems(workspace, filters, today);
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
@@ -148,7 +156,10 @@ function Tracker({
   const openProblem = openId ? getProblem(workspace, openId) : undefined;
   const closeProblem = () => {
     setOpenId(null);
-    if (selectedId) router.replace("/problems", { scroll: false });
+    if (selectedId) {
+      setPendingUrlClear(selectedId);
+      router.replace("/problems", { scroll: false });
+    }
   };
   return (
     <>
@@ -166,7 +177,7 @@ function Tracker({
         <span className="subtle-chip">
           {workspace.mode === "demo"
             ? "Demo workspace · sample progress"
-            : "Personal workspace · browser-local"}
+            : "Personal workspace · cloud-backed"}
         </span>
       </div>
       {selectedId && !getProblem(workspace, selectedId) && (
@@ -400,7 +411,8 @@ function Tracker({
         >
           <table className="problem-table">
             <caption className="sr-only">
-              Catalog problems with original summaries and your local progress
+              Catalog problems with original summaries and your workspace
+              progress
             </caption>
             <thead>
               <tr>
@@ -461,6 +473,7 @@ function Tracker({
                         className={`problem-status ${status}`}
                         aria-label={`Status for ${problem.title}`}
                         value={status}
+                        disabled={pending}
                         onChange={(event) =>
                           dispatch({
                             type: "problem-status",
@@ -482,6 +495,7 @@ function Tracker({
                         <button
                           aria-label={`${preference?.bookmarked ? "Remove bookmark for" : "Bookmark"} ${problem.title}`}
                           aria-pressed={preference?.bookmarked ?? false}
+                          disabled={pending}
                           onClick={() =>
                             dispatch({
                               type: "problem-bookmark",

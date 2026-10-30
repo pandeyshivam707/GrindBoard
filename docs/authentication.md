@@ -1,5 +1,23 @@
 # Phase 03A — Supabase accounts, not cloud progress
 
+## Current Phase 03C integration
+
+The sections below describe Phase 03A's original implementation. Phase 03C now
+replaces **personal** browser-local repositories with typed, account-owned cloud
+repositories. Demo and the Auth/session security boundaries remain. Old account
+and unclaimed browser bytes are preserved without adoption, deletion or upload.
+See [cloud persistence](cloud-persistence.md) for atomic RPCs, JWT-bound requests,
+account-switch invalidation, pagination, safe save/conflict states and deployment.
+The owner externally verified Phase 03B on `grindboard-dev`; Codex did not perform
+those hosted checks. Phase 03C's new migration and hosted end-to-end verification
+are still pending owner deployment; a public publishable key cannot deploy SQL.
+
+Browser regression tests now use actual local PostgreSQL/PostgREST behind their
+loopback Auth protocol double, and require the local Supabase stack. Independent
+`npm run test:cloud` / `npm run db:test:api` suites use real local GoTrue sessions.
+None of these local results proves hosted email delivery, Google consent or
+hosted cross-device persistence.
+
 ## Boundaries and project selection
 
 This phase uses only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the running environment. There is no named-project lookup, hardcoded project reference, automatic project creation, service-role key, application SQL schema, RLS migration or progress upload. Do not use the older `grindboard-production` project. Supabase Auth owns passwords and sessions; Grindboard never stores passwords in its workspace models.

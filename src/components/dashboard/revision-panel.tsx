@@ -17,7 +17,7 @@ export function RevisionPanel({
   workspace: Workspace;
   today: DateKey;
 }) {
-  const { dispatch } = useWorkspace();
+  const { dispatch, persistence } = useWorkspace();
   const [review, setReview] = useState<RevisionRecord | null>(null);
   const [notice, setNotice] = useState("");
   const records = [...workspace.revisions].sort(
@@ -144,12 +144,14 @@ export function RevisionPanel({
             </button>
             <button
               className="button button-dark"
-              onClick={() => {
-                dispatch({
+              disabled={workspace.mode === "fresh" && ["saving", "loading"].includes(persistence?.status ?? "")}
+              onClick={async () => {
+                const accepted = await dispatch({
                   type: "complete-review",
                   problemId: review.problemId,
                   date: today,
                 });
+                if (!accepted) return;
                 setNotice(`${problem.title}: review recorded.`);
                 setReview(null);
               }}

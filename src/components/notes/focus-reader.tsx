@@ -11,6 +11,7 @@ import { MarkdownView } from "./markdown-view";
 import { NotesFeedback } from "./notes-feedback";
 import type { WorkspaceMode } from "@/types/workspace";
 import "@/styles/notes.css";
+import { PersistenceStatus } from "@/components/layout/persistence-status";
 
 export function FocusReader({
   noteId,
@@ -22,8 +23,9 @@ export function FocusReader({
   const { workspace, warning } = useWorkspace();
   if (!workspace)
     return (
-      <main className="reader-loading" role="status">
+      <main className="reader-loading">
         Opening your reading space…
+        <PersistenceStatus loading />
       </main>
     );
   return (
@@ -90,6 +92,7 @@ function Reader({
         </div>
       </header>
       <main id="reader-content" className="reader-content" tabIndex={-1}>
+        {mode === "fresh" && <PersistenceStatus />}
         <NotesFeedback snapshot={snapshot} retry={() => void store.reload()} />
         {workspaceWarning && (
           <p className="note-warning" role="status">
@@ -168,7 +171,7 @@ function Reader({
               <h1>Note not found in this workspace.</h1>
               <p>
                 This document may have been deleted, or it belongs to your other
-                local workspace. Nothing has been changed.
+                workspace or account. Nothing has been changed.
               </p>
               <Link className="button button-dark" href="/notes">
                 Open Notes Library

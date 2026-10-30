@@ -117,9 +117,8 @@ export function AccountSection() {
               </div>
             </dl>
             <p className="account-local-explanation">
-              Your progress and Markdown notes are isolated to this account in
-              this browser. Cloud synchronization is not active yet. This is not
-              encrypted device storage.
+              Your personal progress and Markdown notes are saved privately to
+              your account after server confirmation. Demo remains browser-local.
             </p>
             <p className="account-local-explanation">
               Earlier browser-local progress, if any, remains preserved
@@ -138,7 +137,7 @@ export function AccountSection() {
           <>
             <p>
               You’re exploring the public Demo Workspace. Sign in to use your
-              own separate browser-local preparation space.
+              own separate cloud-backed preparation space.
             </p>
             {configurationError && (
               <p role="status" className="auth-inline-error">

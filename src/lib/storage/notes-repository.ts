@@ -11,7 +11,7 @@ export interface NotesResult {
 }
 export interface NotesRepository {
   list(workspace: WorkspaceMode): Promise<NotesResult>;
-  save(note: MarkdownNote, expectedUpdatedAt?: string): Promise<void>;
+  save(note: MarkdownNote, expectedUpdatedAt?: string): Promise<void | MarkdownNote>;
   remove(note: MarkdownNote): Promise<void>;
   clear(workspace: WorkspaceMode): Promise<void>;
   readCollection(workspace: WorkspaceMode): Promise<NoteCollection>;
