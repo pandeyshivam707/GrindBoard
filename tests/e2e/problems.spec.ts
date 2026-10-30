@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, cloudWorkspace } from "./fixtures";
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -119,13 +119,7 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
   await expect(
     page.getByText("N-th Tribonacci Number", { exact: true }),
   ).toBeVisible();
-  const saved = await page.evaluate(() =>
-    JSON.parse(
-      localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
-      )!,
-    ),
-  );
+  const saved = await cloudWorkspace(page);
   expect(saved.workspaces.fresh.revisions).toHaveLength(1);
   expect(
     saved.workspaces.fresh.events.filter(
@@ -159,7 +153,7 @@ test("old v1 workspaces retain saved events, reviews, settings, and linked tasks
   const legacy = await page.evaluate(() => {
     const data = JSON.parse(
       localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+        "grindboard:public-demo:v1",
       )!,
     );
     delete data.workspaces.demo.problemPreferences;
@@ -167,7 +161,7 @@ test("old v1 workspaces retain saved events, reviews, settings, and linked tasks
     data.workspaces.demo.displayName = "Existing student";
     data.workspaces.demo.weeklyGoal = 25;
     localStorage.setItem(
-      "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+      "grindboard:public-demo:v1",
       JSON.stringify(data),
     );
     return data;
@@ -183,7 +177,7 @@ test("old v1 workspaces retain saved events, reviews, settings, and linked tasks
   const loaded = await page.evaluate(() =>
     JSON.parse(
       localStorage.getItem(
-        "grindboard:account:00000000-0000-4000-8000-000000000001:workspace:v1",
+        "grindboard:public-demo:v1",
       )!,
     ),
   );

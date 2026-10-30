@@ -144,3 +144,5 @@ export function parseStoredData(raw: string): AppData | null {
     return null;
   }
 }
+// Shared validation contract for cloud mappings and integration-test projections.
+export { workspace as workspaceSchema };

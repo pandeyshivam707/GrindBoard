@@ -10,6 +10,7 @@ import { useNotes } from "@/hooks/use-notes";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { MarkdownNote } from "@/types/notes";
 import "@/styles/notes.css";
+import { workspaceStore } from "@/features/workspace/store";
 
 export function NoteEditor({
   draft,
@@ -31,6 +32,10 @@ export function NoteEditor({
   const [preview, setPreview] = useState(!!draft.originalFilename && !existing);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [expectedUpdatedAt, setExpectedUpdatedAt] = useState(
+    existing ? draft.updatedAt : undefined,
+  );
+  const [latest, setLatest] = useState<MarkdownNote | null | undefined>();
   return (
     <Dialog
       open
@@ -67,8 +72,8 @@ export function NoteEditor({
             ).toISOString(),
           };
           try {
-            await store.save(note, existing ? draft.updatedAt : undefined);
-            onSaved(note);
+            const saved = await store.save(note, expectedUpdatedAt);
+            onSaved(saved);
           } catch (failure) {
             setError(noteStorageMessage(failure));
             setSaving(false);
@@ -174,8 +179,65 @@ export function NoteEditor({
           </p>
         )}
         {error && (
-          <p role="alert" className="form-error">
-            {error}
+          <div>
+            <p role="alert" className="form-error">
+              {error}
+            </p>
+            {draft.workspace === "fresh" && (
+              <button
+                type="button"
+                className="button button-outline"
+                disabled={saving}
+                onClick={async () => {
+                  setSaving(true);
+                  await workspaceStore.refresh();
+                  await store.reload();
+                  const snapshot = store.getSnapshot();
+                  if (snapshot?.error) setError(snapshot.error);
+                  else
+                    setLatest(
+                      snapshot?.notes.find((n) => n.id === draft.id) ?? null,
+                    );
+                  setSaving(false);
+                }}
+              >
+                Refresh and review saved version
+              </button>
+            )}
+          </div>
+        )}
+        {latest && (
+          <div className="note-warning">
+            <p>
+              The latest saved version is “{latest.title}”. Your draft above is
+              unchanged. Compare before retrying.
+            </p>
+            <details>
+              <summary>Latest saved Markdown</summary>
+              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                {latest.markdown}
+              </pre>
+            </details>
+            <button
+              type="button"
+              className="button button-outline"
+              onClick={() => {
+                setExpectedUpdatedAt(latest.updatedAt);
+                setLatest(undefined);
+                setError("");
+              }}
+            >
+              Use reviewed version for next save
+            </button>
+          </div>
+        )}
+        {latest === null && (
+          <p className="note-help">
+            No document with this ID is currently saved. Your draft is still
+            here.{" "}
+            {existing
+              ? "Copy it before closing; a deleted note is not recreated automatically."
+              : "You can retry saving this new document."}
           </p>
         )}
         <div className="dialog-actions">

@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { CustomProblemDialog } from "./custom-problem-dialog";
 import type { CustomProblem } from "@/types/workspace";
+import { workspaceStore } from "@/features/workspace/store";
 
 export function CustomQuestionControls({
   problem,
@@ -14,6 +15,8 @@ export function CustomQuestionControls({
   const { dispatch } = useWorkspace();
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
   return (
     <div className="custom-question-controls">
       <span className="problem-origin">
@@ -56,6 +59,7 @@ export function CustomQuestionControls({
               : "Hide this question from the active library. Its solves, tasks, bookmarks, quick notes, Markdown documents and revision schedule are preserved. Overall progress still includes archived questions."
           }
         >
+          {error && <p role="alert" className="form-error">{error}</p>}
           <div className="dialog-actions">
             <button
               className="button button-outline"
@@ -65,13 +69,20 @@ export function CustomQuestionControls({
             </button>
             <button
               className="button button-dark"
-              onClick={() => {
-                dispatch({
+              disabled={saving}
+              onClick={async () => {
+                setSaving(true);
+                const accepted = await dispatch({
                   type: "archive-custom-problem",
                   problemId: problem.id,
                   archived: !problem.archived,
                   timestamp: new Date().toISOString(),
                 });
+                setSaving(false);
+                if (!accepted || workspaceStore.getSaveWarning()) {
+                  setError(workspaceStore.getSaveWarning() ?? "Question could not be updated. Refresh and retry.");
+                  return;
+                }
                 setConfirm(false);
               }}
             >

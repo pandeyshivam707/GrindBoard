@@ -7,6 +7,22 @@ UI replacement or derived-statistics table. Phase 03C will connect repositories.
 
 ## Target and verification status
 
+### Subsequent owner verification and Phase 03C
+
+The owner subsequently supplied external evidence that all three Phase 03B
+migrations are deployed to `grindboard-dev` / `shkbidttombdzfbplqed`: 10 tables,
+370 IDs, all RLS enabled, zero security findings, no performance warnings/errors
+and 19 informational unused-index notices. This evidence is accepted as the
+Phase 03C prerequisite; Codex did not personally execute hosted management checks.
+The original inspection limitations recorded below remain historical, not a claim
+that the owner has not deployed Phase 03B.
+
+Phase 03C adds one new migration, seven scoped invoker RPCs and account change
+watermark triggers. No tables or old migrations are rewritten. See
+[cloud-persistence.md](cloud-persistence.md) for the current persistence contract
+and owner deployment instructions. **The new migration is tested locally only;
+hosted Phase 03C deployment/end-to-end verification remain pending.**
+
 The ONLY permitted hosted target is **grindboard-dev**, reference
 **`shkbidttombdzfbplqed`**, URL `https://shkbidttombdzfbplqed.supabase.co`.
 Never use `grindboard-production`, create a project, reset a hosted database,

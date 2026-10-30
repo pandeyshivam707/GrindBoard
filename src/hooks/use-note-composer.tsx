@@ -89,7 +89,7 @@ export function useNoteComposer(workspace: WorkspaceMode, problemId?: string) {
             onSaved={(note) => {
               setDraft(null);
               setNotice(
-                `“${note.title}” saved in this browser’s ${workspace} workspace.`,
+                workspace === "demo" ? `“${note.title}” saved in this browser’s demo workspace.` : `“${note.title}” saved to your account.`,
               );
             }}
           />

@@ -7,7 +7,6 @@ import type { MarkdownNote } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
 import { workspaceStore } from "@/features/workspace/store";
 import { getProblem } from "@/features/problems/catalog";
-import { accountNotesDatabase } from "@/lib/storage/account-repository";
 
 export interface NotesSnapshot {
   notes: MarkdownNote[];
@@ -21,18 +20,25 @@ export function createNotesStore(
 ) {
   let snapshot: NotesSnapshot | null = null;
   let queue: Promise<unknown> = Promise.resolve();
+  let disposed = false;
+  let refreshing: Promise<void> | undefined;
   const listeners = new Set<() => void>();
   const publish = (next: NotesSnapshot) => {
+    if (disposed) return;
     snapshot = next;
     listeners.forEach((listener) => listener());
   };
   const enqueue = <T>(work: () => Promise<T>) => {
-    const operation = queue.then(work);
+    const operation = queue.then(() => {
+      if (disposed) throw new Error("The account changed. Reopen your notes.");
+      return work();
+    });
     queue = operation.catch(() => {});
     return operation;
   };
-  const reload = () =>
-    enqueue(async () => {
+  const reload = () => {
+    if (refreshing) return refreshing;
+    refreshing = enqueue(async () => {
       publish({
         notes: snapshot?.notes ?? [],
         loading: true,
@@ -51,6 +57,13 @@ export function createNotesStore(
         });
       }
     });
+    void refreshing
+      .finally(() => {
+        refreshing = undefined;
+      })
+      .catch(() => {});
+    return refreshing;
+  };
   return {
     getSnapshot: () => snapshot,
     subscribe(listener: () => void) {
@@ -64,19 +77,25 @@ export function createNotesStore(
       };
     },
     reload,
+    dispose() {
+      disposed = true;
+      snapshot = null;
+      listeners.clear();
+    },
     save(note: MarkdownNote, expectedUpdatedAt?: string) {
       return enqueue(async () => {
         if (note.workspace !== workspace) throw new Error("Wrong workspace");
-        await repository.save(note, expectedUpdatedAt);
+        const saved = (await repository.save(note, expectedUpdatedAt)) ?? note;
         publish({
           notes: [
             ...(snapshot?.notes ?? []).filter((item) => item.id !== note.id),
-            note,
+            saved,
           ],
           loading: false,
           error: null,
           warning: snapshot?.warning ?? null,
         });
+        return saved;
       });
     },
     remove(note: MarkdownNote) {
@@ -99,52 +118,85 @@ export function createNotesStore(
     },
   };
 }
-let previousOwner: string | null | undefined;
+let previousScope: number | undefined;
 let family: {
   fresh: ReturnType<typeof createNotesStore>;
   demo: ReturnType<typeof createNotesStore>;
 };
+// Clear private note snapshots immediately on logout/scope invalidation, even
+// when the next public route never mounts the Notes Library.
+workspaceStore.subscribe(() => {
+  if (family && previousScope !== workspaceStore.getScopeVersion()) {
+    family.fresh.dispose();
+    family.demo.dispose();
+  }
+});
 export function getNotesStores() {
   const owner = workspaceStore.getOwner();
-  if (family && owner === previousOwner) return family;
-  previousOwner = owner;
+  const scope = workspaceStore.getScopeVersion();
+  if (family && scope === previousScope) return family;
+  if (family) {
+    family.fresh.dispose();
+    family.demo.dispose();
+  }
+  previousScope = scope;
   const repository = createNotesRepository(
     undefined,
-    accountNotesDatabase(owner ?? "guest"),
+    "grindboard:markdown-notes",
     (mode, id) =>
       workspaceStore.getOwner() === owner &&
+      workspaceStore.getScopeVersion() === scope &&
       !!getProblem(workspaceStore.getSnapshot()?.data.workspaces[mode], id),
   );
   const allowed = (mode: WorkspaceMode) => {
     if (
       !owner ||
       workspaceStore.getOwner() !== owner ||
+      workspaceStore.getScopeVersion() !== scope ||
       (owner === "guest" && mode !== "demo")
     )
       throw new Error(
         "The account changed. Reopen your workspace before editing notes.",
       );
   };
+  const selectRepository = (mode: WorkspaceMode) => {
+    if (mode === "demo") return repository;
+    const cloud = workspaceStore.getCloudRepository();
+    if (!cloud) throw new Error("Personal cloud workspace is not configured.");
+    return cloud.notes;
+  };
   const scoped: NotesRepository = {
-    list(mode) {
+    async list(mode) {
       allowed(mode);
-      return repository.list(mode);
+      const result = await selectRepository(mode).list(mode);
+      allowed(mode);
+      return result;
     },
-    save(note, at) {
+    async save(note, at) {
       allowed(note.workspace);
-      return repository.save(note, at);
-    },
-    remove(note) {
+      const result = await selectRepository(note.workspace).save(note, at);
       allowed(note.workspace);
-      return repository.remove(note);
+      if (note.workspace === "fresh") await workspaceStore.refresh();
+      allowed(note.workspace);
+      return result;
     },
-    clear(mode) {
-      allowed(mode);
-      return repository.clear(mode);
+    async remove(note) {
+      allowed(note.workspace);
+      await selectRepository(note.workspace).remove(note);
+      allowed(note.workspace);
+      if (note.workspace === "fresh") await workspaceStore.refresh();
+      allowed(note.workspace);
     },
-    readCollection(mode) {
+    async clear(mode) {
       allowed(mode);
-      return repository.readCollection(mode);
+      await selectRepository(mode).clear(mode);
+      allowed(mode);
+    },
+    async readCollection(mode) {
+      allowed(mode);
+      const result = await selectRepository(mode).readCollection(mode);
+      allowed(mode);
+      return result;
     },
   };
   family = {

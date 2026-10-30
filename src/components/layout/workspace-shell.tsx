@@ -7,11 +7,16 @@ import { CommandSearch } from "./command-search";
 import { Dialog } from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useWorkspace } from "@/hooks/use-workspace";
+import { PersistenceStatus } from "./persistence-status";
+import { usePathname } from "next/navigation";
+import { workspaceStore } from "@/features/workspace/store";
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const { data, warning } = useWorkspace();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  useEffect(() => { void workspaceStore.revalidate(); }, [pathname]);
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -25,9 +30,10 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
 
   if (!data)
     return (
-      <div className="workspace-loading" role="status">
+      <div className="workspace-loading">
         <span className="loading-mark" />
-        <p>Opening your workspace…</p>
+        <p role="status">Opening your workspace…</p>
+        <PersistenceStatus loading />
       </div>
     );
   return (
@@ -51,10 +57,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           )}
           <main id="main-content" className="main" tabIndex={-1}>
             {data.activeWorkspace === "fresh" && (
-              <p className="account-local-banner">
-                Account-local workspace · Progress stays in this browser. Cloud
-                sync is not active yet.
-              </p>
+              <PersistenceStatus />
             )}
             {children}
           </main>

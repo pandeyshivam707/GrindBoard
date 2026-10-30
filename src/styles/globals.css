@@ -2121,3 +2121,6 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+.cloud-persistence-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.cloud-persistence-status span { flex: 1 1 240px; }
+.cloud-persistence-status button { font: inherit; text-decoration: underline; }

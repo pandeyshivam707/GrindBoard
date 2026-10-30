@@ -11,9 +11,12 @@ import { AccountSection } from "@/components/auth/account-section";
 import Link from "next/link";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { Workspace, WorkspaceMode } from "@/types/workspace";
+import { workspaceStore } from "@/features/workspace/store";
 
 function SettingsForm({ workspace }: { workspace: Workspace }) {
-  const { dispatch } = useWorkspace();
+  const { dispatch, persistence } = useWorkspace();
+  const [expectedVersion, setExpectedVersion] = useState(persistence?.version);
+  const [saving, setSaving] = useState(false);
   const { user } = useAuth();
   const { store: documentStore } = useNotes(workspace.mode);
   const [name, setName] = useState(workspace.displayName);
@@ -23,14 +26,21 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
   const [resetting, setResetting] = useState(false);
   const [resetError, setResetError] = useState("");
   const [error, setError] = useState("");
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     const weeklyGoal = Number(goal);
     if (!Number.isInteger(weeklyGoal) || weeklyGoal < 1 || weeklyGoal > 100) {
       setError("Choose a whole number from 1 to 100.");
       return;
     }
-    dispatch({ type: "settings", displayName: name, weeklyGoal });
+    setSaving(true);
+    const accepted = await dispatch({ type: "settings", displayName: name, weeklyGoal }, expectedVersion);
+    setSaving(false);
+    if (!accepted || workspaceStore.getSaveWarning()) {
+      setError(workspaceStore.getSaveWarning() ?? "Preferences could not be confirmed saved. Keep your changes and refresh before retrying.");
+      return;
+    }
+    setExpectedVersion(workspaceStore.getPersistence().version);
     setSaved(true);
     setError("");
   };
@@ -83,7 +93,7 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
             </p>
           )}
           <div className="settings-save">
-            <button className="button button-dark" type="submit">
+            <button className="button button-dark" type="submit" disabled={saving}>
               <Save size={16} />
               Save preferences
             </button>
@@ -145,11 +155,10 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
         <div className="local-note">
           <HardDrive size={20} />
           <div>
-            <b>Local, by design. For now.</b>
+            <b>{workspace.mode === "demo" ? "Demo stays on this device." : "Your personal cloud workspace."}</b>
             <p>
-              Progress stays in this browser on this device. Clearing browser
-              data removes it. Accounts are separated on this browser; cloud
-              synchronization is not active yet.
+              {workspace.mode === "demo" ? "Sample progress stays in this browser. Clearing browser data removes it. Demo records never enter your account."
+                : "Confirmed changes are saved to your account. Sign in on another device and refresh to retrieve them. Existing browser-local data is preserved, not automatically imported."}
             </p>
           </div>
         </div>
@@ -160,13 +169,13 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
           <p>
             {workspace.mode === "demo"
               ? "Restore sample tasks and regenerate demo dates relative to today."
-              : "Remove this workspace’s tasks, study history, reviews, name, and goal."}{" "}
-            Its personal questions, bookmarks, quick notes and Markdown
-            documents will also be deleted. Your other workspace stays intact.
+              : "Personal cloud reset is unavailable until a dedicated safe account-data deletion workflow is implemented. No cloud or old browser-local records will be deleted."}{" "}
+            {workspace.mode === "demo" && "Its personal questions, bookmarks, quick notes and Markdown documents will also be deleted. Your personal workspace stays intact."}
           </p>
         </div>
         <button
           className="button button-danger-outline"
+          disabled={workspace.mode === "fresh"}
           onClick={() => {
             setResetError("");
             setResetOpen(true);
@@ -222,7 +231,7 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
                 setResetting(false);
                 return;
               }
-              dispatch({
+              await dispatch({
                 type: "reset-workspace",
                 mode: workspace.mode,
                 date: localDateKey(),

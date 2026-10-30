@@ -76,6 +76,17 @@ Preserve completed behavior and existing user work. Do not replace working featu
 - Generate `src/types/database.generated.ts` with `npm run db:types` against the migrated local schema; `db:types:check` detects drift. Generated shapes do not imply grants. Do not replace domain models or handwrite purported generated types.
 - Run database suites separately: `db:test` (pgTAP), `db:test:concurrency` (local Docker, authenticated roles), `db:test:api` (actual local Auth/PostgREST, normal clients), `db:lint`, `db:advisors`, plus every existing application check. Never use a privileged actor to prove RLS, run destructive fixture tests on a hosted database, disable tests, or claim local results prove hosted deployment.
 
+## Phase 03C current persistence contract
+
+- Phase 03A/B sections above document their original boundaries. Phase 03C is now requested: authenticated personal data uses `lib/cloud/repository.ts` and `features/workspace/cloud-store.ts`, while the unchanged reducer/calculation utilities own domain rules. No separate progress counters or SQL scheduler. See `docs/cloud-persistence.md`.
+- Accept the owner's external Phase 03B hosted evidence as the initial prerequisite, but never claim Codex ran those checks. The new `20261030105317_cloud_workspace_transactions.sql` is local-only until owner deployment/hosted verification. Missing RPCs fail closed; no personal local fallback or fabricated sync badge.
+- Use generated types, verified immutable per-operation JWTs and account/scope abort guards. Clear private snapshots on identity changes; never let late A requests publish into B (or a later A scope). Demo stays public/local. Preserve old account/legacy storage bytes without import or cleanup; only presentation preferences use the new cloud-view local key.
+- Seven invoker-only scoped RPCs atomically persist settings, one problem, one task, one review or one note. Never replace them with independent REST writes for related entities, an unrestricted JSON workspace RPC, service-role access or weakened RLS. Preserve READ COMMITTED, generated/composite FKs and stable IDs.
+- `profiles.updated_at` is also the account change watermark. All child-table writes touch/lock it; stale account versions fail PT409. Note/custom edits additionally require their previous updated_at; link-only edits CAS-update the parent note in the same transaction. Do not remove watermark triggers or bypass snapshot checks.
+- Validate complete deterministic/count-checked paginated reads before publishing statistics. Wait for server-confirmed saves, use returned timestamps, retain drafts on failure/conflict, and never blindly retry uncertain writes. No offline replay engine or instantaneous sync promise.
+- Personal cloud reset is explicitly disabled; Demo document-first reset remains. No permanent individual custom DELETE, account deletion, uploads, roadmaps or unrelated features.
+- Browser tests require the isolated local Supabase database/PostgREST plus the loopback Auth double; database writes use normal authenticated JWTs. `npm run test:cloud` and `db:test:api` use actual local GoTrue. Run both, pgTAP/concurrency/advisors/types/catalog checks and all application checks. Never point destructive fixtures at a hosted project. Screenshots are ignored test artifacts.
+
 ## Accessibility, testing, and portability
 
 - Use semantic controls, accessible labels/dialogs, visible focus, reduced motion, and mobile navigation.

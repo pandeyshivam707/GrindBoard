@@ -83,8 +83,9 @@ export function AuthProvider({
     }
   }, []);
   useEffect(() => {
+    workspaceStore.configure(config);
     workspaceStore.setOwner(state.user?.id ?? "guest");
-  }, [state]);
+  }, [state, config]);
   useEffect(() => {
     if (!config) return;
     const client = createBrowserSupabase(config);
@@ -102,14 +103,18 @@ export function AuthProvider({
     });
     if (typeof BroadcastChannel !== "undefined") {
       broadcast.current = new BroadcastChannel("grindboard:auth-changed");
-      broadcast.current.onmessage = () => {
-        workspaceStore.setOwner(null);
+      broadcast.current.onmessage = (event) => {
+        // A new same-account tab asks for verification without destroying an
+        // open editor. Actual login/logout broadcasts invalidate immediately.
+        if (event.data !== "check") workspaceStore.setOwner(null);
         void refresh();
       };
-      broadcast.current.postMessage("verify");
+      broadcast.current.postMessage("check");
     }
     const focus = () => {
-      if (document.visibilityState === "visible") void refresh();
+      if (document.visibilityState === "visible") {
+        void refresh().then(() => workspaceStore.revalidate());
+      }
     };
     window.addEventListener("focus", focus);
     const timer = window.setInterval(focus, 60000);

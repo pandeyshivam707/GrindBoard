@@ -23,6 +23,7 @@
     "db:test": "supabase test db --local",
     "db:test:concurrency": "node tests/database/concurrency.mjs",
     "db:test:api": "node tests/database/api.mjs",
+    "test:cloud": "vitest run --config vitest.cloud.config.ts",
     "db:lint": "supabase db lint --local --schema public,grindboard_private",
     "db:advisors": "supabase db advisors --local --type all --level warn --fail-on warn"
   },

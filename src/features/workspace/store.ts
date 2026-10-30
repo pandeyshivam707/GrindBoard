@@ -2,6 +2,7 @@ import { appReducer } from "./reducer";
 import { type WorkspaceRepository } from "@/lib/storage/repository";
 import type { AppAction, AppData } from "@/types/workspace";
 import { createAccountRepository } from "@/lib/storage/account-repository";
+import { createCloudWorkspaceController } from "./cloud-store";
 
 export interface WorkspaceSnapshot {
   data: AppData;
@@ -92,4 +93,4 @@ export function createAccountWorkspaceController(
     },
   };
 }
-export const workspaceStore = createAccountWorkspaceController(browserStorage);
+export const workspaceStore = createCloudWorkspaceController(browserStorage);

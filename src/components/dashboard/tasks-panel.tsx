@@ -26,7 +26,7 @@ function TaskRow({
   onEdit: (task: StudyTask) => void;
   inDialog?: boolean;
 }) {
-  const { dispatch, workspace } = useWorkspace();
+  const { dispatch, workspace, persistence } = useWorkspace();
   const problem = task.problemId
     ? getProblem(workspace, task.problemId)
     : undefined;
@@ -36,6 +36,7 @@ function TaskRow({
         className="task-checkbox"
         type="checkbox"
         checked={!!task.completedOn}
+        disabled={workspace?.mode === "fresh" && ["saving", "loading"].includes(persistence?.status ?? "")}
         aria-label={`Complete ${task.title}`}
         onChange={() =>
           dispatch({ type: "toggle-task", id: task.id, date: localDateKey() })

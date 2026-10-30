@@ -78,12 +78,10 @@ function Library({ mode }: { mode: WorkspaceMode }) {
       </div>
       <div className="note-library-intro">
         <span className="subtle-chip">
-          {mode === "demo" ? "Demo workspace" : "Fresh workspace"} ·
-          browser-local
+          {mode === "demo" ? "Demo workspace · browser-local" : "Personal workspace · cloud-backed"}
         </span>
         <p>
-          Markdown documents, separate from your quick problem notes. Nothing is
-          uploaded.
+          Markdown documents, separate from your quick problem notes. {mode === "demo" ? "Demo notes stay on this device." : "Saved privately to your account after server confirmation."}
         </p>
       </div>
       <section
@@ -221,8 +219,7 @@ function Library({ mode }: { mode: WorkspaceMode }) {
         </div>
       </section>
       <p className="note-local-footnote">
-        Stored in this browser only. Clearing browser data removes your notes.
-        Complete workspace backup and cloud sync are not available.
+        {mode === "demo" ? "Stored in this browser only. Clearing browser data removes your Demo notes." : "Original Markdown is saved to your account. Refresh to retrieve changes from another device. Existing browser-local notes are not automatically imported."}
       </p>
       {composer.elements}
       {deleting && (

@@ -28,7 +28,7 @@ import { REVIEW_INTERVALS } from "@/lib/calculations/revision";
 export const metadata = {
   title: { absolute: "Grindboard — Less planning. More progress." },
   description:
-    "Track DSA, build consistency, and prepare for interviews in one focused workspace. Explore the real dashboard, task tracking, and scheduled revision. Progress stays in your browser.",
+    "Track DSA, build consistency, and prepare for interviews in one focused workspace. Explore the public local Demo or sign in for your personal workspace.",
 };
 
 // A fixed, explicitly labeled demo snapshot. Never load or change personal workspace state.
@@ -502,7 +502,7 @@ export default function HomePage() {
               <HardDrive size={14} />
               Progress is stored locally in your browser.
               <br />
-              No accounts or cloud sync in this version.
+              Demo stays local. Sign in for your personal workspace.
             </span>
           </div>
         </section>

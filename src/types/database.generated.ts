@@ -534,7 +534,66 @@ export type Database = {
             [_ in never]: never;
         };
         Functions: {
-            [_ in never]: never;
+            "workspace_complete_review": {
+                Args: {
+                    "p_event": Json;
+                    "p_expected_version": string;
+                    "p_problem_id": string;
+                    "p_revision": Json;
+                };
+                Returns: Json;
+            };
+            "workspace_delete_note": {
+                Args: {
+                    "p_expected_updated_at": string;
+                    "p_expected_version": string;
+                    "p_note_id": string;
+                };
+                Returns: Json;
+            };
+            "workspace_initialize": {
+                Args: {
+                    "p_display_name": string;
+                };
+                Returns: undefined;
+            };
+            "workspace_save_note": {
+                Args: {
+                    "p_expected_updated_at"?: string;
+                    "p_expected_version": string;
+                    "p_links": (string)[];
+                    "p_note": Json;
+                    "p_note_id": string;
+                };
+                Returns: Json;
+            };
+            "workspace_save_problem": {
+                Args: {
+                    "p_change": Json;
+                    "p_expected_custom_at"?: string;
+                    "p_expected_version": string;
+                    "p_operation": string;
+                    "p_problem_id": string;
+                };
+                Returns: Json;
+            };
+            "workspace_save_settings": {
+                Args: {
+                    "p_display_name": string;
+                    "p_expected_version": string;
+                    "p_weekly_goal": number;
+                };
+                Returns: Json;
+            };
+            "workspace_save_task": {
+                Args: {
+                    "p_change": Json;
+                    "p_expected_version": string;
+                    "p_operation": string;
+                    "p_task_id": string;
+                };
+                Returns: Json;
+            };
         };
         Enums: {
             [_ in never]: never;

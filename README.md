@@ -4,7 +4,7 @@ A focused interview-preparation workspace for engineering students. Practice DSA
 
 ## Setup
 
-Requires Node.js 22+ (Node 24 tested), npm, and a modern browser. The public Demo Workspace works without credentials. Phase 03A accounts require the public Supabase configuration described in [authentication setup](docs/authentication.md); no application database tables are used.
+Requires Node.js 22+ (Node 24 tested), npm, and a modern browser. Public Demo works without credentials. Personal cloud workspaces require the public Supabase configuration described in [authentication setup](docs/authentication.md) and the Phase 03B/03C migrations. See [cloud persistence and deployment](docs/cloud-persistence.md); do not merge/deploy the application before applying the new transactional-function migration.
 
 ```sh
 git clone https://github.com/pandeyshivam707/GrindBoard.git
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-For browser checks, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. The suite starts an isolated local app on port 3100 and a loopback-only mocked Auth service on 54329; it never submits credentials, sends emails or creates users in your real Supabase project. Stop other dev servers for this checkout first (Next.js uses one development lock). It exercises authentication plus navigation, tasks, persistence, workspaces, settings/reset, revisions, keyboard search, mobile behavior, accessibility, and overflow at 1600/1440/1280/768/390px. Captures are saved in `.cache/screenshots/`; failed traces are in `test-results/`.
+For browser checks, first start the isolated local Supabase Auth/PostgREST stack and apply migrations per [database setup](docs/supabase-database.md). Install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`. The suite starts a local app on 3100 and an Auth protocol double on 54329 forwarding ordinary JWT database requests to actual local PostgREST. It never sends emails or creates users in the hosted project. `npm run test:cloud` separately uses real local GoTrue sessions and repositories. Stop other dev servers for this checkout first. Captures are in `.cache/screenshots/`; failed traces are in `test-results/`.
 
 If system Chromium is already installed in a managed cloud environment:
 
@@ -105,7 +105,15 @@ Progress and documents still stay on the device. Signing in opens an isolated lo
 
 Version-controlled Supabase PostgreSQL migrations now define ten tables: profiles, personal settings, one shared curated-ID registry, custom questions, preferences/quick notes, tasks, authoritative study events, revision records, original Markdown documents and many-to-many note links. Private tables use owner RLS plus explicit column grants. Composite/generated-column foreign keys reject unknown or cross-user problem/document references without privileged lookup functions. Existing IDs, local dates and revision calculations are preserved.
 
-**The application still uses browser-local persistence.** No UI, repository, Auth provider setting or saved data is migrated to the database. Hosted deployment has not been performed: the configured target reference is `shkbidttombdzfbplqed` (`grindboard-dev`), but management/database credentials are not available. Never deploy to the older production project as a fallback.
+Phase 03B hosted deployment to `shkbidttombdzfbplqed` (`grindboard-dev`) was subsequently confirmed by the owner's external verification, not by management access inside Codex Cloud. Never use the older production project as a fallback. Phase 03B itself did not switch application persistence.
+
+## Phase 03C personal cloud workspaces
+
+Authenticated personal progress, custom questions, quick notes, tasks, reviews, settings and original Markdown now use typed Supabase repositories and seven owner-scoped transactional functions. Existing reducers/calculations remain authoritative. Saves wait for server confirmation; stale versions fail safely and drafts remain open. Deterministic pagination and an account change watermark prevent partial-history statistics. Sign-out/account changes invalidate old requests and private in-memory snapshots. Public Demo stays browser-local.
+
+Old account/legacy browser data is preserved without automatic import, deletion or upload. Personal cloud reset is disabled until a dedicated safe deletion workflow exists; confirmed Demo reset remains available. There is no offline write queue, live-collaboration promise or full JSON backup.
+
+**Deployment pending:** the new `20261030105317_cloud_workspace_transactions.sql` migration is locally tested but must be applied to the verified development project before hosted Phase 03C can work. Hosted end-to-end/cross-device tests remain pending. See [cloud persistence](docs/cloud-persistence.md) for architecture, security, tests and exact owner deployment commands.
 
 See [database architecture, ER diagram, limits, mappings, test results and deployment checklist](docs/supabase-database.md). For local PostgreSQL: `npm run db:start`, `npm run db:migrate`, `npm run db:catalog`, `npm run db:test`, `npm run db:test:concurrency`, `npm run db:types:check`, `npm run db:lint`, and `npm run db:advisors`. API tests additionally require the local Auth/PostgREST stack (`npm run db:test:api`). All database commands are explicitly local; the documented hosted deployment requires separate identity/schema verification. Supabase CLI 2.122.0 is pinned as a development dependency.
 
@@ -164,8 +172,8 @@ npm run start
 
 Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output for future packaging or containers. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. No Vercel services are used. Optional environment settings are in `.env.example`. Production deployment is intentionally not configured in this phase.
 
-Progress is local to the current browser/device. It does not sync across devices or survive clearing browser data. Accounts were added in Phase 03A; application database tables and cloud persistence remain future phases.
+The earlier phase descriptions above are historical. Current personal persistence uses the Phase 03C cloud contract once its required migration is deployed; Demo remains local. Confirmed personal records can be retrieved on another signed-in device by refresh. Browser-local legacy records are not automatically imported.
 
 ## Future work
 
-Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, friends, complete workspace backup, direct practice-link verification, and a real persistence/authentication backend. Extend existing components and replace the repository adapter rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
+Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, friends, complete workspace backup and direct practice-link verification. Authentication and personal cloud repositories are now implemented; the pending Phase 03C deployment/verification is documented above. Extend existing components and repositories rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.

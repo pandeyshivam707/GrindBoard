@@ -176,7 +176,7 @@ export function Dashboard() {
         <span>
           {workspace.mode === "demo"
             ? "You’re exploring sample data. Switch to Fresh workspace to start your own journey."
-            : "Your progress stays in this browser. Every small step counts."}
+            : "Your confirmed progress is saved to your account. Every small step counts."}
         </span>
         <Link href="/settings">
           Workspace settings <ArrowRight size={12} />
