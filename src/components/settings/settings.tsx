@@ -5,12 +5,17 @@ import { Check, HardDrive, RotateCcw, Save } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { localDateKey } from "@/lib/calculations/dates";
-import { notesStores } from "@/features/notes/store";
+import { useNotes } from "@/hooks/use-notes";
+import { useAuth } from "@/components/auth/auth-provider";
+import { AccountSection } from "@/components/auth/account-section";
+import Link from "next/link";
 import { noteStorageMessage } from "@/lib/storage/notes-repository";
 import type { Workspace, WorkspaceMode } from "@/types/workspace";
 
 function SettingsForm({ workspace }: { workspace: Workspace }) {
   const { dispatch } = useWorkspace();
+  const { user } = useAuth();
+  const { store: documentStore } = useNotes(workspace.mode);
   const [name, setName] = useState(workspace.displayName);
   const [goal, setGoal] = useState(String(workspace.weeklyGoal));
   const [saved, setSaved] = useState(false);
@@ -104,6 +109,7 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
             {(["fresh", "demo"] as const).map((mode) => (
               <button
                 key={mode}
+                disabled={mode === "fresh" && !user}
                 aria-pressed={workspace.mode === mode}
                 className={`workspace-option ${workspace.mode === mode ? "active" : ""}`}
                 onClick={() =>
@@ -126,6 +132,14 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
                 {workspace.mode === mode && <Check size={18} />}
               </button>
             ))}
+            {!user && (
+              <Link
+                href="/login?next=/settings"
+                className="account-settings-link"
+              >
+                Sign in for a separate personal workspace
+              </Link>
+            )}
           </div>
         </section>
         <div className="local-note">
@@ -134,8 +148,8 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
             <b>Local, by design. For now.</b>
             <p>
               Progress stays in this browser on this device. Clearing browser
-              data removes it. Accounts and cloud sync are planned for a later
-              phase.
+              data removes it. Accounts are separated on this browser; cloud
+              synchronization is not active yet.
             </p>
           </div>
         </div>
@@ -200,7 +214,7 @@ function SettingsForm({ workspace }: { workspace: Workspace }) {
               setResetError("");
               try {
                 // Do not reset progress when the confirmed note deletion fails.
-                await notesStores[workspace.mode].clear();
+                await documentStore.clear();
               } catch (failure) {
                 setResetError(
                   `Workspace was not reset. ${noteStorageMessage(failure)}`,
@@ -252,6 +266,7 @@ export function SettingsPage() {
             : "Fresh workspace · personal data"}
         </span>
       </div>
+      <AccountSection />
       <SettingsForm key={workspace.mode} workspace={workspace} />
     </>
   );

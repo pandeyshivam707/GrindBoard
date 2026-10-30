@@ -1,7 +1,7 @@
 import { createAppData } from "@/data/workspaces";
 import { localDateKey } from "@/lib/calculations/dates";
 import { parseStoredData } from "./schema";
-import type { AppData, DateKey } from "@/types/workspace";
+import type { AppData, DateKey, WorkspaceMode } from "@/types/workspace";
 
 export const STORAGE_KEY = "grindboard:workspace:v1";
 export const RECOVERY_KEY = "grindboard:recovery:v1";
@@ -18,11 +18,13 @@ export interface WorkspaceRepository {
 export function createLocalRepository(
   storage: StorageLike,
   today: DateKey = localDateKey(),
+  initialWorkspace: WorkspaceMode = "demo",
 ): WorkspaceRepository {
   let protectedData = false;
   return {
     load() {
       const fallback = createAppData(today);
+      fallback.activeWorkspace = initialWorkspace;
       try {
         const raw = storage.getItem(STORAGE_KEY);
         if (!raw) {

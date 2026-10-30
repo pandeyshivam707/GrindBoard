@@ -1,7 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { workspaceStore } from "@/features/workspace/store";
+import type { AppAction } from "@/types/workspace";
 
 const serverSnapshot = () => null;
 
@@ -11,12 +12,17 @@ export function useWorkspace() {
     workspaceStore.getSnapshot,
     serverSnapshot,
   );
+  const scopeVersion = workspaceStore.getScopeVersion();
+  const dispatch = useCallback(
+    (action: AppAction) => workspaceStore.dispatch(action, scopeVersion),
+    [scopeVersion],
+  );
   return {
     data: snapshot?.data ?? null,
     workspace: snapshot
       ? snapshot.data.workspaces[snapshot.data.activeWorkspace]
       : null,
     warning: snapshot?.warning,
-    dispatch: workspaceStore.dispatch,
+    dispatch,
   };
 }

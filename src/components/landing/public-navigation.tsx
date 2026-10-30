@@ -5,6 +5,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Brand } from "@/components/layout/brand";
+import { useAuth } from "@/components/auth/auth-provider";
 
 const sections = [
   { href: "#features", label: "Features" },
@@ -13,6 +14,7 @@ const sections = [
 ];
 
 export function PublicNavigation() {
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const followingLink = useRef(false);
   const firstItem = useRef<HTMLAnchorElement>(null);
@@ -31,6 +33,12 @@ export function PublicNavigation() {
           ))}
         </div>
         <div className="public-nav-actions">
+          <Link
+            className="public-auth-link"
+            href={user ? "/account" : "/login"}
+          >
+            {user ? "Account" : "Sign in"}
+          </Link>
           <Link href="/dashboard" className="button button-dark">
             Open Workspace <ArrowRight size={15} />
           </Link>
@@ -78,6 +86,12 @@ export function PublicNavigation() {
                       </a>
                     </DropdownMenu.Item>
                   ))}
+                  <DropdownMenu.Item asChild>
+                    <Link href={user ? "/account" : "/login"}>
+                      {user ? "Account" : "Sign in"}
+                      <ArrowRight size={15} />
+                    </Link>
+                  </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </nav>
             </DropdownMenu.Portal>

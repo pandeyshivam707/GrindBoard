@@ -1,9 +1,7 @@
 import { appReducer } from "./reducer";
-import {
-  createLocalRepository,
-  type WorkspaceRepository,
-} from "@/lib/storage/repository";
+import { type WorkspaceRepository } from "@/lib/storage/repository";
 import type { AppAction, AppData } from "@/types/workspace";
+import { createAccountRepository } from "@/lib/storage/account-repository";
 
 export interface WorkspaceSnapshot {
   data: AppData;
@@ -47,7 +45,51 @@ const browserStorage = {
     window.localStorage.setItem(key, value),
 };
 
-// Initialization is deferred until a browser subscribes; SSR never reads browser storage.
-export const workspaceStore = createWorkspaceStore(
-  createLocalRepository(browserStorage),
-);
+// Initialized only from a server-verified identity by AuthProvider.
+export function createAccountWorkspaceController(
+  storage: typeof browserStorage,
+) {
+  let owner: string | null = null;
+  let scopeVersion = 0;
+  let store: ReturnType<typeof createWorkspaceStore> | null = null;
+  let unsubscribe: (() => void) | undefined;
+  const listeners = new Set<() => void>();
+  const notify = () => listeners.forEach((listener) => listener());
+  return {
+    getOwner: () => owner,
+    getScopeVersion: () => scopeVersion,
+    getSnapshot: () => store?.getSnapshot() ?? null,
+    getSaveWarning: () => store?.getSaveWarning() ?? null,
+    setOwner(next: string | null) {
+      if (owner === next && (store || !next)) return;
+      unsubscribe?.();
+      scopeVersion += 1;
+      owner = next;
+      store = next
+        ? createWorkspaceStore(createAccountRepository(storage, next))
+        : null;
+      unsubscribe =
+        store && listeners.size ? store.subscribe(notify) : undefined;
+      notify();
+    },
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      if (store && !unsubscribe) unsubscribe = store.subscribe(notify);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    dispatch(action: AppAction, expectedScopeVersion = scopeVersion) {
+      // Delayed UI work must not mutate the next account after a scope change.
+      if (expectedScopeVersion !== scopeVersion) return false;
+      if (
+        owner === "guest" &&
+        action.type === "switch-workspace" &&
+        action.mode === "fresh"
+      )
+        return false;
+      return store?.dispatch(action) ?? false;
+    },
+  };
+}
+export const workspaceStore = createAccountWorkspaceController(browserStorage);

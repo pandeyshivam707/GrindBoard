@@ -7,13 +7,7 @@ import type { MarkdownNote } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
 import { workspaceStore } from "@/features/workspace/store";
 import { getProblem } from "@/features/problems/catalog";
-
-export const notesRepository = createNotesRepository(
-  undefined,
-  undefined,
-  (mode, id) =>
-    !!getProblem(workspaceStore.getSnapshot()?.data.workspaces[mode], id),
-);
+import { accountNotesDatabase } from "@/lib/storage/account-repository";
 
 export interface NotesSnapshot {
   notes: MarkdownNote[];
@@ -105,7 +99,57 @@ export function createNotesStore(
     },
   };
 }
-export const notesStores = {
-  fresh: createNotesStore("fresh", notesRepository),
-  demo: createNotesStore("demo", notesRepository),
+let previousOwner: string | null | undefined;
+let family: {
+  fresh: ReturnType<typeof createNotesStore>;
+  demo: ReturnType<typeof createNotesStore>;
 };
+export function getNotesStores() {
+  const owner = workspaceStore.getOwner();
+  if (family && owner === previousOwner) return family;
+  previousOwner = owner;
+  const repository = createNotesRepository(
+    undefined,
+    accountNotesDatabase(owner ?? "guest"),
+    (mode, id) =>
+      workspaceStore.getOwner() === owner &&
+      !!getProblem(workspaceStore.getSnapshot()?.data.workspaces[mode], id),
+  );
+  const allowed = (mode: WorkspaceMode) => {
+    if (
+      !owner ||
+      workspaceStore.getOwner() !== owner ||
+      (owner === "guest" && mode !== "demo")
+    )
+      throw new Error(
+        "The account changed. Reopen your workspace before editing notes.",
+      );
+  };
+  const scoped: NotesRepository = {
+    list(mode) {
+      allowed(mode);
+      return repository.list(mode);
+    },
+    save(note, at) {
+      allowed(note.workspace);
+      return repository.save(note, at);
+    },
+    remove(note) {
+      allowed(note.workspace);
+      return repository.remove(note);
+    },
+    clear(mode) {
+      allowed(mode);
+      return repository.clear(mode);
+    },
+    readCollection(mode) {
+      allowed(mode);
+      return repository.readCollection(mode);
+    },
+  };
+  family = {
+    fresh: createNotesStore("fresh", scoped),
+    demo: createNotesStore("demo", scoped),
+  };
+  return family;
+}
