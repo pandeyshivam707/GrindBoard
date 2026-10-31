@@ -2,9 +2,18 @@
 
 ## Product and scope
 
-Grindboard is a portable interview-preparation workspace for engineering students. Phase 01 provides the shared foundation and dashboard, Phase 01.5 the public homepage, Phase 02 the 370-entry Problems Tracker, and Phase 02.2 the Markdown Notes Library and Focus Reader. Problems refinements add personal questions, direct study-note reading and separate progress scopes; individual note-download controls are removed. Phase 02.1 direct-link research and complete workspace backup have not been implemented. Roadmap, Revision, Analytics, Core CS, Aptitude, Communication, and Friends remain placeholders. Settings contains local display name, weekly goal, workspace selection, and reset. Begin another phase only when explicitly requested.
+Grindboard is a portable interview-preparation workspace for engineering students. Phase 01 provides the shared foundation and dashboard, Phase 01.5 the public homepage, Phase 02 the 370-entry Problems Tracker, and Phase 02.2 the Markdown Notes Library and Focus Reader. Problems refinements add personal questions, direct study-note reading and separate progress scopes; individual note-download controls are removed. Phase 03A–03C add accounts and transactional personal cloud persistence. Phase 04 adds the dedicated Revision module and focused review sessions. Phase 02.1 direct-link research and complete workspace backup have not been implemented. Roadmap, Analytics, Core CS, Aptitude, Communication, and Friends remain placeholders. Settings retains display name, weekly goal and workspace selection; only Demo reset is currently supported. Begin another phase only when explicitly requested.
 
 Preserve completed behavior and existing user work. Do not replace working features without a concrete, justified reason. Use the existing checkout: cloud tasks are already isolated and do not need a Git worktree unless requested.
+
+## Phase 04 Revision contract
+
+- `/revision` is implemented. Other placeholder modules remain out of scope. See `docs/revision.md` for the current workflow and verification boundary.
+- Reuse `Workspace.revisions`, revision `StudyEvent`s, the existing interval functions and `workspace_complete_review`. Never add a second scheduler, revision store, derived counters, session-history table or independent event/schedule REST writes.
+- Shared revision selectors define due today, overdue, completed today and strictly future seven-day counts. Require a resolvable retained solve and due record before confirmation. Archived personal references remain valid. History survives solve retraction; unknown references are reported, not repaired or backfilled.
+- Focus sessions keep only ephemeral traversal/skip state. Only confirmed writes count as completion. Bind operations to account scope, workspace mode and actual local date; reconcile stale queues, require refresh after uncertain/conflicting saves and never automatically retry writes. Demo review storage failures keep the review eligible.
+- Reuse the notes index, chooser and Focus Reader `from` convention. Resources open in new tabs without revealing solutions or recording reviews. Keep UI responsive, semantic and bounded for large queues/histories.
+- Phase 04 does not authorize hosted SQL/configuration changes, production-server access, merge or deployment. Verify only with isolated local Supabase and account-owned test fixtures.
 
 ## Approved design
 

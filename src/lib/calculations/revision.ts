@@ -1,7 +1,40 @@
-import { addDays } from "./dates";
+import { addDays, isDateKey } from "./dates";
 import type { DateKey, RevisionRecord, StudyEvent } from "@/types/workspace";
 
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30] as const;
+
+/** Eligibility only: scheduling remains in advanceRevision/synchronizeRevisions. */
+export function reviewIsDue(
+  record: RevisionRecord,
+  events: readonly StudyEvent[],
+  today: DateKey,
+): boolean {
+  return (
+    isDateKey(today) &&
+    isDateKey(record.nextReviewOn) &&
+    Number.isInteger(record.step) &&
+    record.step >= 0 &&
+    record.step < REVIEW_INTERVALS.length &&
+    record.nextReviewOn <= today &&
+    (record.lastReviewedOn === null ||
+      (isDateKey(record.lastReviewedOn) &&
+        record.lastReviewedOn < today &&
+        record.lastReviewedOn < record.nextReviewOn)) &&
+    events.some(
+      (event) =>
+        event.kind === "solve" &&
+        event.problemId === record.problemId &&
+        isDateKey(event.date) &&
+        event.date < today,
+    ) &&
+    !events.some(
+      (event) =>
+        event.problemId === record.problemId &&
+        event.kind === "revision" &&
+        event.date >= today,
+    )
+  );
+}
 
 export function firstSolveDates(
   events: readonly StudyEvent[],

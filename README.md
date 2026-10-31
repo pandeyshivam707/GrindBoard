@@ -117,6 +117,10 @@ Old account/legacy browser data is preserved without automatic import, deletion 
 
 See [database architecture, ER diagram, limits, mappings, test results and deployment checklist](docs/supabase-database.md). For local PostgreSQL: `npm run db:start`, `npm run db:migrate`, `npm run db:catalog`, `npm run db:test`, `npm run db:test:concurrency`, `npm run db:types:check`, `npm run db:lint`, and `npm run db:advisors`. API tests additionally require the local Auth/PostgREST stack (`npm run db:test:api`). All database commands are explicitly local; the documented hosted deployment requires separate identity/schema verification. Supabase CLI 2.122.0 is pinned as a development dependency.
 
+## Phase 04 Revision
+
+`/revision` now provides a searchable due/overdue queue, truthful daily statistics, a guided recall session, linked Markdown readers, a seven-day outlook and paginated review history. Skips never record activity; explicit confirmed reviews reuse the existing scheduler and transactional cloud RPC. The dashboard opens the same review flow, while Demo remains local and separate. There are no database migrations or automatic deployment changes. See [Revision architecture, workflow and isolated verification](docs/revision.md).
+
 ## Structure
 
 ```text
@@ -160,7 +164,7 @@ One completed task creates one stable dated event. A catalog-linked DSA task rec
 
 Dates follow the device's local calendar, with Monday as week start. Opening the app never creates activity. Streaks ending yesterday remain current until today ends. Calendar arithmetic handles DST, leap days, and year boundaries. The heatmap displays up to 33 complete weeks, reducing to 26/18/13 weeks when needed for readable cells. Future days are muted. Hover, focus, or tap a day for counts and a breakdown.
 
-The first solve schedules a review in **1 day**. Completed due reviews advance to **3, 7, 14, 30 days**, then repeat 30 days. Next dates use the actual review day, even when overdue. Only one review per problem per local day is accepted. Dashboard review controls work while the full Revision page remains a placeholder. This is a documented scheduling rule, not a scientifically measured retention model.
+The first solve schedules a review in **1 day**. Completed due reviews advance to **3, 7, 14, 30 days**, then repeat 30 days. Next dates use the actual review day, even when overdue. Only one review per problem per local day is accepted. Dashboard review controls and the dedicated Revision page share the focused confirmation flow. This is a documented scheduling rule, not a scientifically measured retention model.
 
 ## Self-hosting considerations
 

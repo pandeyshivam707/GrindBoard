@@ -18,6 +18,8 @@ export interface PersistenceSnapshot {
     | "error"
     | "conflict"
     | "offline"
+    | "permission"
+    | "uncertain"
     | "session";
   message: string | null;
   version?: string;
@@ -254,6 +256,12 @@ export function createCloudWorkspaceController(
           workspaces: { ...publicData.workspaces, demo: next.workspaces.demo },
         });
         localSaveWarning = warning;
+        // Reviews are confirmed-only in Demo too; other local edit semantics stay unchanged.
+        if (warning && action.type === "complete-review") {
+          snapshot = { ...snapshot, warning };
+          notify();
+          return false;
+        }
         base = {
           ...base,
           workspaces: { ...base.workspaces, demo: next.workspaces.demo },

@@ -4,7 +4,9 @@ import { Placeholder } from "@/components/layout/placeholder";
 
 const modules = PAGES.filter(
   (page) =>
-    !["/dashboard", "/settings", "/problems", "/notes"].includes(page.href),
+    !["/dashboard", "/settings", "/problems", "/notes", "/revision"].includes(
+      page.href,
+    ),
 );
 
 export function generateStaticParams() {

@@ -25,6 +25,7 @@ export function useWorkspace() {
     [scopeVersion, mode],
   );
   return {
+    scopeVersion,
     data: snapshot?.data ?? null,
     workspace: snapshot
       ? snapshot.data.workspaces[snapshot.data.activeWorkspace]

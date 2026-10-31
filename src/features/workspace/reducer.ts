@@ -3,6 +3,7 @@ import { getProblem } from "@/features/problems/catalog";
 import { customProblemReducer } from "@/features/problems/custom-reducer";
 import {
   advanceRevision,
+  reviewIsDue,
   synchronizeRevisions,
 } from "@/lib/calculations/revision";
 import { isPracticeUrl } from "@/lib/utils/urls";
@@ -111,8 +112,8 @@ export function workspaceReducer(
       const eventId = `revision:${action.problemId}:${action.date}`;
       if (
         !record ||
-        record.nextReviewOn > action.date ||
-        record.lastReviewedOn === action.date ||
+        !getProblem(workspace, action.problemId) ||
+        !reviewIsDue(record, workspace.events, action.date) ||
         workspace.events.some((event) => event.id === eventId)
       )
         return workspace;

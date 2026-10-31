@@ -1,4 +1,10 @@
-export type CloudFailure = "conflict" | "session" | "offline" | "error";
+export type CloudFailure =
+  | "conflict"
+  | "session"
+  | "offline"
+  | "permission"
+  | "uncertain"
+  | "error";
 
 export class CloudError extends Error {
   // Notes UI already recognizes safe, actionable NoteError messages.
@@ -27,7 +33,12 @@ export function cloudError(error: unknown): CloudError {
       "conflict",
       "This workspace changed elsewhere. Your draft is still here. Refresh the workspace, review the latest version, then retry; nothing was overwritten.",
     );
-  if (["PT401", "PGRST301", "PGRST302", "PGRST303", "42501"].includes(code))
+  if (code === "42501")
+    return new CloudError(
+      "permission",
+      "Permission denied. This change was not confirmed. Refresh your workspace or sign in again; no automatic retry was made.",
+    );
+  if (["PT401", "PGRST301", "PGRST302", "PGRST303"].includes(code))
     return new CloudError(
       "session",
       "Your session or permissions could not be verified. Sign in again before saving. Keep any unsaved text.",
@@ -42,13 +53,13 @@ export function cloudError(error: unknown): CloudError {
       "error",
       "The change could not be saved because a limit, question reference, or data rule was not satisfied. Keep your draft, check the fields, and refresh before retrying.",
     );
-  if (typeof navigator !== "undefined" && !navigator.onLine)
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
     return new CloudError(
       "offline",
       "You’re offline. Confirmed data is still readable, but cloud saving is unavailable. Keep your draft and reconnect before retrying.",
     );
   return new CloudError(
-    "error",
+    "uncertain",
     "Cloud saving could not be confirmed. Keep your draft and refresh to check whether the change reached the server before retrying. No automatic retry was made.",
   );
 }

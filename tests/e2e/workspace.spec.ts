@@ -68,9 +68,21 @@ test("all routes navigate, highlight the active link, and load without browser e
       page.getByRole("heading", { level: 1, name: label, exact: true }),
     ).toBeVisible();
     await expect(link).toHaveAttribute("aria-current", "page");
-    await expect(
-      page.getByText("Coming in a future phase", { exact: true }),
-    ).toBeVisible();
+    if (label === "Revision") {
+      await expect(
+        page.getByRole("heading", { name: "Your review queue" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Start reviewing" }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("Coming in a future phase", { exact: true }),
+      ).toHaveCount(0);
+    } else {
+      await expect(
+        page.getByText("Coming in a future phase", { exact: true }),
+      ).toBeVisible();
+    }
   }
   for (const unknown of ["not-in-catalog", "toString"]) {
     await page.goto(`/problems?problem=${encodeURIComponent(unknown)}`);
@@ -150,7 +162,9 @@ test("non-DSA tasks count as study, never as solved DSA, and Continue practicing
   await page
     .getByRole("checkbox", { name: "Complete Explain database indexes" })
     .click();
-  await expect(page.getByRole("checkbox", { name: "Complete Explain database indexes" })).toBeChecked();
+  await expect(
+    page.getByRole("checkbox", { name: "Complete Explain database indexes" }),
+  ).toBeChecked();
   await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");
   await expect(
     page.getByTestId("streak-card").locator(".stat-number"),
@@ -178,20 +192,24 @@ test("fresh and demo stay isolated; cloud preferences persist; personal reset is
   await page.reload();
   await expect(page.getByText(/, Shivam\. A little progress/)).toBeVisible();
   await page.goto("/settings");
-  await expect(page.getByRole("button", { name: "Reset fresh workspace", exact: true })).toBeDisabled();
-  await expect(page.getByText(/Personal cloud reset is unavailable/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Reset fresh workspace", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByText(/Personal cloud reset is unavailable/),
+  ).toBeVisible();
   await switchWorkspace(page, "Demo");
   await page.getByLabel("Display name").fill("Demo experiment");
   await page.getByRole("button", { name: "Save preferences" }).click();
-  await page.getByRole("button", { name: "Reset demo workspace", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Reset demo workspace", exact: true })
+    .click();
   await page.getByRole("button", { name: "Keep my workspace" }).click();
   await expect(page.getByLabel("Display name")).toHaveValue("Demo experiment");
   await page
     .getByRole("button", { name: "Reset demo workspace", exact: true })
     .click();
-  await page
-    .getByRole("button", { name: "Yes, reset demo workspace" })
-    .click();
+  await page.getByRole("button", { name: "Yes, reset demo workspace" }).click();
   await expect(page.getByLabel("Display name")).toHaveValue("");
   await expect(page.getByLabel("Weekly problem goal")).toHaveValue("15");
   await switchWorkspace(page, "Fresh");
@@ -240,15 +258,14 @@ test("due reviews record once and persist their next scheduled date", async ({
     .first();
   await expect(reviewButton).toBeVisible();
   await reviewButton.click();
-  const title = await page.getByRole("dialog").getByRole("heading").innerText();
+  const title = await page
+    .getByRole("dialog")
+    .locator(".revision-session-heading h2")
+    .innerText();
   await page.getByRole("button", { name: "I reviewed this" }).click();
   await expect(page.locator(".review-notice")).toContainText("review recorded");
   const stored = await page.evaluate(() =>
-    JSON.parse(
-      localStorage.getItem(
-        "grindboard:public-demo:v1",
-      )!,
-    ),
+    JSON.parse(localStorage.getItem("grindboard:public-demo:v1")!),
   );
   const revisions = stored.workspaces.demo.revisions as {
     problemId: string;
@@ -262,9 +279,7 @@ test("due reviews record once and persist their next scheduled date", async ({
   expect(recorded, title).toBeTruthy();
   await page.reload();
   const storedAfter = await page.evaluate(() =>
-    localStorage.getItem(
-      "grindboard:public-demo:v1",
-    ),
+    localStorage.getItem("grindboard:public-demo:v1"),
   );
   expect(JSON.parse(storedAfter!).workspaces.demo.revisions).toEqual(revisions);
 });
