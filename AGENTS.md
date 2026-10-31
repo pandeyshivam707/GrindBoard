@@ -17,6 +17,8 @@ Preserve completed behavior and existing user work. Do not replace working featu
 
 ## Approved design
 
+Hallmark is installed project-locally at `.agents/skills/hallmark/SKILL.md`. When explicitly requested, use `$hallmark audit <target>` for report-only app-screen audits (`--scope app`). Read its audit instructions and `docs/hallmark-audit.md` first. Preserve this project's approved brand, typography and shell when Hallmark's stylistic house rules conflict. An audit never authorizes a redesign, theme scaffold, CSS stamp, functionality change, deployment or hosted access. Treat linter findings as evidence to review, not automatic application defects.
+
 - `design-references/dashboard.png` is the primary dashboard benchmark. Read `design-references/html/dashboard.html` for exact CSS values before changing the design.
 - Other supplied PNGs and HTML establish the visual language for future phases, not permission to implement those pages.
 - Reuse `src/styles/globals.css`: forest sidebar, lime active state, warm off-white canvas, white bordered cards, restrained radii, Inter, and italic Georgia emphasis.

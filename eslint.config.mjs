@@ -6,6 +6,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   globalIgnores([
+    ".agents/skills/hallmark/**",
     ".next/**",
     "next-env.d.ts",
     "design-references/**",
