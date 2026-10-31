@@ -471,7 +471,7 @@ test("custom form rejects unsafe URLs and keeps the curated catalog read-only", 
   ).toHaveCount(0);
 });
 
-test("mobile table actions reach Focus Mode without opening details or overflowing the page", async ({
+test("mobile card actions reach Focus Mode without horizontal scrolling or opening details", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -479,17 +479,19 @@ test("mobile table actions reach Focus Mode without opening details or overflowi
   await add(page, "Mobile window practice");
   await studyNote(page, "Mobile study note");
   await page.keyboard.press("Escape");
-  await expect(
-    page.getByText("Swipe the table sideways for progress and actions.", {
-      exact: true,
-    }),
-  ).toBeVisible();
+  // Phase 04.1 removes the wide-table swipe requirement. Assert the stronger
+  // behavior, not the obsolete hint, while retaining the actual reader journey.
+  const results = page.getByRole("region", { name: "Problem results", exact: true });
+  expect(await results.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   const shortcut = page.getByRole("link", {
     name: "Read study notes for Mobile window practice",
     exact: true,
   });
   await shortcut.scrollIntoViewIfNeeded();
   await expect(shortcut).toBeVisible();
+  const actionBounds = (await shortcut.boundingBox())!;
+  expect(actionBounds.x).toBeGreaterThanOrEqual(0);
+  expect(actionBounds.x + actionBounds.width).toBeLessThanOrEqual(390);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

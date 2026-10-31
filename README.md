@@ -121,6 +121,10 @@ See [database architecture, ER diagram, limits, mappings, test results and deplo
 
 `/revision` now provides a searchable due/overdue queue, truthful daily statistics, a guided recall session, linked Markdown readers, a seven-day outlook and paginated review history. Skips never record activity; explicit confirmed reviews reuse the existing scheduler and transactional cloud RPC. The dashboard opens the same review flow, while Demo remains local and separate. There are no database migrations or automatic deployment changes. See [Revision architecture, workflow and isolated verification](docs/revision.md).
 
+## Phase 04.1 Mobile usability
+
+Dashboard mobile text and task/review targets are larger. Problems rows restack into cards on narrow screens, keeping progress and all existing actions accessible without swiping a wide table. Solved, attempted and not-started problems have subtle green, amber and neutral treatments with textual status and icons. Mobile Revision sessions keep confirmation actions in a persistent footer with a separate scrollable body. Desktop composition and all data/persistence behavior remain unchanged. See [mobile UX decisions, breakpoints, accessibility and verification](docs/mobile-ux.md).
+
 ## Structure
 
 ```text

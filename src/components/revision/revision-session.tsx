@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -53,6 +53,13 @@ export function RevisionSession({
     () => indexStudyNotes(notes?.notes ?? []),
     [notes?.notes],
   );
+  const body = useRef<HTMLDivElement>(null);
+  const currentId = current?.problem.id;
+  // Traversal and save messages must not leave the next prompt/error scrolled
+  // out of view. This changes presentation only, never session or save state.
+  useEffect(() => {
+    if (body.current) body.current.scrollTop = 0;
+  }, [currentId, message]);
   return (
     <Dialog
       open
@@ -63,7 +70,7 @@ export function RevisionSession({
       description="Recall the solution before opening your notes. Progress is saved only when you confirm a review."
       className="revision-session"
     >
-      <div className="revision-session-body">
+      <div className="revision-session-body" ref={body}>
         <div className="revision-session-progress">
           <span>
             {workspace?.mode === "demo" ? "Demo session" : "Focused practice"}
@@ -200,23 +207,6 @@ export function RevisionSession({
                 )}
               </div>
             )}
-            <div className="dialog-actions revision-session-actions">
-              <button
-                className="button button-outline"
-                disabled={saving}
-                onClick={skip}
-              >
-                Not yet
-              </button>
-              <button
-                className="button button-dark"
-                disabled={disabled}
-                onClick={() => void complete()}
-              >
-                <Check size={16} />
-                {saving ? "Saving review…" : "I reviewed this"}
-              </button>
-            </div>
           </>
         ) : saving ? (
           <p role="status">Waiting for review confirmation…</p>
@@ -255,6 +245,29 @@ export function RevisionSession({
             eligible. The queue has been reconciled; these changes were not
             counted as session completions.
           </p>
+        )}
+      </div>
+      <div className="revision-session-footer">
+        {current && !expired && !invalidScope && (
+          <div className="dialog-actions revision-session-actions">
+            <button
+              type="button"
+              className="button button-outline"
+              disabled={saving}
+              onClick={skip}
+            >
+              Not yet
+            </button>
+            <button
+              type="button"
+              className="button button-dark"
+              disabled={disabled}
+              onClick={() => void complete()}
+            >
+              <Check size={16} />
+              {saving ? "Saving review…" : "I reviewed this"}
+            </button>
+          </div>
         )}
         <div className="revision-session-bottom">
           <button

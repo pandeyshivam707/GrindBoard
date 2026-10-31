@@ -24,6 +24,7 @@ Hallmark is installed project-locally at `.agents/skills/hallmark/SKILL.md`. Whe
 - Reuse `src/styles/globals.css`: forest sidebar, lime active state, warm off-white canvas, white bordered cards, restrained radii, Inter, and italic Georgia emphasis.
 - Preserve the 250px desktop sidebar, 78px topbar, four statistics cards, and two-column dashboard hierarchy at 1600px. Adapt naturally on smaller screens.
 - Never import reference HTML as runtime code or use screenshots as interface components. No unrelated hero illustrations, gradients, glassmorphism, or excessive animation.
+- Phase 04.1 mobile rules are documented in `docs/mobile-ux.md`. Problems uses one semantic table restacked as cards at <=1100px, not duplicate mobile controls/results. Status tints/icons consume the confirmed existing status lookup, never new progress state. At <=768px Revision uses a flex header/scroll-body/footer: reserve actual footer space rather than overlaying recall or recovery content. Keep Dashboard mobile targets and long-title wrapping usable, including All tasks.
 
 ## Architecture and routing
 

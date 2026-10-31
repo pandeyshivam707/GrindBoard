@@ -20,6 +20,7 @@ export function TopicPanel({
         <div>
           <h2 id="topics-heading">Where you stand</h2>
           <p>Unique problems solved by topic</p>
+          <p className="topic-scroll-cue">Scroll to explore all topics</p>
         </div>
         <Link className="link-label" href="/roadmap">
           Explore roadmap <ArrowRight size={14} />

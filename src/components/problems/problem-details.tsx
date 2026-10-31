@@ -8,6 +8,7 @@ import { ProblemStudyNotes } from "@/components/notes/problem-study-notes";
 import { isCustomProblem } from "@/features/problems/catalog";
 import { CustomQuestionControls } from "./custom-question-controls";
 import { workspaceStore } from "@/features/workspace/store";
+import { ProblemStatusIcon } from "./problem-status-icon";
 import type {
   DateKey,
   Problem,
@@ -34,7 +35,9 @@ export function ProblemDetails({
   onNoteSaved: () => void;
 }) {
   const { dispatch, persistence } = useWorkspace();
-  const pending = workspace.mode === "fresh" && ["saving", "loading"].includes(persistence?.status ?? "");
+  const pending =
+    workspace.mode === "fresh" &&
+    ["saving", "loading"].includes(persistence?.status ?? "");
   const preference = workspace.problemPreferences[problem.id];
   const [notes, setNotes] = useState(preference?.notes ?? "");
   const [originalNotes] = useState(preference?.notes ?? "");
@@ -85,27 +88,31 @@ export function ProblemDetails({
           </p>
         )}
       </div>
-      <div className="problem-detail-controls">
+      <div className={`problem-detail-controls problem-state--${status}`}>
         <label htmlFor="detail-status">Progress status</label>
-        <select
-          id="detail-status"
-          value={status}
-          disabled={pending}
-          onChange={(event) =>
-            dispatch({
-              type: "problem-status",
-              problemId: problem.id,
-              status: event.target.value as ProblemStatus,
-              date: today,
-            })
-          }
-        >
-          {Object.entries(STATUS_LABELS).map(([value, label]) => (
-            <option value={value} key={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div className="problem-progress-control">
+          <ProblemStatusIcon status={status} />
+          <select
+            id="detail-status"
+            className={`problem-status ${status}`}
+            value={status}
+            disabled={pending}
+            onChange={(event) =>
+              dispatch({
+                type: "problem-status",
+                problemId: problem.id,
+                status: event.target.value as ProblemStatus,
+                date: today,
+              })
+            }
+          >
+            {Object.entries(STATUS_LABELS).map(([value, label]) => (
+              <option value={value} key={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
         <button
           className="button button-outline"
           aria-pressed={preference?.bookmarked ?? false}

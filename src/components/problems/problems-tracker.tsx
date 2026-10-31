@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Search,
   StickyNote,
+  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useWorkspace } from "@/hooks/use-workspace";
@@ -33,6 +34,7 @@ import {
 } from "@/features/problems/selectors";
 import { dashboardStats } from "@/lib/calculations/dashboard";
 import { ProblemDetails, STATUS_LABELS } from "./problem-details";
+import { ProblemStatusIcon } from "./problem-status-icon";
 import "@/styles/problems.css";
 import type { Difficulty, ProblemStatus, Workspace } from "@/types/workspace";
 
@@ -102,6 +104,7 @@ function Tracker({
   const [filters, setFilters] = useState<ProblemFilters>(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
   const [adding, setAdding] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const { snapshot: notesSnapshot } = useNotes(workspace.mode);
   const studyNotes = useMemo(
     () => indexStudyNotes(notesSnapshot?.notes ?? []),
@@ -245,42 +248,61 @@ function Tracker({
               </button>
             )}
           </label>
-          <select
-            aria-label="Filter by topic"
-            value={filters.topic}
-            onChange={(event) => update({ topic: event.target.value })}
+          <button
+            type="button"
+            className="problem-filter-toggle button button-outline"
+            aria-expanded={filtersOpen}
+            aria-controls="problem-filter-options"
+            onClick={() => setFiltersOpen(!filtersOpen)}
           >
-            <option value="">All topics</option>
-            {topics.map((topic) => (
-              <option key={topic.name}>{topic.name}</option>
-            ))}
-          </select>
-          <select
-            aria-label="Filter by difficulty"
-            value={filters.difficulty}
-            onChange={(event) =>
-              update({ difficulty: event.target.value as Difficulty | "" })
-            }
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            Filters
+            {[filters.topic, filters.difficulty, filters.status].filter(Boolean)
+              .length > 0 &&
+              ` (${[filters.topic, filters.difficulty, filters.status].filter(Boolean).length})`}
+          </button>
+          <div
+            id="problem-filter-options"
+            className="problem-filter-options"
+            data-expanded={filtersOpen}
           >
-            <option value="">All difficulties</option>
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option>
-          </select>
-          <select
-            aria-label="Filter by status"
-            value={filters.status}
-            onChange={(event) =>
-              update({ status: event.target.value as ProblemStatus | "" })
-            }
-          >
-            <option value="">All statuses</option>
-            {Object.entries(STATUS_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+            <select
+              aria-label="Filter by topic"
+              value={filters.topic}
+              onChange={(event) => update({ topic: event.target.value })}
+            >
+              <option value="">All topics</option>
+              {topics.map((topic) => (
+                <option key={topic.name}>{topic.name}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Filter by difficulty"
+              value={filters.difficulty}
+              onChange={(event) =>
+                update({ difficulty: event.target.value as Difficulty | "" })
+              }
+            >
+              <option value="">All difficulties</option>
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+            <select
+              aria-label="Filter by status"
+              value={filters.status}
+              onChange={(event) =>
+                update({ status: event.target.value as ProblemStatus | "" })
+              }
+            >
+              <option value="">All statuses</option>
+              {Object.entries(STATUS_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <div
           className="problem-tabs"
@@ -399,9 +421,6 @@ function Tracker({
         <p className="problem-result-count" role="status">
           {results.length} {results.length === 1 ? "problem" : "problems"} match
           your filters
-          <span className="problem-scroll-hint">
-            Swipe the table sideways for progress and actions.
-          </span>
         </p>
         <div
           className="problem-table-scroll"
@@ -409,13 +428,13 @@ function Tracker({
           aria-label="Problem results"
           tabIndex={0}
         >
-          <table className="problem-table">
+          <table className="problem-table" role="table">
             <caption className="sr-only">
               Catalog problems with original summaries and your workspace
               progress
             </caption>
-            <thead>
-              <tr>
+            <thead role="rowgroup">
+              <tr role="row">
                 <th scope="col">#</th>
                 <th scope="col">Problem</th>
                 <th scope="col">Topic</th>
@@ -424,16 +443,20 @@ function Tracker({
                 <th scope="col">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {visible.map((problem, index) => {
                 const preference = workspace.problemPreferences[problem.id];
                 const status = statusFor(problem.id);
                 return (
-                  <tr key={problem.id}>
-                    <td className="problem-row-index">
+                  <tr
+                    key={problem.id}
+                    role="row"
+                    className={`problem-state--${status}`}
+                  >
+                    <td role="cell" className="problem-row-index">
                       {String(start + index + 1).padStart(2, "0")}
                     </td>
-                    <td>
+                    <td role="cell" className="problem-title-cell">
                       <div className="problem-title-target">
                         <button
                           className="problem-title-button"
@@ -460,37 +483,44 @@ function Tracker({
                         </span>
                       </div>
                     </td>
-                    <td>{problem.topic}</td>
-                    <td>
+                    <td role="cell" className="problem-topic-cell">
+                      {problem.topic}
+                    </td>
+                    <td role="cell" className="problem-level-cell">
                       <span
                         className={`tag ${problem.difficulty.toLowerCase()}`}
                       >
                         {problem.difficulty}
                       </span>
                     </td>
-                    <td>
-                      <select
-                        className={`problem-status ${status}`}
-                        aria-label={`Status for ${problem.title}`}
-                        value={status}
-                        disabled={pending}
-                        onChange={(event) =>
-                          dispatch({
-                            type: "problem-status",
-                            problemId: problem.id,
-                            status: event.target.value as ProblemStatus,
-                            date: today,
-                          })
-                        }
-                      >
-                        {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                          <option value={value} key={value}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
+                    <td role="cell" className="problem-progress-cell">
+                      <div className="problem-progress-control">
+                        <ProblemStatusIcon status={status} />
+                        <select
+                          className={`problem-status ${status}`}
+                          aria-label={`Status for ${problem.title}`}
+                          value={status}
+                          disabled={pending}
+                          onChange={(event) =>
+                            dispatch({
+                              type: "problem-status",
+                              problemId: problem.id,
+                              status: event.target.value as ProblemStatus,
+                              date: today,
+                            })
+                          }
+                        >
+                          {Object.entries(STATUS_LABELS).map(
+                            ([value, label]) => (
+                              <option value={value} key={value}>
+                                {label}
+                              </option>
+                            ),
+                          )}
+                        </select>
+                      </div>
                     </td>
-                    <td>
+                    <td role="cell" className="problem-actions-cell">
                       <div className="problem-row-actions">
                         <button
                           aria-label={`${preference?.bookmarked ? "Remove bookmark for" : "Bookmark"} ${problem.title}`}

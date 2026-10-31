@@ -64,6 +64,9 @@
   padding-left: 22px;
   border-left: 1px solid #47636b;
 }
+.problems-progress-toggle {
+  display: none;
+}
 .problems-progress-summary h3 {
   font-size: 12px;
   text-transform: uppercase;
@@ -342,6 +345,12 @@
   gap: 10px;
   padding: 0 20px 18px;
 }
+.problem-filter-options {
+  display: contents;
+}
+.problem-filter-toggle {
+  display: none;
+}
 .problem-filters select {
   min-width: 0;
   max-width: 175px;
@@ -406,9 +415,6 @@
   font-size: 14px;
   padding: 12px 22px;
   margin: 0;
-}
-.problem-scroll-hint {
-  display: none;
 }
 .problem-table-scroll {
   overflow-x: auto;
@@ -534,6 +540,46 @@
   background: #fff5df;
   color: #865710;
   border-color: #ead6ad;
+}
+/* Reuse the established status palette; color supplements the named control. */
+.problem-state--not-started {
+  --problem-state-ink: #576f5c;
+  --problem-state-surface: var(--card);
+  --problem-state-hover: #fafcf7;
+}
+.problem-state--solved {
+  --problem-state-ink: #22643b;
+  --problem-state-surface: #f3f9ef;
+  --problem-state-hover: #edf7e9;
+}
+.problem-state--attempted {
+  --problem-state-ink: #865710;
+  --problem-state-surface: #fffbf2;
+  --problem-state-hover: #fff5df;
+}
+.problem-table tbody tr {
+  background: var(--problem-state-surface);
+}
+.problem-table tbody tr:hover {
+  background: var(--problem-state-hover);
+}
+.problem-table tbody tr:focus-within {
+  box-shadow: inset 3px 0 var(--problem-state-ink);
+}
+.problem-progress-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.problem-state-icon {
+  flex: 0 0 16px;
+  color: var(--problem-state-ink);
+}
+.problem-status:disabled,
+.problem-row-actions > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 .problem-row-actions {
   display: grid;
@@ -780,6 +826,130 @@
   font-size: 12px;
   color: #3a7048;
 }
+/* One semantic table/one set of handlers: its existing rows become cards. */
+@media (max-width: 1100px) {
+  .problem-table-scroll {
+    overflow: visible;
+  }
+  .problem-table {
+    display: block;
+    min-width: 0;
+  }
+  .problem-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .problem-table tbody {
+    display: block;
+  }
+  .problem-table tbody tr {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid var(--card-border);
+  }
+  .problem-table td,
+  .problem-table td:first-child {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .problem-table .problem-row-index {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 7px;
+    font-size: 12px;
+  }
+  .problem-title-cell {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  .problem-topic-cell {
+    grid-column: 2;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+    align-self: center;
+  }
+  .problem-level-cell {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+  }
+  .problem-progress-cell {
+    grid-column: 2 / -1;
+    grid-row: 3;
+  }
+  .problem-actions-cell {
+    grid-column: 2 / -1;
+    grid-row: 4;
+  }
+  .problem-title-target {
+    min-height: 44px;
+  }
+  .problem-title-button {
+    min-height: 44px;
+  }
+  .problem-row-summary {
+    line-height: 1.6;
+  }
+  .problem-table .problem-status {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 10px;
+  }
+  .problem-table .problem-row-actions {
+    grid-template-columns: repeat(4, 44px);
+  }
+  .problem-row-actions > button,
+  .problem-row-actions > a {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .problem-filters {
+    flex-wrap: wrap;
+  }
+  .problem-filter-toggle {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .problem-filter-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .problem-filter-options[data-expanded="false"] {
+    display: none;
+  }
+  .problem-filters select {
+    max-width: none;
+    width: 100%;
+    min-height: 44px;
+  }
+  .problem-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: thin;
+  }
+  .problem-tabs > button {
+    flex: none;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .problem-pagination nav button {
+    width: 44px;
+    height: 44px;
+  }
+}
 .problem-link-notice {
   font-size: 15px;
   padding: 12px 16px;
@@ -873,6 +1043,17 @@
     padding-inline: 14px;
     gap: 8px;
   }
+  .problem-filter-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .problem-filter-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+  .problem-search input,
+  .problem-filters select {
+    font-size: 16px;
+  }
   .problem-filters select {
     flex-basis: 100%;
   }
@@ -888,12 +1069,6 @@
   }
   .problem-result-count {
     padding-inline: 14px;
-  }
-  .problem-scroll-hint {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 1.6;
   }
   .problem-pagination {
     flex-direction: column;
@@ -913,5 +1088,76 @@
   }
   .problem-notes-form > div {
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 540px) {
+  .problems-banner {
+    padding: 16px;
+    gap: 12px;
+  }
+  .problems-banner .problems-banner-copy > span,
+  .problems-banner .problems-banner-copy > p {
+    display: none;
+  }
+  .problems-banner h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+  .problems-banner-stats {
+    gap: 10px;
+  }
+  .problems-banner-stats dd {
+    font-size: 22px;
+  }
+  .problems-banner-stats dt {
+    font-size: 11px;
+  }
+  .problems-progress-summary {
+    padding-top: 10px;
+    gap: 8px;
+  }
+  .problems-progress-summary[data-expanded="false"] {
+    display: none;
+  }
+  .problems-progress-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    color: #d7e4df;
+    font-size: 12px;
+    border-top: 1px solid #47636b;
+  }
+  .problems-progress-summary h3 {
+    display: none;
+  }
+  .problems-progress-summary p {
+    font-size: 11px;
+    margin: 0;
+  }
+  .problems-library .panel-head {
+    padding-block: 14px;
+    gap: 10px;
+  }
+  .problems-library .panel-head h2 {
+    font-size: 20px;
+  }
+  .problems-library .panel-head p {
+    font-size: 12px;
+  }
+  .problem-collection-intro {
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .problem-filters {
+    padding-bottom: 10px;
+  }
+  .problem-result-count {
+    font-size: 12px;
+    padding-block: 10px;
+  }
+  .problem-sort select {
+    min-height: 44px;
   }
 }
