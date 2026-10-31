@@ -50,7 +50,7 @@ export function Dashboard() {
     document.getElementById(`task-${next.id}`)?.focus({ preventScroll: true });
   };
   return (
-    <>
+    <div className="dashboard-page">
       <div className="page-head">
         <div>
           <div className="eyebrow">
@@ -189,6 +189,6 @@ export function Dashboard() {
           onClose={() => setTaskDialog(null)}
         />
       )}
-    </>
+    </div>
   );
 }

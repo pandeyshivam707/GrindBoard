@@ -1,3 +1,6 @@
+"use client";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import type { dashboardStats } from "@/lib/calculations/dashboard";
 type Stats = ReturnType<typeof dashboardStats>;
 export function ProblemsProgressBanner({
@@ -7,6 +10,7 @@ export function ProblemsProgressBanner({
   stats: Stats;
   archived: number;
 }) {
+  const [breakdownOpen, setBreakdownOpen] = useState(false);
   const overall = Number(((stats.solved / stats.total) * 100).toFixed(1));
   const bars = [
     {
@@ -45,7 +49,20 @@ export function ProblemsProgressBanner({
           ))}
         </dl>
       </div>
-      <div className="problems-progress-summary">
+      <button
+        type="button"
+        className="problems-progress-toggle"
+        aria-expanded={breakdownOpen}
+        aria-controls="catalog-progress-breakdown"
+        onClick={() => setBreakdownOpen(!breakdownOpen)}
+      >
+        Progress breakdown <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <div
+        id="catalog-progress-breakdown"
+        className="problems-progress-summary"
+        data-expanded={breakdownOpen}
+      >
         <h3>Your progress</h3>
         {bars.map((bar) => (
           <div className="problems-progress-item" key={bar.label}>

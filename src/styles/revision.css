@@ -368,6 +368,9 @@
   border-bottom: 1px solid #e5eade;
 }
 .revision-session-body {
+  padding: 0 25px;
+}
+.revision-session-footer {
   padding: 0 25px 22px;
 }
 .revision-session-progress {
@@ -603,7 +606,7 @@
     margin-left: auto;
   }
   .revision-session-body {
-    padding: 0 18px 18px;
+    padding: 0 18px 12px;
   }
   .revision-session .dialog-header {
     padding: 22px 40px 18px 18px;
@@ -626,6 +629,75 @@
   }
   .revision-recall {
     padding: 16px;
+  }
+}
+/* The footer consumes layout space; it never overlays recall or recovery text. */
+@media (max-width: 768px) {
+  .revision-session.dialog-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .revision-session .dialog-header {
+    flex: none;
+    padding: 16px 52px 14px 18px;
+  }
+  .revision-session .dialog-close {
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 8px;
+  }
+  .revision-session .dialog-description {
+    font-size: 12px;
+  }
+  .revision-session-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 12px;
+  }
+  .revision-session-footer {
+    flex: none;
+    border-top: 1px solid #e1e7dc;
+    background: #fff;
+    padding: 10px 18px max(8px, env(safe-area-inset-bottom));
+  }
+  .revision-session-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 8px;
+    padding: 0 0 8px;
+  }
+  .revision-session-actions .button {
+    min-height: 44px;
+    padding: 10px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .revision-session-bottom {
+    gap: 8px;
+    padding-top: 4px;
+    align-items: center;
+  }
+  .revision-session-bottom .text-button {
+    min-height: 44px;
+    padding: 4px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .revision-session-bottom .text-button:first-child {
+    max-width: 62%;
+  }
+  .revision-resource-links .button,
+  .revision-resource-links .link-label,
+  .revision-resource-links .text-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

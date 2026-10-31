@@ -2121,6 +2121,187 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+.task-check-target {
+  display: inline-flex;
+  flex: 0 0 19px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.topic-scroll-cue {
+  display: none;
+}
+
+/* Phase 04.1: dashboard-only reflow; preserve the approved desktop shell. */
+@media (max-width: 768px) {
+  .dashboard-page .stat-card {
+    height: auto;
+    min-height: 134px;
+  }
+  .dashboard-page .stat-top {
+    font-size: 11px;
+    line-height: 1.5;
+    gap: 6px;
+  }
+  .dashboard-page .stat-foot {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .dashboard-page .stat-number {
+    font-variant-numeric: tabular-nums;
+  }
+  .dashboard-page .panel-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dashboard-page .panel-head p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .dashboard-page .panel-head .link-label,
+  .dashboard-page .panel-foot .link-label,
+  .dashboard-page .panel-foot .text-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+  }
+  .dashboard-page .task-list {
+    max-height: 330px;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+    gap: 4px;
+    padding: 8px;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-check-target {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 44px;
+    min-height: 44px;
+    align-self: start;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-title {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    min-height: 44px;
+    padding: 4px;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-title b {
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-title small {
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-row > .tag {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    align-self: center;
+    font-size: 11px;
+    white-space: normal;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-external {
+    grid-column: 3;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+  :is(.dashboard-page, .all-tasks-dialog) .task-menu {
+    grid-column: 4;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+  .dashboard-page .panel-foot {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 8px;
+    font-size: 12px;
+  }
+  .dashboard-page .panel-foot > span {
+    font-size: 12px;
+  }
+  .dashboard-page .topic-scroll-cue {
+    display: block;
+    margin-top: 4px;
+  }
+  .dashboard-page .topic-row {
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .dashboard-page .topic-row > span {
+    width: 40%;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-page .topic-row b {
+    font-size: 12px;
+  }
+  .dashboard-page .months {
+    font-size: 11px;
+    height: 16px;
+  }
+  .dashboard-page .weekdays,
+  .dashboard-page .heat-legend {
+    font-size: 11px;
+  }
+  .dashboard-page .heat-detail {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .dashboard-page .review-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 44px;
+    gap: 4px 8px;
+    padding: 12px;
+  }
+  .dashboard-page .review-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 28px;
+    height: 30px;
+  }
+  .dashboard-page .review-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .dashboard-page .review-copy b {
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-page .review-copy small {
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  .dashboard-page .review-when {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+    text-align: left;
+  }
+  .dashboard-page .review-action {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+  }
+  .dashboard-page .review-notice {
+    font-size: 12px;
+  }
+  .dashboard-page .dashboard-footer {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
 .cloud-persistence-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .cloud-persistence-status span { flex: 1 1 240px; }
 .cloud-persistence-status button { font: inherit; text-decoration: underline; }
