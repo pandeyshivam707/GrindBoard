@@ -2,7 +2,7 @@
 
 ## Product and scope
 
-Grindboard is a portable interview-preparation workspace for engineering students. Phase 01 provides the shared foundation and dashboard, Phase 01.5 the public homepage, Phase 02 the 370-entry Problems Tracker, and Phase 02.2 the Markdown Notes Library and Focus Reader. Problems refinements add personal questions, direct study-note reading and separate progress scopes; individual note-download controls are removed. Phase 03A–03C add accounts and transactional personal cloud persistence. Phase 04 adds the dedicated Revision module and focused review sessions. Phase 02.1 direct-link research and complete workspace backup have not been implemented. Roadmap, Analytics, Core CS, Aptitude, Communication, and Friends remain placeholders. Settings retains display name, weekly goal and workspace selection; only Demo reset is currently supported. Begin another phase only when explicitly requested.
+Grindboard is a portable interview-preparation workspace for engineering students. Phase 01 provides the shared foundation and dashboard, Phase 01.5 the public homepage, Phase 02 the 370-entry Problems Tracker, and Phase 02.2 the Markdown Notes Library and Focus Reader. Problems refinements add personal questions, direct study-note reading and separate progress scopes; individual note-download controls are removed. Phase 03A–03C add accounts and transactional personal cloud persistence. Phase 04 adds the dedicated Revision module and focused review sessions. Phase 05A.1 adds the read-only Core CS curriculum, subject browsing and study reader. Phase 02.1 direct-link research and complete workspace backup have not been implemented. Roadmap, Analytics, Aptitude, Communication, and Friends remain placeholders. Settings retains display name, weekly goal and workspace selection; only Demo reset is currently supported. Begin another phase only when explicitly requested.
 
 Preserve completed behavior and existing user work. Do not replace working features without a concrete, justified reason. Use the existing checkout: cloud tasks are already isolated and do not need a Git worktree unless requested.
 
@@ -54,6 +54,15 @@ Hallmark is installed project-locally at `.agents/skills/hallmark/SKILL.md`. Whe
 - Dates are local `YYYY-MM-DD` keys. Never derive them with `toISOString().slice(0, 10)` or divide local elapsed milliseconds by 24 hours across DST.
 - Weeks start Monday. A streak ending yesterday remains current today. Opening the app never creates activity.
 - Review intervals: 1, 3, 7, 14, 30 days, repeating 30 thereafter. Accept only due reviews, at most once per problem per local day, scheduled from the actual review day.
+
+## Core CS foundation (Phase 05A.1)
+
+- `/core-cs`, `/core-cs/[subject]` and `/core-cs/[subject]/[item]` are explicit read-only routes inside the existing workspace shell. Only Core CS uses prefix-aware navigation; preserve all other placeholder modules and shared shell dimensions. See `docs/core-cs.md` and the preserved `docs/phase-05-core-cs-plan.md`.
+- `data/core-cs` is a version-controlled curriculum, not a private progress catalog. Stable editorial IDs are `core:<subject>:<editorial-key>`, never DSA IDs or title-derived identifiers. `features/core-cs/model.ts` validates subjects, hierarchy, slugs, references, completeness and review metadata. Published-only selectors own counts, links and browsing; drafts never appear in navigation.
+- Publication visibility is separate from editorial approval: the first five visible learning previews explicitly have independent review pending, no reviewer identity/date and no Verified badge. Never invent approval, source consultation, measured plan timings or query execution. Keep citations/caveats accurate and original examples tested.
+- Reuse `MarkdownView` safety and first-party semantic system diagrams. Do not enable raw HTML, remote images, arbitrary SVG or executable MDX. URL-backed GET filters remount on normalized filter changes so Back/Forward/Clear do not retain stale uncontrolled fields. Keep native topic selection/disclosure accessible.
+- Reading and the static recall checklist never write events, progress, notes, tasks or preferences. No recall session, SQL runner, assessment, bookmark, Needs practice state, scheduler or integration forms in this stage. Do not add Core IDs to DSA registries, reducers, links or Supabase constraints. Existing Notes links are ordinary navigation only.
+- Unit tests include source validation, safe rendering and TypeScript/portable SQL examples. `node tests/database/core-cs-examples.mjs` verifies exact SQL snippets with TEMP tables/ROLLBACK on isolated local PostgreSQL, never a hosted connection. Keep screenshots under ignored `.cache/core-cs/`. Extend later stages only on explicit approval.
 
 ## Markdown notes
 

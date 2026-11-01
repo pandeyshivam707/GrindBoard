@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
 import { CalendarDays, Menu, Search, Settings } from "lucide-react";
 import { PAGES } from "@/data/navigation";
+import { getCoreSubject } from "@/data/core-cs/subjects";
 import { dateFromKey } from "@/lib/calculations/dates";
 import { useLocalClock } from "@/hooks/use-local-clock";
 import { WorkspaceMenu } from "./workspace-menu";
@@ -18,6 +19,10 @@ export function Topbar({
 }) {
   const pathname = usePathname();
   const page = PAGES.find((page) => page.href === pathname);
+  const coreSubject = pathname.startsWith("/core-cs/")
+    ? getCoreSubject(pathname.split("/")[2])
+    : undefined;
+  const coreArticle = !!coreSubject && pathname.split("/").length > 3;
   const { today } = useLocalClock();
   return (
     <header className="topbar">
@@ -28,10 +33,34 @@ export function Topbar({
       >
         <Menu size={20} />
       </button>
-      <nav className="crumb" aria-label="Breadcrumb">
+      <nav
+        className={`crumb${coreSubject ? " core-crumb" : ""}`}
+        aria-label="Breadcrumb"
+      >
         <Link href="/dashboard">Workspace</Link>
         <span aria-hidden="true">/</span>
-        <b aria-current="page">{page?.label ?? "Workspace"}</b>
+        {coreSubject ? (
+          <>
+            <Link href="/core-cs">Core CS</Link>
+            <span aria-hidden="true">/</span>
+            {coreArticle ? (
+              <>
+                <Link href={`/core-cs/${coreSubject.id}`}>
+                  {coreSubject.shortTitle}
+                </Link>
+                <span aria-hidden="true">/</span>
+                <b aria-current="page">Study</b>
+              </>
+            ) : (
+              <b aria-current="page">{coreSubject.shortTitle}</b>
+            )}
+          </>
+        ) : (
+          <b aria-current="page">
+            {page?.label ??
+              (pathname.startsWith("/core-cs/") ? "Core CS" : "Workspace")}
+          </b>
+        )}
       </nav>
       <div className="top-right">
         <button
