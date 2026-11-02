@@ -78,6 +78,14 @@ test("all routes navigate, highlight the active link, and load without browser e
       await expect(
         page.getByText("Coming in a future phase", { exact: true }),
       ).toHaveCount(0);
+    } else if (label === "Core CS") {
+      await expect(
+        page.getByRole("heading", { name: "Choose a foundation" }),
+      ).toBeVisible();
+      await expect(page.locator(".core-subject-entry")).toHaveCount(5);
+      await expect(
+        page.getByText("Coming in a future phase", { exact: true }),
+      ).toHaveCount(0);
     } else {
       await expect(
         page.getByText("Coming in a future phase", { exact: true }),

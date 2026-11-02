@@ -106,3 +106,11 @@ export const NAVIGATION = [
 ] as const;
 
 export const PAGES = NAVIGATION.flatMap((group) => [...group.items]);
+
+/** Only Core CS owns nested workspace routes in this phase. */
+export function isNavigationActive(pathname: string, href: string) {
+  return (
+    pathname === href ||
+    (href === "/core-cs" && pathname.startsWith("/core-cs/"))
+  );
+}

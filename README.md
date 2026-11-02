@@ -125,6 +125,14 @@ See [database architecture, ER diagram, limits, mappings, test results and deplo
 
 Dashboard mobile text and task/review targets are larger. Problems rows restack into cards on narrow screens, keeping progress and all existing actions accessible without swiping a wide table. Solved, attempted and not-started problems have subtle green, amber and neutral treatments with textual status and icons. Mobile Revision sessions keep confirmation actions in a persistent footer with a separate scrollable body. Desktop composition and all data/persistence behavior remain unchanged. See [mobile UX decisions, breakpoints, accessibility and verification](docs/mobile-ux.md).
 
+## Phase 05A.1 Core CS foundation
+
+`/core-cs` now opens a read-only learning foundation for OS, DBMS, Computer Networks, OOP and SQL. Each subject has one substantial initial study item, with an interview-ready answer, explanation, worked example, misconceptions, static recall checklist, follow-ups and source references. Browse topics, search and filter with URL-backed controls; deep links and Back/Forward preserve the selected view. Nested routes keep the existing Core CS navigation highlight and workspace breadcrumbs.
+
+These five visible items are **learning previews with independent technical review pending**, not reviewer-approved publication claims. Draft items are excluded from counts/navigation. The original TypeScript and SQL examples have focused tests; source-review boundaries and the isolated PostgreSQL verification command are documented in [Core CS architecture and handoff](docs/core-cs.md). The approved [Phase 05 plan](docs/phase-05-core-cs-plan.md) is preserved unchanged.
+
+This stage adds no personal storage, progress counters, recall sessions, SQL execution, bookmarks, scheduling, task/note composition or Supabase changes. Ordinary Notes Library navigation still uses the existing Notes system. Later 05A.2/05A.3 work requires a separate request.
+
 ## Structure
 
 ```text
@@ -136,6 +144,7 @@ src/
       dashboard/           Complete dashboard
       settings/            Real Phase 01 settings
       notes/               Markdown Notes Library
+      core-cs/             Read-only curriculum, subject browsers and study reader
       [module]/            Registered future-module placeholders
     (reader)/notes/[noteId]/ Full-page Focus Reader, no workspace shell
   components/

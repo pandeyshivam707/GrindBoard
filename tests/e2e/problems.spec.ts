@@ -91,9 +91,22 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
       exact: true,
     })
     .click();
+  const solveReceipt = page.waitForResponse(
+    (response) =>
+      response.url().includes("/rest/v1/rpc/workspace_save_problem") &&
+      response.request().method() === "POST" &&
+      response.status() === 200,
+  );
   await dialog
     .getByRole("combobox", { name: "Progress status" })
     .selectOption("solved");
+  await solveReceipt;
+  await expect(
+    dialog.getByRole("combobox", { name: "Progress status" }),
+  ).toHaveValue("solved");
+  await expect(
+    dialog.getByRole("combobox", { name: "Progress status" }),
+  ).toBeEnabled();
   await page.keyboard.press("Escape");
   await page.reload();
   await page
@@ -127,10 +140,23 @@ test("status, notes, bookmarks, and original summary persist and update dashboar
     ),
   ).toHaveLength(1);
   await page.goto("/problems?problem=n-th-tribonacci-number");
+  const retractionReceipt = page.waitForResponse(
+    (response) =>
+      response.url().includes("/rest/v1/rpc/workspace_save_problem") &&
+      response.request().method() === "POST" &&
+      response.status() === 200,
+  );
   await page
     .getByRole("dialog")
     .getByRole("combobox", { name: "Progress status" })
     .selectOption("not-started");
+  await retractionReceipt;
+  await expect(
+    dialog.getByRole("combobox", { name: "Progress status" }),
+  ).toHaveValue("not-started");
+  await expect(
+    dialog.getByRole("combobox", { name: "Progress status" }),
+  ).toBeEnabled();
   await page.keyboard.press("Escape");
   await page.goto("/dashboard");
   await expect(page.getByTestId("solved-count")).toHaveText("0 / 370");

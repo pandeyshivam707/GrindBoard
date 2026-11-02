@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { NAVIGATION } from "@/data/navigation";
+import { NAVIGATION, isNavigationActive } from "@/data/navigation";
 import { Brand } from "./brand";
 import { WorkspaceMenu } from "./workspace-menu";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -57,7 +57,7 @@ export function Sidebar({
             {!collapsed && <h2 className="side-label">{group.title}</h2>}
             <div className="side-nav">
               {group.items.map(({ href, label, icon: Icon }) => {
-                const active = pathname === href;
+                const active = isNavigationActive(pathname, href);
                 const link = (
                   <Link
                     href={href}
