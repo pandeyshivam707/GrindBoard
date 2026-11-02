@@ -180,7 +180,15 @@ npm run start
 
 Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. Optional environment settings are in `.env.example`.
 
-Provider configuration is now prepared for **Vercel primary + Render manual backup** in `vercel.json` and `render.yaml`. Follow [Vercel and Render deployment](docs/vercel-render-deployment.md) for the existing cloud-migration prerequisite, per-host public origins, authentication callbacks, release alignment and hosted checks. Render starts on Free compute for initial verification, with code auto-deploy disabled; it can sleep and does not provide immediate failover. Both hosts were deployed on 2026-11-02 and their public homepages, Demo dashboards and enabled sign-in forms were inspected. See [the deployment record](docs/hosting-status.md) for live addresses, deployed revision, the verified migration history, saved authentication return URLs and remaining signed-in/email verification. Automatic routing, paid upgrades, DNS changes and database changes are not included.
+The current external application host is **Vercel**, at https://grindboard-five.vercel.app.
+The newly created Render backup has been suspended and its authentication callback
+permission removed. Its old Blueprint is no longer included.
+
+The requested target is **college server primary → Vercel fallback**, behind one
+public address. Automatic switching is not active: the college origin and final
+public hostname still need to be supplied/confirmed, and DNS/routing access and
+any paid service choice must be reviewed. See [college-to-Vercel failover](docs/college-vercel-failover.md)
+and [the current hosting record](docs/hosting-status.md).
 
 The earlier phase descriptions above are historical. Current personal persistence uses the Phase 03C cloud contract once its required migration is deployed; Demo remains local. Confirmed personal records can be retrieved on another signed-in device by refresh. Browser-local legacy records are not automatically imported.
 

@@ -1,109 +1,67 @@
-# Hosting deployment record — 2026-11-02
+# Current hosting record — 2026-11-02
 
-## Live application hosts
+## Active external host
 
-| Role | Public origin | Provider resource | Deployed application commit |
-| --- | --- | --- | --- |
-| Primary | https://grindboard-five.vercel.app | Vercel project grindboard / prj_3UFGakkN7SPFjFJI3yxN59t6VzrW | 057050866ef30fc2964a3c38b1deb49301670a66 |
-| Manual backup | https://grindboard-backup.onrender.com | Render grindboard-backup / srv-dbk2rnbbc2fs73e8kiv0 | 057050866ef30fc2964a3c38b1deb49301670a66 |
+- Public origin: https://grindboard-five.vercel.app
+- Vercel project: grindboard / prj_3UFGakkN7SPFjFJI3yxN59t6VzrW
+- Production application commit: 057050866ef30fc2964a3c38b1deb49301670a66
+- Verified production deployment: dpl_CoYC1EdPJdbn4cBpaddnu9PwRgEe (READY)
+- Approved database/Auth project: grindboard-dev / shkbidttombdzfbplqed
 
-Vercel production deployment `dpl_CoYC1EdPJdbn4cBpaddnu9PwRgEe` reached
-`READY`. Render's final environment-configured deployment
-`dep-dbk2s27dnq4s73edhvrg` reached `live`.
+Public homepages, Demo dashboards and enabled sign-in pages were inspected
+after the initial deployments. GitHub CI on application commit 0570508 passed
+lint, typecheck, unit/catalog checks and production build. Later commits in
+the hosting PR update configuration/documentation; they do not assert that a
+different application release has been promoted.
 
-Render was created directly through its service API in the user-confirmed
-workspace My Workspace (`tea-d9nhbme7bikc73buuin0`), on Free compute in
-Frankfurt with code auto-deploy disabled. It currently tracks
-`hosting/vercel-render-backup`. The first deployment was followed by a rebuild
-after setting its actual public origin. The service uses TCP health checks;
-the committed Blueprint's optional homepage HTTP check has not been applied.
+Read-only hosted checks confirmed all four migration-history records, including
+the Phase 03C transactions migration, and all seven invoker workspace RPCs.
+These observations supersede the old pending-migration wording in historical
+phase documents. Ordinary-account writes, cross-device behavior, account
+isolation and actual email delivery have not been tested in this setup.
 
-Vercel uses the existing Hobby account, a separate new project, Next.js
-integration, project Node.js setting 24.x and runtime region dub1.
-The existing package engine remains unbounded (>=22), so provider engine
-selection should be checked before future upgrades. This record does not claim
-an independently measured runtime Node version.
+## Render retirement
 
-The existing older Vercel and Render projects were not modified. No paid
-upgrade, domain purchase, DNS change, database migration, user creation or
-automatic cross-provider router was performed.
+The user requested one external host with college-server failover.
+The newly created grindboard-backup service
+(srv-dbk2rnbbc2fs73e8kiv0) was **suspended**, not permanently deleted, in the
+user-confirmed My Workspace. Both the dashboard and Render's service API
+confirmed suspended state. The dashboard states suspended services are not billed.
+Its retained configuration can be recovered; it is not an active backup.
 
-## Shared application configuration
+Only this new service was suspended. Older Render and Vercel services remain
+outside this cleanup. The Render Blueprint and obsolete two-cloud-host runbook
+were removed from the hosting branch.
 
-Both deployments use the approved grindboard-dev project
-`shkbidttombdzfbplqed`, its existing enabled modern publishable key, Google auth
-disabled and their own exact HTTPS NEXT_PUBLIC_APP_URL. Credentials were stored
-in provider environment settings, not in this repository.
+## Current authentication settings
 
-Read-only hosted inspection confirmed:
-- All four migration-history records are present, including
-  `20261030105317_cloud_workspace_transactions`.
-- All seven public workspace RPC functions are present and are not
-  SECURITY DEFINER.
+The user approved the initial exact return-URL setup. Following Render retirement,
+its unused callback entry was removed and the remaining configuration verified:
 
-This current hosted observation supersedes the older pending-migration status
-in the historical phase documents. It does not prove ordinary-account
-authorization, cloud writes, cross-device behavior or email delivery.
+- Site URL: https://grindboard-five.vercel.app
+- Redirect: https://grindboard-five.vercel.app/auth/callback**
+- Redirect: http://localhost:3000/auth/callback**
 
-## Completed verification
+Default email templates remain in use. No SMTP, password-policy, provider,
+database-schema or Auth-user change was made. Saving URL settings does not prove
+email delivery or signed-in application behavior.
 
-- GitHub CI on deployed commit 0570508 passed its lint, typecheck, unit tests,
-  catalog checks and production build.
-- Provider build/deploy success was checked on both hosts.
-- Browser inspection showed both public homepages and rendered Demo dashboards.
-- Both sign-in pages rendered enabled email/password forms without an
-  authentication-configuration error.
+## College-first failover status
 
-No signed-in test, hosted write, account isolation test, confirmation email or
-password-reset email was performed. Hosted fixture suites were not run.
-Render's final rebuild reached live after the browser smoke check; its final
-sign-in page was checked again afterward. Full local/browser/database suites
-were not rerun in the preparation workspace.
+**Not configured or active.** No automatic monitor, traffic router or failback
+rule has been created. No college-server URL/IP appears in the reviewed
+repository deployment instructions.
 
-## Authentication return URLs — saved and verified
+Account discovery found grindboard.app with Cloudflare nameservers. It is
+currently attached to an older Vercel project, grind-board-frontend
+(prj_kslOWvSYIBrMFNvnsev6TpPn82ot), with the apex redirecting to www.
+This is a candidate public hostname, not authorization to repoint that older
+website. Neither its existing routes nor its DNS were changed.
 
-After the user completed the dashboard CAPTCHA and explicitly approved the
-concrete URL changes, Authentication > URL Configuration was updated in
-grindboard-dev on 2026-11-02:
+To continue, obtain the exact reachable college origin and confirm the final
+public hostname. Then inspect the relevant DNS/routing account and any required
+plan before applying the configuration in
+[college-vercel-failover.md](college-vercel-failover.md).
 
-- Site URL: `https://grindboard-five.vercel.app`
-- Allowed redirect: `https://grindboard-five.vercel.app/auth/callback**`
-- Allowed redirect: `https://grindboard-backup.onrender.com/auth/callback**`
-- Allowed redirect: `http://localhost:3000/auth/callback**`
-
-The three callback entries were saved, then the Site URL was saved separately.
-A fresh dashboard reload confirmed the Site URL and all three persisted entries.
-No broad preview-domain wildcard, unrelated destination, provider toggle,
-password-policy change, email-template change or SMTP setup was added.
-
-The email templates page reports use of default templates and no custom SMTP
-configuration for template editing. Template source was not edited. The app
-password-minimum setting remains 6; the actual provider password policy was
-not inspected.
-
-## Remaining hosted account/email verification
-
-Saving redirect configuration does not prove delivery to an inbox or a successful
-signed-in application session. No confirmation/reset email, signed-in cloud
-write, cross-device read or hosted account-isolation test has been performed.
-
-Verify with an operator-owned ordinary account: sign-in, refresh/logout,
-confirmation/recovery links, a confirmed cloud change and its refreshed read
-on the other host. Do not announce these flows as verified based only on the
-public-page smoke test, saved URL settings or management SQL.
-
-## Operating the manual backup
-
-Open the saved Render URL and sign in separately if the primary is unavailable.
-The free service can sleep and needs time to wake. Cloud-confirmed personal
-records use the same database; Demo state and unsaved drafts are per origin.
-Both apps still depend on the same Supabase service.
-
-Automatic switching has not been implemented. For that next stage, use a
-single public domain and an independent router, review Vercel proxy requirements,
-and choose suitable always-on backup compute.
-
-The hosting preparation remains in PR #10. Deployed application code is the
-recorded commit, not an assertion that subsequent documentation commits or main
-have been deployed. Align the Render tracking branch and both release SHAs
-when the hosting PR is merged.
+The hosting changes remain in PR #10, unmerged. Application persistence, UI and
+dependencies were not changed for this cleanup.
