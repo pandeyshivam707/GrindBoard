@@ -178,7 +178,9 @@ npm run build
 npm run start
 ```
 
-Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output for future packaging or containers. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. No Vercel services are used. Optional environment settings are in `.env.example`. Production deployment is intentionally not configured in this phase.
+Use conventional Node.js hosting. Choose a supervisor, HTTPS/reverse proxy, access controls, and port after learning the college server's OS and permissions. `next.config.ts` enables standalone output. `npm run start` uses the portable `scripts/start.mjs` helper to copy static/public assets and launch that standalone server. Set `PORT` and `GRINDBOARD_HOST` as needed. Optional environment settings are in `.env.example`.
+
+Provider configuration is now prepared for **Vercel primary + Render manual backup** in `vercel.json` and `render.yaml`. Follow [Vercel and Render deployment](docs/vercel-render-deployment.md) for the existing cloud-migration prerequisite, per-host public origins, authentication callbacks, release alignment and hosted checks. Render starts on Free compute for initial verification, with code auto-deploy disabled; it can sleep and does not provide immediate failover. Provider accounts/variables and live verification are still required. Automatic routing, paid upgrades, DNS changes and database changes are not included.
 
 The earlier phase descriptions above are historical. Current personal persistence uses the Phase 03C cloud contract once its required migration is deployed; Demo remains local. Confirmed personal records can be retrieved on another signed-in device by refresh. Browser-local legacy records are not automatically imported.
 
