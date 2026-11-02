@@ -60,27 +60,37 @@ Render's final rebuild reached live after the browser smoke check; its final
 sign-in page was checked again afterward. Full local/browser/database suites
 were not rerun in the preparation workspace.
 
-## Remaining email configuration and verification
+## Authentication return URLs — saved and verified
 
-The Supabase connection supports database operations but does not expose
-Authentication URL Configuration changes. Opening that settings page in the
-browser reached the Supabase sign-in wall. Consequently the existing Site URL,
-redirect allowlist, password policy and email templates were not inspected
-or modified. The app password-minimum setting is currently 6; confirm it matches
-the actual provider policy.
+After the user completed the dashboard CAPTCHA and explicitly approved the
+concrete URL changes, Authentication > URL Configuration was updated in
+grindboard-dev on 2026-11-02:
 
-In the authorized project's Authentication > URL Configuration, inspect existing
-settings and preserve unrelated required entries. Configure the primary Site URL
-as https://grindboard-five.vercel.app and allow the callback URLs used by both
-deployed origins, following [authentication.md](authentication.md).
-The callback route carries query parameters; the existing guide documents
-the narrow /auth/callback** pattern. Review email templates using .SiteURL:
-they continue to return to the primary origin during a primary outage.
+- Site URL: `https://grindboard-five.vercel.app`
+- Allowed redirect: `https://grindboard-five.vercel.app/auth/callback**`
+- Allowed redirect: `https://grindboard-backup.onrender.com/auth/callback**`
+- Allowed redirect: `http://localhost:3000/auth/callback**`
+
+The three callback entries were saved, then the Site URL was saved separately.
+A fresh dashboard reload confirmed the Site URL and all three persisted entries.
+No broad preview-domain wildcard, unrelated destination, provider toggle,
+password-policy change, email-template change or SMTP setup was added.
+
+The email templates page reports use of default templates and no custom SMTP
+configuration for template editing. Template source was not edited. The app
+password-minimum setting remains 6; the actual provider password policy was
+not inspected.
+
+## Remaining hosted account/email verification
+
+Saving redirect configuration does not prove delivery to an inbox or a successful
+signed-in application session. No confirmation/reset email, signed-in cloud
+write, cross-device read or hosted account-isolation test has been performed.
 
 Verify with an operator-owned ordinary account: sign-in, refresh/logout,
 confirmation/recovery links, a confirmed cloud change and its refreshed read
 on the other host. Do not announce these flows as verified based only on the
-public-page smoke test or management SQL.
+public-page smoke test, saved URL settings or management SQL.
 
 ## Operating the manual backup
 

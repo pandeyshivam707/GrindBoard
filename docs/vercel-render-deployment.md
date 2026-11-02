@@ -11,7 +11,7 @@ Both hosts were deployed on 2026-11-02 from commit
 `057050866ef30fc2964a3c38b1deb49301670a66`. Public homepage, Demo dashboard
 and enabled sign-in forms were inspected in the browser on both origins.
 See [the deployment record](hosting-status.md) for exact resources, verification
-limits and remaining email-return-URL setup. No credentials belong in Git.
+limits and saved authentication return URLs. No credentials belong in Git.
 
 ## Required database prerequisite
 
