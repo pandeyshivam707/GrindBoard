@@ -1,4 +1,9 @@
 import type { CoreStudyItem } from "@/features/core-cs/model";
+import { OS_EXPANSION } from "./os-items";
+import { DBMS_EXPANSION } from "./dbms-items";
+import { CN_EXPANSION } from "./cn-items";
+import { OOP_EXPANSION } from "./oop-items";
+import { SQL_EXPANSION } from "./sql-items";
 import {
   DEPARTMENT_COUNTS_SQL,
   EMPLOYEE_FIXTURE_SQL,
@@ -475,4 +480,9 @@ This is the **reference query's expected output**, not a result from running a l
     ],
     editorial: pendingReview,
   },
+  ...OS_EXPANSION,
+  ...DBMS_EXPANSION,
+  ...CN_EXPANSION,
+  ...OOP_EXPANSION,
+  ...SQL_EXPANSION,
 ] satisfies CoreStudyItem[];
