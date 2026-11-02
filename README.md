@@ -185,9 +185,11 @@ The newly created Render backup has been suspended and its authentication callba
 permission removed. Its old Blueprint is no longer included.
 
 The requested target is **college server primary → Vercel fallback**, behind one
-public address. Automatic switching is not active: the college origin and final
-public hostname still need to be supplied/confirmed, and DNS/routing access and
-any paid service choice must be reviewed. See [college-to-Vercel failover](docs/college-vercel-failover.md)
+public address, https://grindboard.app, whose DNS currently points to the college
+Cloudflare tunnel. A free Cloudflare Worker router and 19 local tests are prepared
+in infra/failover/. Automatic switching is not active: canonical app/Auth settings,
+matching app releases, Cloudflare route deployment and real outage/recovery checks
+remain pending. Run its focused checks with node --test infra/failover/worker.test.mjs. See [college-to-Vercel failover](docs/college-vercel-failover.md)
 and [the current hosting record](docs/hosting-status.md).
 
 The earlier phase descriptions above are historical. Current personal persistence uses the Phase 03C cloud contract once its required migration is deployed; Demo remains local. Confirmed personal records can be retrieved on another signed-in device by refresh. Browser-local legacy records are not automatically imported.
@@ -195,3 +197,4 @@ The earlier phase descriptions above are historical. Current personal persistenc
 ## Future work
 
 Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, friends, complete workspace backup and direct practice-link verification. Authentication and personal cloud repositories are now implemented; the pending Phase 03C deployment/verification is documented above. Extend existing components and repositories rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
+

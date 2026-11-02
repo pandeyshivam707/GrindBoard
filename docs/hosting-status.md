@@ -48,20 +48,26 @@ email delivery or signed-in application behavior.
 
 ## College-first failover status
 
-**Not configured or active.** No automatic monitor, traffic router or failback
-rule has been created. No college-server URL/IP appears in the reviewed
-repository deployment instructions.
+**Prepared, not deployed or active.** The user confirmed grindboard.app and
+provided screenshots showing both apex/www proxied DNS records pointing to
+Cloudflare Tunnel grindboard-production. Older Vercel domain attachments do not
+establish live routing. DNS and mail records have not been changed.
 
-Account discovery found grindboard.app with Cloudflare nameservers. It is
-currently attached to an older Vercel project, grind-board-frontend
-(prj_kslOWvSYIBrMFNvnsev6TpPn82ot), with the apex redirecting to www.
-This is a candidate public hostname, not authorization to repoint that older
-website. Neither its existing routes nor its DNS were changed.
+The user selected free plans. A dependency-free Cloudflare Worker Route router,
+Wrangler configuration and separate CI workflow are now prepared in
+infra/failover/. Its 19 local tests passed. Tests use mocked upstreams; actual
+Cloudflare runtime, public-host outage/recovery and account flows are unverified.
+No Worker or route has been deployed. The cloud browser remains at Cloudflare
+sign-in, so dashboard changes require owner-side access.
 
-To continue, obtain the exact reachable college origin and confirm the final
-public hostname. Then inspect the relevant DNS/routing account and any required
-plan before applying the configuration in
-[college-vercel-failover.md](college-vercel-failover.md).
+Both app copies must use canonical https://grindboard.app and the same reviewed
+release before activation. Main now includes newer Core CS work at 1b8cf8a;
+the original Vercel deployment 0570508 is older. No college checkout was changed
+or downgraded. Current Vercel env and saved Supabase Auth URL settings above
+remain unchanged pending coordinated activation.
 
+See [college-vercel-failover.md](college-vercel-failover.md) for exact setup,
+free-plan limits, recovery timing, non-replay rules and rollback.
 The hosting changes remain in PR #10, unmerged. Application persistence, UI and
-dependencies were not changed for this cleanup.
+dependencies have not been changed for this router.
+
