@@ -41,7 +41,10 @@ test("offline tunnel chooses Vercel before forwarding and preserves path, query,
   assert.equal(sent.headers.get("Origin"), "https://grindboard.app");
   assert.equal(sent.headers.get("X-Forwarded-Host"), "grindboard.app");
   assert.equal(f.calls[1].init.redirect, "manual");
-  assert.equal(f.calls[1].init.cf.cacheTtl, 0);
+  assert.equal(f.calls[1].init.cf.cacheTtl, undefined);
+  assert.deepEqual(f.calls[1].init.cf.cacheTtlByStatus, { "100-599": -1 });
+  assert.equal(f.calls[0].init.cf.cacheTtl, undefined);
+  assert.deepEqual(f.calls[0].init.cf.cacheTtlByStatus, { "100-599": -1 });
 });
 
 test("a wrong content type or redirect does not count as a healthy application", async () => {

@@ -22,7 +22,7 @@ export function createRouter({ fetcher = fetch, now = Date.now, probeTimeout = 1
       return await fetcher(request, {
         signal: controller.signal,
         redirect: "manual",
-        cf: { cacheTtl: 0, cacheEverything: false },
+        cf: { cacheTtlByStatus: { "100-599": -1 }, cacheEverything: false },
       });
     } finally {
       clearTimeout(timer);
