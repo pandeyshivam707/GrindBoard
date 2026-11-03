@@ -65,10 +65,20 @@ test("all routes navigate, highlight the active link, and load without browser e
     const link = nav.getByRole("link", { name: label, exact: true });
     await link.click();
     await expect(
-      page.getByRole("heading", { level: 1, name: label, exact: true }),
+      page.getByRole("heading", {
+        level: 1,
+        name: label === "Roadmap" ? "Preparation, with direction." : label,
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(link).toHaveAttribute("aria-current", "page");
-    if (label === "Revision") {
+    if (label === "Roadmap") {
+      await expect(page.locator(".roadmap-company-card")).toHaveCount(5);
+      await expect(page.locator(".placeholder-panel")).toHaveCount(0);
+      await expect(
+        page.getByText("Coming in a future phase", { exact: true }),
+      ).toHaveCount(0);
+    } else if (label === "Revision") {
       await expect(
         page.getByRole("heading", { name: "Your review queue" }),
       ).toBeVisible();

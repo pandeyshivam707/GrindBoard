@@ -6,6 +6,7 @@ import * as Popover from "@radix-ui/react-popover";
 import { CalendarDays, Menu, Search, Settings } from "lucide-react";
 import { PAGES } from "@/data/navigation";
 import { getCoreSubject } from "@/data/core-cs/subjects";
+import { getCompanyIdentity } from "@/data/roadmaps/identities";
 import { dateFromKey } from "@/lib/calculations/dates";
 import { useLocalClock } from "@/hooks/use-local-clock";
 import { WorkspaceMenu } from "./workspace-menu";
@@ -19,6 +20,9 @@ export function Topbar({
 }) {
   const pathname = usePathname();
   const page = PAGES.find((page) => page.href === pathname);
+  const roadmapCompany = pathname.startsWith("/roadmap/")
+    ? getCompanyIdentity(pathname.split("/")[2])
+    : undefined;
   const coreSubject = pathname.startsWith("/core-cs/")
     ? getCoreSubject(pathname.split("/")[2])
     : undefined;
@@ -39,12 +43,18 @@ export function Topbar({
         <Menu size={20} />
       </button>
       <nav
-        className={`crumb${coreSubject || coreRecall || coreSaved ? " core-crumb" : ""}`}
+        className={`crumb${coreSubject || coreRecall || coreSaved || roadmapCompany ? " core-crumb" : ""}`}
         aria-label="Breadcrumb"
       >
         <Link href="/dashboard">Workspace</Link>
         <span aria-hidden="true">/</span>
-        {coreRecall || coreSaved ? (
+        {roadmapCompany ? (
+          <>
+            <Link href="/roadmap">Roadmap</Link>
+            <span aria-hidden="true">/</span>
+            <b aria-current="page">{roadmapCompany.name}</b>
+          </>
+        ) : coreRecall || coreSaved ? (
           <>
             <Link href="/core-cs">Core CS</Link>
             <span aria-hidden="true">/</span>
