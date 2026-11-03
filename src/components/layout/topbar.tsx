@@ -24,6 +24,9 @@ export function Topbar({
     : undefined;
   const coreArticle = !!coreSubject && pathname.split("/").length > 3;
   const coreRecall = pathname === "/core-cs/recall";
+  const coreSqlPractice =
+    pathname === "/core-cs/sql/practice" ||
+    pathname.startsWith("/core-cs/sql/practice/");
   const { today } = useLocalClock();
   return (
     <header className="topbar">
@@ -56,7 +59,9 @@ export function Topbar({
                   {coreSubject.shortTitle}
                 </Link>
                 <span aria-hidden="true">/</span>
-                <b aria-current="page">Study</b>
+                <b aria-current="page">
+                  {coreSqlPractice ? "Practice" : "Study"}
+                </b>
               </>
             ) : (
               <b aria-current="page">{coreSubject.shortTitle}</b>

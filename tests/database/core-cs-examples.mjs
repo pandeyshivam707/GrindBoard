@@ -248,3 +248,50 @@ for (const [name, rows] of expected)
 console.log(
   `PASS: ${expected.size} additional PostgreSQL teaching-result cases and 6 negative constraint checks. TEMP tables/ROLLBACK only; no app or hosted records changed. The two-connection isolation trace is explanatory, not a performed concurrency test.`,
 );
+
+// Load only these two checked-in data modules with explicit, allowlisted imports.
+// No filesystem/user-supplied SQL or dynamically chosen module is accepted.
+function teachingData(filename, imports) {
+  const exports = {};
+  const compiled = ts.transpileModule(
+    readFileSync(new URL(`../../src/data/core-cs/${filename}.ts`, import.meta.url), "utf8"),
+    { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+  ).outputText;
+  vm.runInNewContext(compiled, {
+    exports,
+    require: (name) => {
+      if (!Object.hasOwn(imports, name)) throw new Error(`Unexpected teaching-data import: ${name}`);
+      return imports[name];
+    },
+  }, { timeout: 1000 });
+  // Normalize vm-realm arrays before Node's prototype-sensitive deep equality.
+  return JSON.parse(JSON.stringify(exports));
+}
+const { SQL_PRACTICE_FIXTURE: fixture } = teachingData("sql-fixture", { "./examples": constants });
+const { SQL_EXERCISES: exercises } = teachingData("sql-exercises", { "./examples": constants, "./practice-examples": expanded });
+assert.equal(fixture.setupSql, EMPLOYEE_FIXTURE_SQL);
+assert.equal(exercises.length, 5);
+// Names and queries below come solely from the trusted version-controlled modules.
+const practiceOutput = localSql(`
+BEGIN;
+${EMPLOYEE_FIXTURE_SQL.replaceAll("CREATE TABLE", "CREATE TEMP TABLE")}
+${fixture.tables.map((table) => capture(`fixture-${table.name}`, `SELECT * FROM ${table.name} ORDER BY id`)).join("\n")}
+${exercises.map((exercise) => capture(exercise.id, strip(exercise.referenceSql))).join("\n")}
+ROLLBACK;
+`);
+const practiceCases = new Map(practiceOutput.split("\n").filter((line) => line.startsWith("{") && line.includes('"check"')).map((line) => {
+  const row = JSON.parse(line);
+  return [row.check, row.rows];
+}));
+for (const table of fixture.tables) {
+  const actual = practiceCases.get(`fixture-${table.name}`);
+  assert.deepEqual(actual.map((row) => table.columns.map((column) => row[column.name])), JSON.parse(JSON.stringify(table.rows)), table.name);
+  assert.deepEqual(Object.keys(actual[0]).sort(), table.columns.map((column) => column.name).sort());
+}
+for (const exercise of exercises) {
+  const actual = practiceCases.get(exercise.id);
+  assert.deepEqual(actual.map((row) => exercise.columns.map((column) => row[column])), JSON.parse(JSON.stringify(exercise.expectedRows)), exercise.id);
+  assert.deepEqual(Object.keys(actual[0]).sort(), [...exercise.columns].sort());
+}
+assert.equal(practiceCases.size, 7);
+console.log("PASS: all 5 practice reference outputs and both displayed input tables match actual isolated PostgreSQL results. Only trusted repository SQL was executed; TEMP tables rolled back.");

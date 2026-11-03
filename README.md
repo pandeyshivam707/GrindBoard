@@ -125,13 +125,17 @@ See [database architecture, ER diagram, limits, mappings, test results and deplo
 
 Dashboard mobile text and task/review targets are larger. Problems rows restack into cards on narrow screens, keeping progress and all existing actions accessible without swiping a wide table. Solved, attempted and not-started problems have subtle green, amber and neutral treatments with textual status and icons. Mobile Revision sessions keep confirmation actions in a persistent footer with a separate scrollable body. Desktop composition and all data/persistence behavior remain unchanged. See [mobile UX decisions, breakpoints, accessibility and verification](docs/mobile-ux.md).
 
-## Phase 05A.1–05A.2 Core CS learning and recall
+## Phase 05A.1–05A.3 Core CS learning and practice
 
 `/core-cs` contains 25 learning previews: five each for OS, DBMS, Computer Networks, OOP and SQL. Every item includes an interview-ready answer, explanation, worked example, misconceptions, recall checklist, follow-ups and source references. Browse topics, search and filter with URL-backed controls; deep links and Back/Forward preserve the selected view. The original five articles, versions and deep links are preserved.
 
 All 25 visible items are **learning previews with independent technical review pending**, not reviewer-approved publication claims. Draft items are excluded from counts/navigation. TypeScript and SQL examples have focused tests, including isolated PostgreSQL 17 verification. See [Core CS architecture, recall lifecycle and verification](docs/core-cs.md). The approved [Phase 05 plan](docs/phase-05-core-cs-plan.md) is preserved unchanged.
 
-`/core-cs/recall` offers subject, topic or single-question practice: think, explicitly reveal, self-assess and continue. Skip/revisit and a session-only summary help identify gaps without pretending to grade answers. Scratch text and ratings stay in component memory and clear on close, refresh, account/sign-out or workspace changes. They never create DSA solve/revision events or cloud writes. No personal storage, SQL runner, durable bookmarks, scheduling, task/note composition or Supabase changes are added. Phase 05A.3 and durable integrations remain separate work.
+`/core-cs/recall` offers subject, topic or single-question practice: think, explicitly reveal, self-assess and continue. Skip/revisit and a session-only summary help identify gaps without pretending to grade answers. Scratch text and ratings stay in component memory and clear on close, refresh, account/sign-out or workspace changes. They never create DSA solve/revision events or cloud writes.
+
+`/core-cs/sql/practice` adds five manual SQL exercises using the existing PostgreSQL 17 teaching fixtures. Examine schema/input tables, write SQL or predict rows, then explicitly compare with the authored reference and output. Student queries are **never executed, graded, sent to an API or saved**. Reset/navigation/account/workspace changes discard practice drafts.
+
+Readers now offer **Add study task** and **Create study note**, opening the existing editable forms. Tasks default to Core CS with no DSA problem association; completion contributes general activity, not solves or revisions. General Markdown notes start with an original-understanding template and no DSA links. Optional source URLs use only a validated explicit `NEXT_PUBLIC_APP_URL`; missing/unsafe configuration leaves the task URL empty and the note without a fabricated link. Personal saves still require confirmed existing cloud transactions; Demo stays browser-local. There are no new dependencies, database schemas/RPCs, durable Core assessments/bookmarks or hosted configuration changes. See [Core CS integration and verification](docs/core-cs.md).
 
 ## Structure
 
