@@ -321,7 +321,7 @@ describe("personal catalog and shared tracking", () => {
     );
     const loaded = repo.load();
     expect(loaded.warning).toBeNull();
-    expect(loaded.data.version).toBe(2);
+    expect(loaded.data.version).toBe(3);
     expect(loaded.data.workspaces.demo.events).toEqual(
       legacy.workspaces.demo.events,
     );

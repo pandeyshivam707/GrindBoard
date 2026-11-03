@@ -195,6 +195,13 @@ export function createCloudRepository(
           .range(a, b),
       (r) => r.problem_id,
     ).then(owned);
+  const allCorePreferences = (c: Client) =>
+    readAllPages(
+      (a, b) =>
+        c.from("core_item_preferences").select("*", { count: "exact" })
+          .eq("user_id", owner).order("core_item_id").range(a, b),
+      (row) => row.core_item_id,
+    ).then(owned);
   async function stableRead<T>(
     client: Client,
     read: () => Promise<T>,
@@ -280,7 +287,10 @@ export function createCloudRepository(
             allTasks(c),
             allEvents(c),
           ]);
-          const revisionRows = await allRevisions(c);
+          const [revisionRows, corePreferences] = await Promise.all([
+            allRevisions(c),
+            allCorePreferences(c),
+          ]);
           return mapWorkspace({
             settings: settings.data,
             custom,
@@ -288,6 +298,7 @@ export function createCloudRepository(
             tasks,
             events,
             revisions: revisionRows,
+            corePreferences,
           });
         });
         guard();
@@ -340,6 +351,16 @@ export function createCloudRepository(
         const expected = version;
         let receipt: unknown;
         switch (action.type) {
+          case "core-item-preference": {
+            const preference = next.coreItemPreferences[action.itemId];
+            receipt = await invoke(c, "workspace_save_core_preference", {
+              p_expected_version: expected,
+              p_core_item_id: action.itemId,
+              p_bookmarked: preference.bookmarked,
+              p_needs_practice: preference.needsPractice,
+            });
+            break;
+          }
           case "settings":
             receipt = await invoke(c, "workspace_save_settings", {
               p_expected_version: expected,

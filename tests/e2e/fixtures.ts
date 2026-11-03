@@ -8,7 +8,8 @@ const workspaceProjection = z.object({ mode: z.enum(["fresh", "demo"]), displayN
   tasks: z.array(z.object({ id: z.string(), title: z.string(), category: z.string(), problemId: z.string().nullable(), url: z.string(), completedOn: z.string().nullable() })),
   events: z.array(z.object({ id: z.string(), kind: z.string(), date: z.string(), problemId: z.string().nullable(), label: z.string() })),
   revisions: z.array(z.object({ problemId: z.string(), lastReviewedOn: z.string().nullable(), nextReviewOn: z.string(), step: z.number() })),
-  problemPreferences: z.record(z.string(), z.object({ attempted: z.boolean(), bookmarked: z.boolean(), notes: z.string() })) });
+  problemPreferences: z.record(z.string(), z.object({ attempted: z.boolean(), bookmarked: z.boolean(), notes: z.string() })),
+  coreItemPreferences: z.record(z.string(), z.object({ bookmarked: z.boolean(), needsPractice: z.boolean() })) });
 const noteProjection = z.object({ id: z.string(), workspace: z.string(), title: z.string(), markdown: z.string(), originalFilename: z.string().nullable(), createdAt: z.string(), updatedAt: z.string(), linkedProblemIds: z.array(z.string()) });
 export { expect };
 export const TEST_ACCOUNT_ID = "00000000-0000-4000-8000-000000000001";

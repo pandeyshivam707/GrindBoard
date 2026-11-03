@@ -14,6 +14,7 @@ import {
   type CoreFilters,
 } from "@/features/core-cs/filters";
 import { SubjectNavigation } from "./subject-navigation";
+import { CorePreferenceControls } from "./preference-controls";
 import { recallHref } from "@/features/core-cs/recall-selection";
 import {
   publishedSqlExercises,
@@ -219,6 +220,7 @@ export function SubjectBrowser({
                                   <ArrowUpRight size={16} aria-hidden="true" />
                                 </span>
                               </Link>
+                              <CorePreferenceControls itemId={item.id} title={item.title} />
                             </li>
                           ))}
                         </ul>

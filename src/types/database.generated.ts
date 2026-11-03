@@ -6,6 +6,68 @@ export type Json = string | number | boolean | null | {
 export type Database = {
     "public": {
         Tables: {
+            "core_item_preferences": {
+                Row: {
+                    "bookmarked": boolean;
+                    "core_item_id": string;
+                    "needs_practice": boolean;
+                    "updated_at": string;
+                    "user_id": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "bookmarked"?: boolean;
+                    "core_item_id": string;
+                    "needs_practice"?: boolean;
+                    "updated_at"?: string;
+                    "user_id"?: string;
+                };
+                Update: {
+                    "bookmarked"?: boolean;
+                    "core_item_id"?: string;
+                    "needs_practice"?: boolean;
+                    "updated_at"?: string;
+                    "user_id"?: string;
+                };
+                Relationships: [
+                    {
+                        foreignKeyName: "core_item_preferences_core_item_id_fkey";
+                        columns: [
+                            "core_item_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "core_study_item_ids";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    },
+                    {
+                        foreignKeyName: "core_item_preferences_user_id_fkey";
+                        columns: [
+                            "user_id"
+                        ];
+                        isOneToOne: false;
+                        referencedRelation: "profiles";
+                        referencedColumns: [
+                            "id"
+                        ];
+                    }
+                ];
+            };
+            "core_study_item_ids": {
+                Row: {
+                    "id": string;
+                };
+                ComputedFields: never;
+                Insert: {
+                    "id": string;
+                };
+                Update: {
+                    "id"?: string;
+                };
+                Relationships: [
+                ];
+            };
             "curated_problem_ids": {
                 Row: {
                     "id": string;
@@ -556,6 +618,15 @@ export type Database = {
                     "p_display_name": string;
                 };
                 Returns: undefined;
+            };
+            "workspace_save_core_preference": {
+                Args: {
+                    "p_bookmarked": boolean;
+                    "p_core_item_id": string;
+                    "p_expected_version": string;
+                    "p_needs_practice": boolean;
+                };
+                Returns: Json;
             };
             "workspace_save_note": {
                 Args: {

@@ -13,6 +13,7 @@ export function SubjectNavigation({ active }: { active?: string }) {
           {subject.shortTitle}
         </Link>
       ))}
+      <Link href="/core-cs/saved">Saved concepts</Link>
     </nav>
   );
 }

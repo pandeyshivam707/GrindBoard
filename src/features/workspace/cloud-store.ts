@@ -256,8 +256,11 @@ export function createCloudWorkspaceController(
           workspaces: { ...publicData.workspaces, demo: next.workspaces.demo },
         });
         localSaveWarning = warning;
-        // Reviews are confirmed-only in Demo too; other local edit semantics stay unchanged.
-        if (warning && action.type === "complete-review") {
+        // Reviews/Core flags are confirmed-only in Demo; other edit semantics stay unchanged.
+        if (
+          warning &&
+          (action.type === "complete-review" || action.type === "core-item-preference")
+        ) {
           snapshot = { ...snapshot, warning };
           notify();
           return false;
@@ -271,6 +274,12 @@ export function createCloudWorkspaceController(
         return true;
       }
       const generation = scope;
+      // An uncertain/conflicting write must be reconciled, never retried implicitly.
+      if (
+        action.type === "core-item-preference" &&
+        !["ready", "saved"].includes(persistence.status)
+      )
+        return false;
       let started = false;
       try {
         if (action.type === "reset-workspace")

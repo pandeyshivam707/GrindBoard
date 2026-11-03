@@ -8,6 +8,10 @@ import {
   MAX_CUSTOM_PROBLEMS,
 } from "@/features/problems/custom-model";
 import type { AppData } from "@/types/workspace";
+import {
+  coreItemIdSchema,
+  coreItemPreferenceSchema,
+} from "@/features/core-cs/model";
 
 const ids = new Set(PROBLEMS.map((problem) => problem.id));
 const date = z.string().refine(isDateKey, "Invalid calendar date");
@@ -60,6 +64,9 @@ const workspace = z
       .array(customProblemSchema)
       .max(MAX_CUSTOM_PROBLEMS)
       .default([]),
+    coreItemPreferences: z
+      .record(coreItemIdSchema, coreItemPreferenceSchema)
+      .default({}),
     // Additive v1 upgrade: preserve old events and schedules, default only new preferences.
     problemPreferences: z
       .record(
@@ -124,7 +131,7 @@ const workspace = z
 
 export const appDataSchema: z.ZodType<AppData> = z
   .strictObject({
-    version: z.union([z.literal(1), z.literal(2)]),
+    version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     activeWorkspace: z.enum(["fresh", "demo"]),
     sidebarCollapsed: z.boolean(),
     workspaces: z.strictObject({ fresh: workspace, demo: workspace }),
@@ -134,7 +141,7 @@ export const appDataSchema: z.ZodType<AppData> = z
       data.workspaces.fresh.mode === "fresh" &&
       data.workspaces.demo.mode === "demo",
   )
-  .transform((data) => ({ ...data, version: 2 as const }));
+  .transform((data) => ({ ...data, version: 3 as const }));
 
 export function parseStoredData(raw: string): AppData | null {
   try {

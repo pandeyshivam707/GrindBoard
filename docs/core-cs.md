@@ -15,7 +15,8 @@ Phase 05A.3 continues on that same branch, safely fast-forwarded to fetched `ori
 | Study reader | `/core-cs/<subject>/<slug>`: question, concise answer, explanation, examples, misconceptions, static checklist, follow-ups, related articles and sources. |
 | Recall | `/core-cs/recall`: choose a subject, then start at most five published questions; optional validated `subject`, `topic`, `item` selection. |
 | SQL practice | `/core-cs/sql/practice`: five published exercises; `/core-cs/sql/practice/<exercise>`: schema, data, temporary attempt and explicitly revealed reference. |
-| Missing material | Unknown subjects, cross-subject slugs and unavailable articles use the Core not-found boundary. `saved` remains unimplemented. Invalid recall parameters show a safe chooser, never an empty session. |
+| Saved concepts | `/core-cs/saved`: independent bookmark/Needs practice flags, account-aware loading/recovery, URL search/subject/status filters and available Study/Recall links. See `core-cs-persistence.md`. |
+| Missing material | Unknown subjects, cross-subject slugs and unavailable articles use the Core not-found boundary. Unavailable Saved references retain removal controls without article links. Invalid recall parameters show a safe chooser, never an empty session. |
 
 GET form parameters are `q`, `topic`, `level`, `kind`. Queries are trimmed/bounded to 200 characters; repeated/malformed values normalize safely. Filters use URL state, not personal storage. A form key based on normalized filters prevents old uncontrolled field values surviving Clear/Back/Forward. Native forms, selects and disclosures require no custom keyboard implementation; the existing client workspace shell still requires JavaScript as before. A Core-only loading boundary keeps asynchronous route/not-found rendering within the existing shell.
 
@@ -153,7 +154,7 @@ GitHub's Actions API preflight returned `Forbidden`. `origin/main` was fetched a
 
 **05A.3: deliberate practice/integrations.** Add a manual SQL writing/prediction/comparison surface (no Run button without an approved execution design). Optional creation-only task defaults and general-note seeding can reuse the existing dialogs/repositories after separate authorization. Current source links are plain navigation/provenance, not structured Core note associations. Preserve canonical-origin rules and confirmed save/CAS/account guards.
 
-Durable bookmarks, Needs practice flags, structured note links and recall history are separate 05B/05C decisions in the planning document. Do not add Core IDs to DSA tables to obtain these capabilities. No migrations, personal storage, automatic backfill or telemetry is justified by this foundation stage.
+Phase 05B Lite now adds only independent durable bookmarks/Needs practice flags and Saved concepts, documented in [Core CS persistence](core-cs-persistence.md). Structured note links and recall history still require separate approval. Never add Core IDs to DSA tables to obtain these capabilities. No automatic backfill or telemetry is introduced.
 
 ## Executed verification — 1 November 2026
 
@@ -387,3 +388,16 @@ Ignored screenshots: `.cache/core-cs-practice/sql-{320,360,390,430,768,1024,1280
 Hallmark's in-thread finish review preserved the established app system, shortened the retry control to **Edit attempt**, restored the Core note editor's normal writing height after a scoped CSS collision, increased SQL prose to the reader's 16px size and kept schema names intact on 320px layouts. Full-page captures are taken from the page origin so fixed chrome is not misplaced by a scrolled Chromium screenshot. No browser sandbox/binary, global theme or unrelated interface was changed to obtain a pass. Final visual review and test evidence are in-thread, not independent editorial/accessibility approval.
 
 Final production-mode captures were inspected at all nine requested widths. The complete staged diff contains 26 source/test/documentation files and no generated screenshots/caches, dependencies, authentication/configuration changes, migrations or hosted operations. The original planning-document checksum remains unchanged. No functional test failure remains. Owner PR/CI and editorial review, followed by separately authorized merge/deployment, remain the handoff; this phase requires no new database migration.
+
+## Phase 05B Lite — current organization workflow
+
+The historical Phase 05A records above remain intact. The current phase adds only
+independent bookmark/Needs practice flags and `/core-cs/saved`, not persistent
+recall assessments or structured Core note links. The original 25 previews,
+temporary recall, SQL comparison and existing task/general-note flows remain.
+
+See [Core CS persistence](core-cs-persistence.md) for the authoritative schema,
+RLS/grants, account watermark/CAS contract, Demo payload v3 upgrade, unavailable-ID
+retention, local verification and new migration prerequisite. The owner must
+separately approve/apply that migration before releasing this app version; no
+hosted development or production deployment is part of Phase 05B Lite.

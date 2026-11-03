@@ -1,0 +1,75 @@
+-- Isolated LOCAL fixtures only. Transaction rolls back all synthetic records.
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path = public, extensions, pg_catalog;
+select no_plan();
+select has_table('public','core_study_item_ids','Core ID registry exists');
+select has_table('public','core_item_preferences','Core preference table exists');
+select columns_are('public','core_study_item_ids',array['id'],'registry duplicates no content');
+select columns_are('public','core_item_preferences',array['user_id','core_item_id','bookmarked','needs_practice','updated_at'],'only organization preferences');
+select col_type_is('public','core_item_preferences','user_id','uuid','owner is account UUID');
+select col_type_is('public','core_item_preferences','updated_at','timestamp(3) with time zone','server millisecond timestamp');
+select col_type_is('public','core_item_preferences','bookmarked','boolean','bookmark boolean');
+select col_type_is('public','core_item_preferences','needs_practice','boolean','practice boolean');
+select col_is_pk('public','core_item_preferences',array['user_id','core_item_id'],'owner/item composite identity');
+select is((select count(*) from public.core_study_item_ids),25::bigint,'25 initial canonical IDs');
+select ok((select bool_and(relrowsecurity) from pg_class where oid in ('public.core_study_item_ids'::regclass,'public.core_item_preferences'::regclass)),'both exposed tables use RLS');
+select is((select count(*) from pg_policies where schemaname='public' and tablename='core_item_preferences'),4::bigint,'four owner policies');
+select ok((select qual is not null and with_check is not null from pg_policies where schemaname='public' and tablename='core_item_preferences' and cmd='UPDATE'),'update uses both USING and WITH CHECK');
+select ok(not has_table_privilege('anon','public.core_item_preferences','SELECT,INSERT,UPDATE,DELETE'),'anonymous has no private operations');
+select ok(not has_column_privilege('authenticated','public.core_item_preferences','user_id','UPDATE'),'owner cannot be reassigned');
+select ok(not has_column_privilege('authenticated','public.core_item_preferences','core_item_id','UPDATE'),'item identity cannot be reassigned');
+select ok(not has_column_privilege('authenticated','public.core_item_preferences','updated_at','UPDATE'),'client cannot forge server timestamp');
+select ok(not has_column_privilege('authenticated','public.core_item_preferences','updated_at','INSERT'),'insert timestamp is server-owned');
+select ok(not has_table_privilege('authenticated','public.core_study_item_ids','INSERT,UPDATE,DELETE,TRUNCATE'),'registry is immutable to ordinary clients');
+
+insert into auth.users(id,email) values
+('66666666-1111-4111-8111-666666666666','core-sql-a@example.test'),
+('77777777-1111-4111-8111-777777777777','core-sql-b@example.test');
+set local role authenticated;
+set local request.jwt.claims='{"sub":"66666666-1111-4111-8111-666666666666","role":"authenticated"}';
+select public.workspace_initialize('Core A');
+select set_config('grindboard.core_version',(select updated_at::text from public.profiles),true);
+select lives_ok($$select public.workspace_save_core_preference(current_setting('grindboard.core_version')::timestamptz,'core:os:process-thread',true,true)$$,'own RPC succeeds');
+select ok((select bookmarked and needs_practice from public.core_item_preferences),'flags coexist');
+select ok((select updated_at > current_setting('grindboard.core_version')::timestamptz from public.profiles),'RPC invalidates old snapshots');
+select is((select count(*) from public.study_events),0::bigint,'no activity created');
+select is((select count(*) from public.revision_records),0::bigint,'no DSA schedule created');
+select throws_ok($$select public.workspace_save_core_preference(current_setting('grindboard.core_version')::timestamptz,'core:os:process-thread',false,false)$$,'PT409',null,'stale CAS rejected');
+select set_config('grindboard.core_version',(select updated_at::text from public.profiles),true);
+select throws_ok($$select public.workspace_save_core_preference(current_setting('grindboard.core_version')::timestamptz,'core:os:unknown',true,false)$$,'23503',null,'unknown Core ID rejected');
+select throws_ok($$select public.workspace_save_core_preference(current_setting('grindboard.core_version')::timestamptz,'two-sum',true,false)$$,'23503',null,'DSA IDs cannot enter Core preferences');
+select throws_ok($$select public.workspace_save_core_preference(current_setting('grindboard.core_version')::timestamptz,'core:os:process-thread',null,false)$$,'22023',null,'flags cannot be null');
+select is((select updated_at::text from public.profiles),current_setting('grindboard.core_version'),'failed writes roll back watermark');
+select throws_ok($$insert into public.core_item_preferences(core_item_id) values ('core:os:process-thread')$$,'23505',null,'duplicate user/item prevented');
+select throws_ok($$update public.core_item_preferences set user_id='77777777-1111-4111-8111-777777777777'$$,'42501',null,'ownership update denied');
+select throws_ok($$insert into public.core_study_item_ids values ('core:os:forged')$$,'42501',null,'client cannot seed registry');
+select throws_ok($$update public.core_study_item_ids set id='core:os:forged' where id='core:os:process-thread'$$,'42501',null,'client cannot mutate registry');
+select throws_ok($$delete from public.core_study_item_ids where id='core:os:process-thread'$$,'42501',null,'client cannot delete registry');
+select lives_ok($$update public.core_item_preferences set bookmarked=false where core_item_id='core:os:process-thread'$$,'direct owned update permitted');
+select ok((select updated_at > current_setting('grindboard.core_version')::timestamptz from public.profiles),'direct update bumps account watermark');
+select ok((select not bookmarked and needs_practice from public.core_item_preferences),'clearing bookmark preserves practice');
+select set_config('grindboard.core_version',(select updated_at::text from public.profiles),true);
+select lives_ok($$insert into public.core_item_preferences(core_item_id,bookmarked) values ('core:dbms:index-selection',true)$$,'direct owned insert permitted');
+select ok((select updated_at > current_setting('grindboard.core_version')::timestamptz from public.profiles),'direct insert bumps account watermark');
+
+set local request.jwt.claims='{"sub":"77777777-1111-4111-8111-777777777777","role":"authenticated"}';
+select public.workspace_initialize('Core B');
+select is((select count(*) from public.core_item_preferences),0::bigint,'B cannot read A preferences even by known ID');
+select throws_ok($$insert into public.core_item_preferences(user_id,core_item_id) values ('66666666-1111-4111-8111-666666666666','core:cn:https-request')$$,'42501',null,'B cannot forge A ownership');
+select lives_ok($$update public.core_item_preferences set bookmarked=false where user_id='66666666-1111-4111-8111-666666666666'$$,'cross-user update matches no rows');
+select lives_ok($$delete from public.core_item_preferences where user_id='66666666-1111-4111-8111-666666666666'$$,'cross-user delete matches no rows');
+select lives_ok($$insert into public.core_item_preferences(core_item_id,bookmarked) values ('core:os:process-thread',true)$$,'B can independently save same concept');
+select is((select count(*) from public.core_item_preferences),1::bigint,'B sees only own row');
+
+set local request.jwt.claims='{"sub":"66666666-1111-4111-8111-666666666666","role":"authenticated"}';
+select is((select count(*) from public.core_item_preferences),2::bigint,'A rows survive B update/delete attempts');
+select ok((select needs_practice from public.core_item_preferences where core_item_id='core:os:process-thread'),'A flags intact');
+select set_config('grindboard.core_version',(select updated_at::text from public.profiles),true);
+select lives_ok($$delete from public.core_item_preferences where core_item_id='core:dbms:index-selection'$$,'own delete allowed');
+select ok((select updated_at > current_setting('grindboard.core_version')::timestamptz from public.profiles),'direct delete bumps account watermark');
+set local role anon;
+select throws_ok($$select * from public.core_item_preferences$$,'42501',null,'anonymous private reads denied');
+select throws_ok($$select public.workspace_save_core_preference(now(),'core:os:process-thread',true,true)$$,'42501',null,'anonymous RPC denied');
+select * from finish();
+rollback;

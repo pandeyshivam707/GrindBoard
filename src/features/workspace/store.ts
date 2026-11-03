@@ -33,6 +33,11 @@ export function createWorkspaceStore(repository: WorkspaceRepository) {
       if (data === snapshot.data) return false;
       const warning = repository.save(data);
       saveWarning = warning;
+      if (warning && action.type === "core-item-preference") {
+        snapshot = { ...snapshot, warning };
+        listeners.forEach((notify) => notify());
+        return false;
+      }
       snapshot = { data, warning: warning ?? snapshot.warning };
       listeners.forEach((notify) => notify());
       return true;

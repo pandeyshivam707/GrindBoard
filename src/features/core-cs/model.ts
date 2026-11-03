@@ -7,6 +7,15 @@ export const DIAGRAM_IDS = ["thread-sharing", "https-request"] as const;
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text = z.string().trim().min(1);
 const order = z.number().int().nonnegative();
+// Syntax, not publication: retained preferences may outlive an available article.
+export const coreItemIdSchema = z.string().regex(
+  /^core:(os|dbms|cn|oop|sql):[a-z0-9]+(?:-[a-z0-9]+)*$/,
+);
+export const coreItemPreferenceSchema = z.strictObject({
+  bookmarked: z.boolean(),
+  needsPractice: z.boolean(),
+});
+export type CoreItemPreference = z.infer<typeof coreItemPreferenceSchema>;
 const sourceUrl = z
   .string()
   .url()
@@ -39,7 +48,7 @@ export const subjectSchema = z.object({
 });
 
 export const studyItemSchema = z.object({
-  id: z.string().regex(/^core:(os|dbms|cn|oop|sql):[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  id: coreItemIdSchema,
   subject: z.enum(SUBJECT_IDS),
   topicId: slug,
   subtopicId: slug,

@@ -24,6 +24,7 @@ export function Topbar({
     : undefined;
   const coreArticle = !!coreSubject && pathname.split("/").length > 3;
   const coreRecall = pathname === "/core-cs/recall";
+  const coreSaved = pathname === "/core-cs/saved";
   const coreSqlPractice =
     pathname === "/core-cs/sql/practice" ||
     pathname.startsWith("/core-cs/sql/practice/");
@@ -38,16 +39,16 @@ export function Topbar({
         <Menu size={20} />
       </button>
       <nav
-        className={`crumb${coreSubject || coreRecall ? " core-crumb" : ""}`}
+        className={`crumb${coreSubject || coreRecall || coreSaved ? " core-crumb" : ""}`}
         aria-label="Breadcrumb"
       >
         <Link href="/dashboard">Workspace</Link>
         <span aria-hidden="true">/</span>
-        {coreRecall ? (
+        {coreRecall || coreSaved ? (
           <>
             <Link href="/core-cs">Core CS</Link>
             <span aria-hidden="true">/</span>
-            <b aria-current="page">Recall</b>
+            <b aria-current="page">{coreSaved ? "Saved" : "Recall"}</b>
           </>
         ) : coreSubject ? (
           <>

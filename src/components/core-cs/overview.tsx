@@ -78,6 +78,7 @@ export function CoreOverview() {
             <Link className="core-text-link" href={recallHref()}>
               Practise recall
             </Link>
+            <Link className="core-text-link" href="/core-cs/saved">Saved concepts</Link>
           </div>
           <p className="core-editorial-note">
             {reviewPending
