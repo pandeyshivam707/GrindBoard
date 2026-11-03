@@ -1,7 +1,11 @@
 "use client";
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { newNote, readMarkdownFile } from "@/features/notes/model";
+import {
+  newNote,
+  readMarkdownFile,
+  type NoteCreationDefaults,
+} from "@/features/notes/model";
 import type { MarkdownNote } from "@/types/notes";
 import type { WorkspaceMode } from "@/types/workspace";
 
@@ -19,7 +23,11 @@ const NoteEditor = dynamic(
   },
 );
 
-export function useNoteComposer(workspace: WorkspaceMode, problemId?: string) {
+export function useNoteComposer(
+  workspace: WorkspaceMode,
+  problemId?: string,
+  creationDefaults?: NoteCreationDefaults,
+) {
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<{
     note: MarkdownNote;
@@ -32,7 +40,11 @@ export function useNoteComposer(workspace: WorkspaceMode, problemId?: string) {
       setError("");
       setNotice("");
       setDraft({
-        note: newNote(workspace, problemId ? [problemId] : []),
+        note: newNote(
+          workspace,
+          problemId ? [problemId] : [],
+          creationDefaults,
+        ),
         existing: false,
       });
     },
@@ -89,7 +101,9 @@ export function useNoteComposer(workspace: WorkspaceMode, problemId?: string) {
             onSaved={(note) => {
               setDraft(null);
               setNotice(
-                workspace === "demo" ? `“${note.title}” saved in this browser’s demo workspace.` : `“${note.title}” saved to your account.`,
+                workspace === "demo"
+                  ? `“${note.title}” saved in this browser’s demo workspace.`
+                  : `“${note.title}” saved to your account.`,
               );
             }}
           />

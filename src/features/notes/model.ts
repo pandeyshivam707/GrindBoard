@@ -89,16 +89,22 @@ export async function readMarkdownFile(
   };
 }
 
+/** Editable creation-only seed; never accepts identity, timestamps or DSA references. */
+export type NoteCreationDefaults = Partial<
+  Pick<MarkdownNote, "title" | "markdown">
+>;
+
 export function newNote(
   workspace: WorkspaceMode,
   linkedProblemIds: string[] = [],
+  defaults?: NoteCreationDefaults,
 ): MarkdownNote {
   const now = new Date().toISOString();
   return {
     id: newUuid(),
     workspace,
-    title: "",
-    markdown: "",
+    title: defaults?.title ?? "",
+    markdown: defaults?.markdown ?? "",
     originalFilename: null,
     createdAt: now,
     updatedAt: now,

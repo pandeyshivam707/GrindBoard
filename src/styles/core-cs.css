@@ -1095,3 +1095,299 @@
     max-width: none;
   }
 }
+
+/* Phase 05A.3 · Hallmark app scope: the attempt and dataset are the workbench.
+ * Reuse GrindBoard tokens; no theme scaffold, new shell or simulated progress. */
+.core-lesson-tools {
+  margin-top: var(--space-4);
+}
+.core-lesson-actions,
+.core-sql-actions,
+.core-sql-next {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+.core-lesson-actions {
+  border-top: 1px solid var(--card-border);
+  padding-top: var(--space-3);
+  font-size: 14px;
+}
+.core-lesson-actions button,
+.core-tools-message button,
+.core-sql-actions > button.core-text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+.core-lesson-actions > *,
+.core-sql-actions > *,
+.core-sql-next > * {
+  min-width: 44px;
+  max-width: 100%;
+}
+.core-tools-message {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: var(--space-3) 0 0;
+}
+.core-tools-message p {
+  margin: 0;
+}
+.core-sql-boundary {
+  max-width: 85ch;
+  margin: 0 0 var(--space-8);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.core-sql-layout {
+  --core-code-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.core-sql-layout > * {
+  min-width: 0;
+}
+.core-sql-layout h2 {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  margin: 0 0 var(--space-3);
+}
+.core-sql-layout h3 {
+  font-size: 18px;
+  margin: var(--space-6) 0 var(--space-3);
+}
+.core-sql-layout h4 {
+  font-size: 16px;
+  margin: 0 0 var(--space-3);
+}
+.core-sql-layout p {
+  margin-block: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.core-sql-layout ul,
+.core-sql-layout ol {
+  padding-left: var(--space-6);
+  margin-block: var(--space-4);
+}
+.core-sql-layout ul {
+  list-style: disc;
+}
+.core-sql-layout ol {
+  list-style: decimal;
+}
+.core-sql-layout li + li {
+  margin-top: var(--space-2);
+}
+.core-sql-problem > p:first-of-type {
+  margin-top: var(--space-6);
+}
+.core-sql-problem > .core-text-link {
+  margin-top: var(--space-4);
+}
+.core-sql-fixture {
+  border-top: 1px solid var(--card-border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-6);
+}
+.core-sql-schema {
+  margin: 0 0 var(--space-4);
+  font-size: 13px;
+}
+.core-sql-schema > div {
+  display: grid;
+  grid-template-columns: minmax(112px, 1fr) minmax(0, 1.7fr);
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.core-sql-schema dt {
+  color: var(--foreground);
+}
+.core-sql-schema dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.core-sql-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+.core-sql-table-scroll:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
+}
+.core-sql-table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.core-sql-table-scroll caption {
+  text-align: left;
+  padding: var(--space-3);
+  font-weight: 600;
+  background: var(--card);
+}
+.core-sql-table-scroll th,
+.core-sql-table-scroll td {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--card-border);
+  white-space: nowrap;
+}
+.core-sql-table-scroll th {
+  background: var(--background);
+  font-weight: 600;
+}
+.core-sql-table-scroll td {
+  background: var(--card);
+}
+.core-sql-null {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.core-sql-workspace {
+  padding: var(--space-6);
+}
+.core-sql-field {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: var(--space-2);
+}
+.core-sql-field:not(:first-child) {
+  margin-top: var(--space-6);
+}
+.core-sql-input,
+.core-sql-prediction {
+  width: 100%;
+  max-width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--text-secondary);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--foreground);
+  padding: var(--space-3);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.core-sql-input {
+  font-family: var(--core-code-font);
+  min-height: 220px;
+}
+.core-sql-input::placeholder,
+.core-sql-prediction::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.core-sql-error:empty {
+  display: none;
+}
+.core-sql-actions {
+  margin-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}
+.core-sql-actions .button {
+  white-space: normal;
+  text-align: center;
+}
+.core-sql-comparison {
+  border-top: 1px solid var(--card-border);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+.core-sql-comparison > h2 {
+  scroll-margin-top: 100px;
+}
+.core-sql-comparison .markdown-body {
+  max-width: 100%;
+}
+.core-sql-next {
+  border-top: 1px solid var(--card-border);
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  font-size: 14px;
+}
+.core-sql-index {
+  max-width: 900px;
+}
+/* Dialogs are portalled. Keep these legibility/target adjustments inside the
+ * Core reader only; Dashboard/DSA/Library forms retain their existing styles. */
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  :is(input, select, textarea) {
+  font-size: 16px;
+}
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  :is(input, select) {
+  min-height: 44px;
+}
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  :is(button, a) {
+  min-width: 44px;
+  min-height: 44px;
+}
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  .dialog-close {
+  top: var(--space-3);
+  right: var(--space-3);
+}
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  .dialog-header {
+  padding-right: 44px;
+}
+body:has(.core-lesson-tools)
+  :is(.note-editor, .dialog-content:has(#task-name))
+  :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  .core-sql-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .core-sql-problem {
+    max-width: 72ch;
+  }
+}
+@media (max-width: 768px) {
+  .core-lesson-actions {
+    gap: var(--space-1) var(--space-4);
+  }
+  .core-sql-boundary {
+    margin-bottom: var(--space-6);
+  }
+  .core-sql-layout h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 430px) {
+  .core-sql-workspace {
+    padding: var(--space-4);
+  }
+  .core-sql-layout h2 {
+    font-size: 21px;
+  }
+}
+@media print {
+  .core-lesson-tools,
+  .core-sql-next {
+    display: none;
+  }
+}

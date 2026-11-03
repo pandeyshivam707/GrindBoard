@@ -3,7 +3,12 @@ import type { CoreStudyItem, CoreSubject } from "@/features/core-cs/model";
 import { publishedItems, studyItemHref } from "@/features/core-cs/catalog";
 import { relatedPublishedItems, subjectHref } from "@/features/core-cs/filters";
 import { StudyContent } from "./study-content";
-import { recallHref } from "@/features/core-cs/recall-selection";
+import { LessonActions } from "./lesson-actions";
+import { canonicalCoreLessonUrl } from "@/features/core-cs/canonical-url";
+import {
+  publishedSqlExercises,
+  sqlPracticeHref,
+} from "@/features/core-cs/sql-catalog";
 
 const SECTIONS = [
   ["answer", "Interview answer"],
@@ -71,12 +76,26 @@ export function StudyReader({
                 ? "Learning preview. Independent technical review pending."
                 : "Editorial review details and source references are provided below."}
             </p>
-            <Link
-              className="core-text-link"
-              href={recallHref(item.subject, undefined, item.id)}
-            >
-              Test my recall
-            </Link>
+            <LessonActions
+              item={{
+                id: item.id,
+                subject: item.subject,
+                slug: item.slug,
+                title: item.title,
+              }}
+              canonicalUrl={canonicalCoreLessonUrl(
+                process.env.NEXT_PUBLIC_APP_URL,
+                item.subject,
+                item.slug,
+              )}
+              practiceHref={
+                publishedSqlExercises().some(
+                  (entry) => entry.item.id === item.id,
+                )
+                  ? sqlPracticeHref(item.slug)
+                  : null
+              }
+            />
           </header>
           <details className="core-mobile-outline">
             <summary>On this page</summary>
@@ -107,9 +126,6 @@ export function StudyReader({
             <footer className="core-article-footer">
               <Link className="core-text-link" href={`/core-cs/${subject.id}`}>
                 Browse {subject.shortTitle}
-              </Link>
-              <Link className="core-text-link" href="/notes">
-                Open Notes Library
               </Link>
               <a className="core-text-link" href="#core-article-title">
                 Back to top

@@ -15,6 +15,10 @@ import {
 } from "@/features/core-cs/filters";
 import { SubjectNavigation } from "./subject-navigation";
 import { recallHref } from "@/features/core-cs/recall-selection";
+import {
+  publishedSqlExercises,
+  sqlPracticeHref,
+} from "@/features/core-cs/sql-catalog";
 
 export function SubjectBrowser({
   subject,
@@ -34,14 +38,21 @@ export function SubjectBrowser({
       <header className="core-page-head">
         <h1>{subject.title}</h1>
         <p>{subject.description}</p>
-        {!!all.length && (
-          <Link
-            className="core-text-link"
-            href={recallHref(subject.id, filters.topic)}
-          >
-            Practise recall
-          </Link>
-        )}
+        <div className="core-recall-entry-actions">
+          {subject.id === "sql" && publishedSqlExercises().length > 0 && (
+            <Link href={sqlPracticeHref()} className="core-text-link">
+              Practice SQL
+            </Link>
+          )}
+          {!!all.length && (
+            <Link
+              className="core-text-link"
+              href={recallHref(subject.id, filters.topic)}
+            >
+              Practise recall
+            </Link>
+          )}
+        </div>
       </header>
       <SubjectNavigation active={subject.id} />
       <div className="core-browser-layout">

@@ -7,25 +7,31 @@ import { getProblem, workspaceProblems } from "@/features/problems/catalog";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { localDateKey } from "@/lib/calculations/dates";
 import { workspaceStore } from "@/features/workspace/store";
-import type { StudyTask, TaskCategory } from "@/types/workspace";
+import type { StudyTask, TaskCategory, TaskInput } from "@/types/workspace";
 
 export function TaskDialog({
   task,
   onClose,
+  creationDefaults,
+  onSaved,
 }: {
   task: StudyTask | null;
   onClose: () => void;
+  creationDefaults?: Partial<Pick<TaskInput, "title" | "category" | "url">>;
+  onSaved?: () => void;
 }) {
   const { dispatch, workspace, persistence } = useWorkspace();
   const [expectedVersion] = useState(persistence?.version);
   const [taskId] = useState(() => task?.id ?? crypto.randomUUID());
   const [saving, setSaving] = useState(false);
-  const [title, setTitle] = useState(task?.title ?? "");
+  const [title, setTitle] = useState(
+    task?.title ?? creationDefaults?.title ?? "",
+  );
   const [category, setCategory] = useState<TaskCategory>(
-    task?.category ?? "DSA",
+    task?.category ?? creationDefaults?.category ?? "DSA",
   );
   const [problemId, setProblemId] = useState(task?.problemId ?? "");
-  const [url, setUrl] = useState(task?.url ?? "");
+  const [url, setUrl] = useState(task?.url ?? creationDefaults?.url ?? "");
   const [error, setError] = useState("");
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,22 +49,29 @@ export function TaskDialog({
       }
     }
     setSaving(true);
-    const accepted = await dispatch({
-      type: "save-task",
-      id: taskId,
-      date: localDateKey(),
-      task: {
-        title: title.trim(),
-        category,
-        problemId: category === "DSA" && problemId ? problemId : null,
-        url: url.trim(),
+    const accepted = await dispatch(
+      {
+        type: "save-task",
+        id: taskId,
+        date: localDateKey(),
+        task: {
+          title: title.trim(),
+          category,
+          problemId: category === "DSA" && problemId ? problemId : null,
+          url: url.trim(),
+        },
       },
-    }, expectedVersion);
+      expectedVersion,
+    );
     setSaving(false);
     if (!accepted || workspaceStore.getSaveWarning()) {
-      setError(workspaceStore.getSaveWarning() ?? "This task changed. Keep your draft, then close and reopen the task before retrying.");
+      setError(
+        workspaceStore.getSaveWarning() ??
+          "This task changed. Keep your draft, then close and reopen the task before retrying.",
+      );
       return;
     }
+    onSaved?.();
     onClose();
   };
   return (
@@ -172,7 +185,11 @@ export function TaskDialog({
           >
             Cancel
           </button>
-          <button className="button button-dark" type="submit" disabled={saving}>
+          <button
+            className="button button-dark"
+            type="submit"
+            disabled={saving}
+          >
             {task ? <Save size={16} /> : <Plus size={16} />}
             {task ? "Save changes" : "Add task"}
           </button>
