@@ -79,3 +79,172 @@ assert.equal(cases.size, 7);
 console.log(
   `PASS: 7 teaching-result cases and the index/EXPLAIN snippet on isolated local PostgreSQL ${localSql("SHOW server_version")}. TEMP tables rolled back; no application records changed. No plan-performance claim.`,
 );
+
+const expanded = {};
+vm.runInNewContext(
+  ts.transpileModule(
+    readFileSync(
+      new URL("../../src/data/core-cs/practice-examples.ts", import.meta.url),
+      "utf8",
+    ),
+    { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+  ).outputText,
+  { exports: expanded },
+  { timeout: 1000 },
+);
+const strip = (sql) => sql.replace(/;\s*$/, "");
+const splitLastQuery = (sql) => [
+  sql.slice(0, sql.lastIndexOf("SELECT")),
+  strip(sql.slice(sql.lastIndexOf("SELECT"))),
+];
+const [normalSetup, normalQuery] = splitLastQuery(
+  expanded.NORMALIZED_SCHEMA_SQL,
+);
+const [transferSetup, transferQuery] = splitLastQuery(expanded.TRANSFER_SQL);
+const expandedOutput = localSql(`
+BEGIN;
+${EMPLOYEE_FIXTURE_SQL.replaceAll("CREATE TABLE", "CREATE TEMP TABLE")}
+${expanded.LEARNERS_SCHEMA_SQL.replaceAll("CREATE TABLE", "CREATE TEMP TABLE")}
+${capture("learners", "SELECT id,email,department_id FROM learners ORDER BY id")}
+DO $$ BEGIN
+  BEGIN INSERT INTO learners VALUES (1, 'other@example.test', 10); RAISE EXCEPTION 'duplicate primary key accepted'; EXCEPTION WHEN unique_violation THEN NULL; END;
+  BEGIN INSERT INTO learners VALUES (4, 'mira@example.test', 10); RAISE EXCEPTION 'duplicate email accepted'; EXCEPTION WHEN unique_violation THEN NULL; END;
+  BEGIN INSERT INTO learners VALUES (4, 'other@example.test', 999); RAISE EXCEPTION 'unknown parent accepted'; EXCEPTION WHEN foreign_key_violation THEN NULL; END;
+  BEGIN INSERT INTO learners VALUES (NULL, 'other@example.test', 10); RAISE EXCEPTION 'null primary key accepted'; EXCEPTION WHEN not_null_violation THEN NULL; END;
+END $$;
+${normalSetup.replaceAll("CREATE TABLE", "CREATE TEMP TABLE")}
+${capture("normalized", normalQuery)}
+DO $$ BEGIN
+  BEGIN INSERT INTO study_enrollments VALUES (1,10); RAISE EXCEPTION 'duplicate enrollment accepted'; EXCEPTION WHEN unique_violation THEN NULL; END;
+END $$;
+DELETE FROM study_enrollments WHERE course_id=10;
+${capture("course-retained", "SELECT id,title FROM study_courses WHERE id=10")}
+${transferSetup.replaceAll("CREATE TABLE", "CREATE TEMP TABLE")}
+${capture("transfer", transferQuery)}
+DO $$ BEGIN
+  BEGIN UPDATE teaching_accounts SET balance=balance-100 WHERE id=1; RAISE EXCEPTION 'negative balance accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+END $$;
+${capture("failed-transfer-unchanged", transferQuery)}
+${capture("inner-join", strip(expanded.INNER_DEPARTMENTS_SQL))}
+${capture("left-join", strip(expanded.LEFT_DEPARTMENTS_SQL))}
+${capture("null-query", strip(expanded.NULL_EMPLOYEES_SQL))}
+${capture("not-equal", "SELECT name FROM employees WHERE department_id <> 10 ORDER BY id")}
+${capture("distinct-from", "SELECT name FROM employees WHERE department_id IS DISTINCT FROM 10 ORDER BY id")}
+${capture("group-filter", strip(expanded.GROUP_FILTER_SQL))}
+${capture("unknown-aggregate", "SELECT COUNT(*) AS n,COUNT(salary) AS known,AVG(salary) AS average FROM employees WHERE department_id=20")}
+${capture("not-exists", strip(expanded.EMPTY_DEPARTMENTS_SQL))}
+${capture("not-in-null", "SELECT id FROM departments WHERE id NOT IN (SELECT department_id FROM employees) ORDER BY id")}
+${capture("second-salary", strip(expanded.SECOND_SALARY_SQL))}
+INSERT INTO employees VALUES (5,'Noor',20,50000);
+${capture("second-salary-tie", strip(expanded.SECOND_SALARY_SQL))}
+${capture("rank-differences", "SELECT id,DENSE_RANK() OVER(ORDER BY salary DESC) AS dense,RANK() OVER(ORDER BY salary DESC) AS rank,ROW_NUMBER() OVER(ORDER BY salary DESC,id) AS position FROM employees WHERE salary IS NOT NULL ORDER BY id")}
+DELETE FROM employees WHERE salary <> 60000 OR salary IS NULL;
+${capture("one-distinct-salary", strip(expanded.SECOND_SALARY_SQL))}
+DELETE FROM employees;
+${capture("empty-exists", strip(expanded.EMPTY_DEPARTMENTS_SQL))}
+${capture("empty-group", strip(expanded.GROUP_FILTER_SQL))}
+${capture("empty-aggregate", "SELECT COUNT(*) AS n,AVG(salary) AS average FROM employees")}
+ROLLBACK;
+`);
+const expandedCases = new Map(
+  expandedOutput
+    .split("\n")
+    .filter((line) => line.startsWith("{") && line.includes('"check"'))
+    .map((line) => {
+      const result = JSON.parse(line);
+      return [result.check, result.rows];
+    }),
+);
+const joined = [
+  { id: 10, department: "Engineering", employee: "Aarav" },
+  { id: 10, department: "Engineering", employee: "Diya" },
+  { id: 20, department: "Support", employee: "Meera" },
+];
+const expected = new Map([
+  [
+    "learners",
+    [
+      { id: 1, email: "mira@example.test", department_id: 10 },
+      { id: 2, email: null, department_id: null },
+      { id: 3, email: null, department_id: 20 },
+    ],
+  ],
+  [
+    "normalized",
+    [
+      { id: 1, name: "Mira", title: "OS" },
+      { id: 1, name: "Mira", title: "DBMS" },
+    ],
+  ],
+  ["course-retained", [{ id: 10, title: "OS" }]],
+  [
+    "transfer",
+    [
+      { id: 1, balance: 40 },
+      { id: 2, balance: 60 },
+    ],
+  ],
+  [
+    "failed-transfer-unchanged",
+    [
+      { id: 1, balance: 40 },
+      { id: 2, balance: 60 },
+    ],
+  ],
+  ["inner-join", joined],
+  [
+    "left-join",
+    [...joined, { id: 30, department: "Research", employee: null }],
+  ],
+  ["null-query", [{ id: 4, name: "Kabir" }]],
+  ["not-equal", [{ name: "Meera" }]],
+  ["distinct-from", [{ name: "Meera" }, { name: "Kabir" }]],
+  [
+    "group-filter",
+    [
+      {
+        department_id: 10,
+        headcount: 2,
+        known_salaries: 2,
+        average_salary: 60000,
+      },
+    ],
+  ],
+  ["unknown-aggregate", [{ n: 1, known: 0, average: null }]],
+  ["not-exists", [{ id: 30, name: "Research" }]],
+  ["not-in-null", []],
+  ["second-salary", [{ name: "Kabir", salary: 50000 }]],
+  [
+    "second-salary-tie",
+    [
+      { name: "Kabir", salary: 50000 },
+      { name: "Noor", salary: 50000 },
+    ],
+  ],
+  [
+    "rank-differences",
+    [
+      { id: 1, dense: 1, rank: 1, position: 1 },
+      { id: 2, dense: 1, rank: 1, position: 2 },
+      { id: 4, dense: 2, rank: 3, position: 3 },
+      { id: 5, dense: 2, rank: 3, position: 4 },
+    ],
+  ],
+  ["one-distinct-salary", []],
+  [
+    "empty-exists",
+    [
+      { id: 10, name: "Engineering" },
+      { id: 20, name: "Support" },
+      { id: 30, name: "Research" },
+    ],
+  ],
+  ["empty-group", []],
+  ["empty-aggregate", [{ n: 0, average: null }]],
+]);
+assert.equal(expandedCases.size, expected.size);
+for (const [name, rows] of expected)
+  assert.deepEqual(expandedCases.get(name), rows, name);
+console.log(
+  `PASS: ${expected.size} additional PostgreSQL teaching-result cases and 6 negative constraint checks. TEMP tables/ROLLBACK only; no app or hosted records changed. The two-connection isolation trace is explanatory, not a performed concurrency test.`,
+);

@@ -17,6 +17,31 @@ export const CORE_SUBJECTS = [
           "Separate a program's resources from the execution taking place inside it.",
         subtopics: [
           { id: "execution-context", title: "Execution context", order: 0 },
+          {
+            id: "context-switching",
+            title: "Switching & scheduling",
+            order: 1,
+          },
+        ],
+      },
+      {
+        id: "synchronization",
+        title: "Synchronization",
+        order: 1,
+        description: "Protect shared invariants and reason about liveness.",
+        subtopics: [
+          { id: "critical-sections", title: "Critical sections", order: 0 },
+          { id: "liveness", title: "Deadlock & starvation", order: 1 },
+        ],
+      },
+      {
+        id: "memory",
+        title: "Memory management",
+        order: 2,
+        description:
+          "Translate addresses and distinguish different kinds of page fault.",
+        subtopics: [
+          { id: "paging", title: "Virtual memory & paging", order: 0 },
         ],
       },
     ],
@@ -39,6 +64,34 @@ export const CORE_SUBJECTS = [
           { id: "index-selection", title: "Index selection", order: 0 },
         ],
       },
+      {
+        id: "relational-model",
+        title: "Relational design",
+        order: 1,
+        description:
+          "Express valid identities, relationships and dependencies.",
+        subtopics: [
+          { id: "constraints", title: "Keys & constraints", order: 0 },
+          { id: "normalization", title: "Normalization", order: 1 },
+        ],
+      },
+      {
+        id: "transactions",
+        title: "Transactions",
+        order: 2,
+        description: "Separate atomicity from concurrency guarantees.",
+        subtopics: [
+          { id: "isolation", title: "Isolation & anomalies", order: 0 },
+        ],
+      },
+      {
+        id: "query-semantics",
+        title: "Query semantics",
+        order: 3,
+        description:
+          "Predict matching and missing rows before optimizing queries.",
+        subtopics: [{ id: "joins-and-null", title: "Joins & NULL", order: 0 }],
+      },
     ],
   },
   {
@@ -55,7 +108,30 @@ export const CORE_SUBJECTS = [
         order: 0,
         description:
           "Follow a request across layers without confusing their responsibilities.",
-        subtopics: [{ id: "https", title: "HTTPS connections", order: 0 }],
+        subtopics: [
+          { id: "https", title: "HTTPS connections", order: 0 },
+          { id: "http-semantics", title: "HTTP methods & retries", order: 1 },
+        ],
+      },
+      {
+        id: "transport",
+        title: "Transport protocols",
+        order: 1,
+        description:
+          "Choose stream or datagram properties and frame application messages.",
+        subtopics: [
+          { id: "byte-streams", title: "TCP message framing", order: 0 },
+          { id: "transport-choice", title: "TCP & UDP", order: 1 },
+        ],
+      },
+      {
+        id: "naming",
+        title: "Naming & resolution",
+        order: 2,
+        description: "Follow delegations and reason about cached records.",
+        subtopics: [
+          { id: "resolution-caching", title: "DNS & caching", order: 0 },
+        ],
       },
     ],
   },
@@ -75,6 +151,35 @@ export const CORE_SUBJECTS = [
           "Choose useful boundaries instead of defaulting to inheritance.",
         subtopics: [
           { id: "composition", title: "Composition & injection", order: 0 },
+          {
+            id: "encapsulation",
+            title: "Encapsulation & abstraction",
+            order: 1,
+          },
+          {
+            id: "substitutability",
+            title: "Behavioral substitutability",
+            order: 2,
+          },
+        ],
+      },
+      {
+        id: "polymorphism",
+        title: "Polymorphism",
+        order: 1,
+        description:
+          "Separate interface contracts, dispatch and overload selection.",
+        subtopics: [
+          {
+            id: "interfaces-dispatch",
+            title: "Interfaces & dispatch",
+            order: 0,
+          },
+          {
+            id: "method-dispatch",
+            title: "Overriding & overloading",
+            order: 1,
+          },
         ],
       },
     ],
@@ -95,6 +200,35 @@ export const CORE_SUBJECTS = [
           "Keep zero-match rows and count what the question actually asks for.",
         subtopics: [
           { id: "outer-join-counts", title: "Outer-join counts", order: 0 },
+        ],
+      },
+      {
+        id: "query-basics",
+        title: "Predicates & NULL",
+        order: 1,
+        description: "State which rows qualify when information is missing.",
+        subtopics: [
+          { id: "null-predicates", title: "NULL comparisons", order: 0 },
+        ],
+      },
+      {
+        id: "aggregation",
+        title: "Groups & windows",
+        order: 2,
+        description:
+          "Choose the right population, denominator and ranking rule.",
+        subtopics: [
+          { id: "group-filters", title: "GROUP BY & HAVING", order: 0 },
+          { id: "window-ranking", title: "Salary ranking & ties", order: 1 },
+        ],
+      },
+      {
+        id: "subqueries",
+        title: "Subqueries",
+        order: 3,
+        description: "Express existence and absence without multiplying rows.",
+        subtopics: [
+          { id: "existence", title: "EXISTS & NOT EXISTS", order: 0 },
         ],
       },
     ],

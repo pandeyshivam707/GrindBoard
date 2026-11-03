@@ -20,14 +20,14 @@ test("overview, five subject browsers and article deep links use real published 
   ).toBeVisible();
   await expect(page.locator(".core-subject-entry")).toHaveCount(5);
   await expect(page.locator(".core-subject-count")).toHaveText(
-    Array(5).fill("1 study item"),
+    Array(5).fill("5 study items"),
   );
   for (const [subject, slug, title] of entries) {
     await page.goto(`/core-cs/${subject}`);
     await expect(
       page
         .getByRole("status")
-        .filter({ hasText: "1 of 1 published study item" }),
+        .filter({ hasText: "5 of 5 published study items" }),
     ).toBeVisible();
     await page.getByRole("link", { name: new RegExp(title) }).click();
     await expect(page).toHaveURL(new RegExp(`/core-cs/${subject}/${slug}$`));
@@ -77,7 +77,7 @@ test("GET filters preserve search and selection through Back/Forward without fak
     page.getByRole("heading", { name: "No matching study items" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Clear filters" }).click();
-  await expect(page.locator(".core-study-row")).toHaveCount(1);
+  await expect(page.locator(".core-study-row")).toHaveCount(5);
   await page.goBack();
   await expect(page.getByRole("searchbox")).toHaveValue("unavailable");
   await page.goForward();
@@ -85,9 +85,10 @@ test("GET filters preserve search and selection through Back/Forward without fak
   await page.getByText("Topics and filters", { exact: true }).click();
   await page.getByLabel("Learning level").selectOption("Applied");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(
-    page.getByRole("heading", { name: "No matching study items" }),
-  ).toBeVisible();
+  await expect(page.locator(".core-study-row")).toHaveCount(1);
+  await expect(page.locator(".core-study-row")).toContainText(
+    "Deadlock versus starvation",
+  );
   await page.goto(
     "/core-cs/os?topic=processes&level=Foundation&kind=Compare&q=THREAD",
   );
@@ -112,7 +113,6 @@ test("unknown subjects/items do not resolve and other placeholders remain", asyn
     "/core-cs/no-subject",
     "/core-cs/os/missing",
     "/core-cs/sql/process-thread",
-    "/core-cs/recall",
     "/core-cs/saved",
   ]) {
     await page.goto(path);
@@ -285,7 +285,13 @@ test("keyboard filters and article outline remain usable with reduced motion and
   await page.getByRole("searchbox").focus();
   await page.keyboard.type("thread");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".core-study-row")).toHaveCount(1);
+  await expect(page.locator(".core-study-row")).toHaveCount(2);
+  await expect(page.locator(".core-study-row").first()).toContainText(
+    "Process versus thread",
+  );
+  await expect(page.locator(".core-study-row").last()).toContainText(
+    "Context switching and scheduling",
+  );
   await page.goto("/core-cs/os/process-thread");
   await page.locator(".core-mobile-outline summary").focus();
   await page.keyboard.press("Enter");

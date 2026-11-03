@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
 import { CORE_ITEMS } from "@/data/core-cs/items";
 import { CORE_SUBJECTS, getCoreSubject } from "@/data/core-cs/subjects";
 import {
@@ -31,9 +32,9 @@ function osSubject(): CoreSubject {
 }
 
 describe("Core CS authoring contract", () => {
-  it("has five complete initial items, one per subject, with fixed editorial IDs", () => {
+  it("has 25 complete learning previews, five per subject, preserving the initial editorial IDs", () => {
     expect(validateCurriculum(CORE_SUBJECTS, CORE_ITEMS)).toEqual([]);
-    expect(CORE_ITEMS.map((item) => item.id)).toEqual([
+    expect(CORE_ITEMS.slice(0, 5).map((item) => item.id)).toEqual([
       "core:os:process-thread",
       "core:dbms:index-selection",
       "core:cn:https-request",
@@ -42,7 +43,8 @@ describe("Core CS authoring contract", () => {
     ]);
     expect(
       CORE_SUBJECTS.map((subject) => publishedItems(subject.id).length),
-    ).toEqual([1, 1, 1, 1, 1]);
+    ).toEqual([5, 5, 5, 5, 5]);
+    expect(CORE_ITEMS).toHaveLength(25);
     expect(
       CORE_ITEMS.every(
         (item) =>
@@ -51,6 +53,41 @@ describe("Core CS authoring contract", () => {
           item.editorial.reviewedOn === null,
       ),
     ).toBe(true);
+  });
+  it("preserves the original five article objects, including versions and metadata, byte-for-byte", () => {
+    const digests = [
+      "0ab2f9ad341c36fe2f25722ac29d878570e62efb520590344c271f4e4a961334",
+      "8ebfc6b630f3c9ca37a65df579f22fa1eae9f8fbbc091143c1a897c3fcc97171",
+      "73ecc19415b273150039af9a85ae236b1e02b17456b0514d07d7d76e903b179d",
+      "585007cf8e9307b824012e73f0fa0148cfe419f1b90d35286e1b14f93549d806",
+      "f469a0752f40ede2da415976d3f4c3f7eaa52c8fda15927898f1c6091586f41a",
+    ];
+    expect(
+      CORE_ITEMS.slice(0, 5).map((item) =>
+        createHash("sha256").update(JSON.stringify(item)).digest("hex"),
+      ),
+    ).toEqual(digests);
+  });
+  it("requires substantive explanations, worked examples, corrected misconceptions and observable rubrics", () => {
+    for (const item of CORE_ITEMS) {
+      expect(item.shortAnswer.length, item.id).toBeGreaterThan(150);
+      expect(item.explanationMarkdown.length, item.id).toBeGreaterThan(600);
+      expect(
+        item.workedExamples.every((example) => example.markdown.length > 150),
+        item.id,
+      ).toBe(true);
+      expect(item.misconceptions.length, item.id).toBeGreaterThanOrEqual(2);
+      expect(item.recallChecklist.length, item.id).toBeGreaterThanOrEqual(3);
+      expect(
+        item.sources.every(
+          (source) =>
+            source.section &&
+            source.version &&
+            source.url.startsWith("https://"),
+        ),
+        item.id,
+      ).toBe(true);
+    }
   });
   it("rejects duplicate IDs, slugs and item ordering", () => {
     const items = copyItems();
@@ -154,7 +191,7 @@ describe("Core CS authoring contract", () => {
 
 describe("published-only resolution and browsing", () => {
   it("excludes drafts from counts, topics, subtopics and related navigation", () => {
-    const items = copyItems();
+    const items = copyItems().slice(0, 5);
     items[0].status = "draft";
     expect(publishedItems("os", items)).toEqual([]);
     expect(publishedTopics("os", items)).toEqual([]);
@@ -174,7 +211,7 @@ describe("published-only resolution and browsing", () => {
   it("sorts deterministically without mutating source data", () => {
     const items = copyItems().reverse();
     expect(publishedItems(undefined, items).map((item) => item.id)).toEqual(
-      CORE_ITEMS.map((item) => item.id),
+      publishedItems().map((item) => item.id),
     );
     expect(items[0].subject).toBe("sql");
   });
@@ -210,12 +247,7 @@ describe("published-only resolution and browsing", () => {
   });
   it("searches title, objective, topic and subtopic, with real level/type filters", () => {
     const summaries = publishedItems().map(itemSummary);
-    for (const q of [
-      "THREAD",
-      "shared resources",
-      "Processes",
-      "execution context",
-    ])
+    for (const q of ["shared resources", "execution context"])
       expect(
         filterStudyItems(
           summaries,
@@ -228,8 +260,17 @@ describe("published-only resolution and browsing", () => {
         summaries,
         osSubject(),
         parseCoreFilters({ level: "Applied" }, osSubject()),
-      ),
-    ).toEqual([]);
+      ).map((item) => item.id),
+    ).toEqual(["core:os:deadlock-starvation"]);
+    for (const q of ["THREAD", "Processes"]) {
+      expect(
+        filterStudyItems(
+          summaries,
+          osSubject(),
+          parseCoreFilters({ q }, osSubject()),
+        ).map((item) => item.id),
+      ).toEqual(["core:os:process-thread", "core:os:context-switching"]);
+    }
     expect(
       filterStudyItems(
         summaries,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { CORE_SUBJECTS } from "@/data/core-cs/subjects";
 import { publishedItems, studyItemHref } from "@/features/core-cs/catalog";
+import { recallHref } from "@/features/core-cs/recall-selection";
 
 export function CoreOverview() {
   const firstItem = publishedItems("os")[0] ?? publishedItems()[0];
@@ -65,14 +66,19 @@ export function CoreOverview() {
             <li>Trace an example and its assumptions.</li>
             <li>Use the recall checklist to find gaps.</li>
           </ol>
-          {firstItem && (
-            <Link
-              className="button button-dark"
-              href={studyItemHref(firstItem)}
-            >
-              Start learning
+          <div className="core-recall-entry-actions">
+            {firstItem && (
+              <Link
+                className="button button-dark"
+                href={studyItemHref(firstItem)}
+              >
+                Start learning
+              </Link>
+            )}
+            <Link className="core-text-link" href={recallHref()}>
+              Practise recall
             </Link>
-          )}
+          </div>
           <p className="core-editorial-note">
             {reviewPending
               ? "Learning preview. Independent technical review is pending; references and caveats accompany every article."
