@@ -125,7 +125,6 @@ test("unknown subjects/items do not resolve and other placeholders remain", asyn
   }
   expect(errors).toEqual([]);
   for (const path of [
-    "/roadmap",
     "/analytics",
     "/aptitude",
     "/communication",

@@ -11,6 +11,7 @@ const modules = PAGES.filter(
       "/notes",
       "/revision",
       "/core-cs",
+      "/roadmap",
     ].includes(page.href),
 );
 

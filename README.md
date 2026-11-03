@@ -143,6 +143,16 @@ Readers and subject rows now offer independent **Save concept** and **Needs prac
 
 Personal flags use the existing confirmed-only, account-owned Supabase snapshot and a version-checked mutation; Demo flags use the existing browser-local key with a backward-compatible v3 payload. No personal local fallback or automatic uncertain-write retry. The additive `20261103124706_core_concept_preferences.sql` migration and generated types are prepared/tested locally **only**. The owner must separately approve/apply it to the verified intended database **before** releasing this app version; otherwise personal loading fails safely with a setup message. See [Core CS persistence, security, upgrade evidence and verification](docs/core-cs-persistence.md).
 
+## Phase 06 company placement roadmaps
+
+`/roadmap` provides a seven-stage common software-placement foundation and five company paths: TCS, Infosys, Capgemini, JPMorgan Chase and Oracle. TCS separates NQT Foundation from Advanced/Digital/Prime preparation; Infosys separates general graduate preparation from Specialist Programmer/HackWithInfy contexts. Other paths are explicitly scoped to graduate technology or software development, not unrelated job families.
+
+Ordered stages connect real curated DSA problems, published Core CS lessons, manual SQL comparison, recall and the existing Notes Library. **Add study task** opens the existing editable dialog; only an explicit confirmed save creates a task. Personal tasks use the existing account-owned transaction, Demo stays local, and reading does not create progress. There is no roadmap-specific persistence or migration.
+
+Eight official pages were retrieved and reviewed on 2026-11-04 (Asia/Calcutta). Each path distinguishes published hiring information from preparation recommendations, conditional assessments and unavailable exact patterns. The TCS source is a historical 2026 drive; Oracle's interview advice is from 2024. Neither is represented as a current hiring announcement. Workload ranges are recommendations, not placement deadlines. See [company roadmap architecture, source caveats and verification](docs/company-roadmaps.md).
+
+Run the focused browser journey with `npm run test:e2e -- tests/e2e/roadmaps.spec.ts`. Screenshots remain ignored artifacts under `.cache/company-roadmaps/`; the full existing test matrix is still required.
+
 ## Structure
 
 ```text
@@ -155,6 +165,7 @@ src/
       settings/            Real Phase 01 settings
       notes/               Markdown Notes Library
       core-cs/             Read-only curriculum, subject browsers and study reader
+      roadmap/             Shared placement foundation and five company guides
       [module]/            Registered future-module placeholders
     (reader)/notes/[noteId]/ Full-page Focus Reader, no workspace shell
   components/
@@ -162,11 +173,13 @@ src/
     dashboard/             Tasks, activity, topics, and revisions
     settings/              Preferences and confirmed workspace/document reset
     notes/                 Library, safe Markdown, editor, reader and attached notes
+    roadmaps/              Public guide composition and scoped existing-task actions
     ui/                    Small accessible primitives
   data/                    Navigation, problem catalog, workspace seeds
   features/workspace/      Typed actions, pure reducers, external store
   features/notes/          Document validation, outlines, batched lookups, async stores
   features/problems/       Workspace-aware catalogs, custom metadata and shared tracking
+  features/roadmaps/       Typed guide validation and real learning-resource resolution
   hooks/                   Hydration-safe state and local clock
   lib/calculations/        Dates, statistics, streaks, and revision intervals
   lib/storage/             Progress repository and separate IndexedDB document repository
@@ -215,5 +228,5 @@ The earlier phase descriptions above are historical. Current personal persistenc
 
 ## Future work
 
-Later phases can add the roadmap, full revision workflow, analytics, CS fundamentals, aptitude, communication, friends, complete workspace backup and direct practice-link verification. Authentication and personal cloud repositories are now implemented; the pending Phase 03C deployment/verification is documented above. Extend existing components and repositories rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
+Later phases can add analytics, deeper CS content, aptitude, communication, friends, separately approved roadmap progress, complete workspace backup and direct practice-link verification. Revision, Core CS learning and source-aware placement guides are now implemented. Authentication and personal cloud repositories retain their existing deployment/verification boundaries documented above. Extend existing components and repositories rather than rebuilding the dashboard. Read `AGENTS.md` before extending the app.
 

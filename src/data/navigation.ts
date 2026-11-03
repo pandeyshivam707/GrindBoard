@@ -34,7 +34,7 @@ export const NAVIGATION = [
         label: "Roadmap",
         icon: Milestone,
         description:
-          "Build strong foundations with a clear path through data structures and algorithms.",
+          "Prepare for software placements with a shared foundation and source-aware company paths.",
       },
       {
         href: "/revision",
@@ -107,10 +107,10 @@ export const NAVIGATION = [
 
 export const PAGES = NAVIGATION.flatMap((group) => [...group.items]);
 
-/** Only Core CS owns nested workspace routes in this phase. */
+/** Explicit learning modules own nested routes; other placeholders stay exact-match. */
 export function isNavigationActive(pathname: string, href: string) {
   return (
     pathname === href ||
-    (href === "/core-cs" && pathname.startsWith("/core-cs/"))
+    (["/core-cs", "/roadmap"].includes(href) && pathname.startsWith(`${href}/`))
   );
 }
