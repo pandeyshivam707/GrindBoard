@@ -1,6 +1,7 @@
 import { createWorkspace } from "@/data/workspaces";
 import { getProblem } from "@/features/problems/catalog";
 import { customProblemReducer } from "@/features/problems/custom-reducer";
+import { corePreferenceReducer } from "@/features/core-cs/preferences";
 import {
   advanceRevision,
   reviewIsDue,
@@ -36,6 +37,8 @@ export function workspaceReducer(
   action: WorkspaceAction,
 ): Workspace {
   switch (action.type) {
+    case "core-item-preference":
+      return corePreferenceReducer(workspace, action);
     case "save-custom-problem":
     case "archive-custom-problem":
       return customProblemReducer(workspace, action);

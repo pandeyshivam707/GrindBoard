@@ -193,12 +193,13 @@ const server = createServer(async (request, response) => {
     if (!fixtureIds.has(id)) return send(404, {});
     const rows = (table) => JSON.parse(localSql(`select coalesce(json_agg(t),'[]') from public.${table} t where user_id='${id}'`));
     const settings = rows("user_settings")[0];
-    return send(200, { version: 2, activeWorkspace: "fresh", workspaces: { fresh: {
+    return send(200, { version: 3, activeWorkspace: "fresh", workspaces: { fresh: {
       mode: "fresh", displayName: settings?.workspace_display_name ?? "", weeklyGoal: settings?.weekly_goal ?? 15,
       tasks: rows("study_tasks").map((t) => ({ id: t.id, title: t.title, category: t.category, problemId: t.problem_id, url: t.url, completedOn: t.completed_on })),
       events: rows("study_events").map((e) => ({ id: e.id, kind: e.kind, date: e.date, problemId: e.problem_id, label: e.label })),
       revisions: rows("revision_records").map((r) => ({ problemId: r.problem_id, lastReviewedOn: r.last_reviewed_on, nextReviewOn: r.next_review_on, step: r.step })),
       problemPreferences: Object.fromEntries(rows("problem_preferences").map((p) => [p.problem_id, { attempted: p.attempted, bookmarked: p.bookmarked, notes: p.notes }])),
+      coreItemPreferences: Object.fromEntries(rows("core_item_preferences").map((p) => [p.core_item_id, { bookmarked: p.bookmarked, needsPractice: p.needs_practice }])),
       customProblems: rows("custom_problems").map((p) => ({ id: p.id, title: p.title, topic: p.topic, difficulty: p.difficulty, description: p.description, url: p.url, archived: p.archived, origin: "custom", sourceTopicUrl: "", createdAt: p.created_at, updatedAt: p.updated_at })),
     } } });
   }

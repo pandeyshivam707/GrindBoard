@@ -1,3 +1,5 @@
+import type { CoreItemPreference } from "@/features/core-cs/model";
+
 export type DateKey = string;
 export type WorkspaceMode = "fresh" | "demo";
 export type Difficulty = "Easy" | "Medium" | "Hard";
@@ -61,10 +63,11 @@ export interface Workspace {
   revisions: RevisionRecord[];
   problemPreferences: Record<string, ProblemPreference>;
   customProblems: CustomProblem[];
+  coreItemPreferences: Record<string, CoreItemPreference>;
 }
 
 export interface AppData {
-  version: 2;
+  version: 3;
   activeWorkspace: WorkspaceMode;
   sidebarCollapsed: boolean;
   workspaces: Record<WorkspaceMode, Workspace>;
@@ -76,6 +79,7 @@ export type TaskInput = Pick<
 >;
 
 export type WorkspaceAction =
+  | { type: "core-item-preference"; itemId: string; field: keyof CoreItemPreference; value: boolean }
   | {
       type: "save-custom-problem";
       problem: CustomProblem;

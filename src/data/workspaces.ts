@@ -25,6 +25,7 @@ export function createWorkspace(
     revisions: [],
     problemPreferences: {},
     customProblems: [],
+    coreItemPreferences: {},
   };
   if (mode === "fresh") return workspace;
 
@@ -137,7 +138,7 @@ export function createWorkspace(
 
 export function createAppData(today: DateKey = localDateKey()): AppData {
   return {
-    version: 2,
+    version: 3,
     activeWorkspace: "demo",
     sidebarCollapsed: false,
     workspaces: {

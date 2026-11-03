@@ -15,6 +15,7 @@ export type WorkspaceRows = {
   tasks: Row<"study_tasks">[];
   events: Row<"study_events">[];
   revisions: Row<"revision_records">[];
+  corePreferences: Row<"core_item_preferences">[];
 };
 export const isoTimestamp = (value: string) =>
   z.iso.datetime().parse(new Date(value).toISOString());
@@ -23,6 +24,12 @@ export function mapWorkspace(rows: WorkspaceRows): Workspace {
     mode: "fresh",
     displayName: rows.settings.workspace_display_name,
     weeklyGoal: rows.settings.weekly_goal,
+    coreItemPreferences: Object.fromEntries(
+      rows.corePreferences.map((p) => {
+        isoTimestamp(p.updated_at);
+        return [p.core_item_id, { bookmarked: p.bookmarked, needsPractice: p.needs_practice }];
+      }),
+    ),
     customProblems: rows.custom.map((p) => ({
       id: p.id,
       title: p.title,

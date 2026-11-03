@@ -100,8 +100,9 @@ test("GET filters preserve search and selection through Back/Forward without fak
   await expect(
     page
       .locator(".core-cs")
-      .getByRole("button", { name: /review|save|run|bookmark/i }),
+      .getByRole("button", { name: /review|run/i }),
   ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Save concept: Process versus thread", exact: true })).toHaveAttribute("aria-pressed", "false");
 });
 
 test("unknown subjects/items do not resolve and other placeholders remain", async ({
@@ -113,7 +114,6 @@ test("unknown subjects/items do not resolve and other placeholders remain", asyn
     "/core-cs/no-subject",
     "/core-cs/os/missing",
     "/core-cs/sql/process-thread",
-    "/core-cs/saved",
   ]) {
     await page.goto(path);
     await expect(

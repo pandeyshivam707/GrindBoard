@@ -274,6 +274,24 @@ try {
     source,
   );
   checks++;
+  const coreId = "core:os:process-thread";
+  const accountVersion = () => a.from("profiles").select("updated_at").single();
+  const version = ok(await accountVersion(), "Core account version").updated_at;
+  ok(await a.rpc("workspace_save_core_preference", { p_expected_version: version, p_core_item_id: coreId, p_bookmarked: true, p_needs_practice: true }), "Core owner RPC");
+  const preference = ok(await a.from("core_item_preferences").select("bookmarked,needs_practice").single(), "read own Core flags");
+  assert.deepEqual(preference, { bookmarked: true, needs_practice: true }); checks++;
+  assert.deepEqual(ok(await b.from("core_item_preferences").select("*").eq("user_id", ids[0]), "Core cross-user filtered read"), []); checks++;
+  assert.deepEqual(ok(await b.from("core_item_preferences").delete().eq("user_id", ids[0]).select(), "Core cross-user deletion filtered"), []); checks++;
+  denied(await b.from("core_item_preferences").insert({ user_id: ids[0], core_item_id: coreId }), "Core forged owner", "42501");
+  denied(await anon.from("core_item_preferences").select("*"), "Core anonymous read", "42501");
+  denied(await a.from("core_item_preferences").update({ user_id: ids[1] }).eq("core_item_id", coreId), "Core owner reassignment", "42501");
+  denied(await a.from("core_study_item_ids").insert({ id: "core:os:forged" }), "Core registry immutable", "42501");
+  denied(await a.rpc("workspace_save_core_preference", { p_expected_version: version, p_core_item_id: coreId, p_bookmarked: false, p_needs_practice: false }), "Core stale version", "PT409");
+  const freshVersion = ok(await accountVersion(), "Core advanced watermark").updated_at;
+  assert.notEqual(freshVersion, version); checks++;
+  denied(await a.rpc("workspace_save_core_preference", { p_expected_version: freshVersion, p_core_item_id: "core:os:unknown", p_bookmarked: true, p_needs_practice: false }), "unknown Core reference", "23503");
+  ok(await a.from("core_item_preferences").update({ bookmarked: false }).eq("core_item_id", coreId), "direct owned Core update");
+  assert.notEqual(ok(await accountVersion(), "direct Core watermark").updated_at, freshVersion); checks++;
   console.log(
     `PASS: ${checks} real local Auth/PostgREST checks; ordinary authenticated and anonymous clients, no privileged RLS bypass.`,
   );

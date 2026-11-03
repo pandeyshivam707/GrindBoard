@@ -46,6 +46,53 @@ function fake(): CloudWorkspaceRepository {
   };
 }
 describe("cloud store confirmation and account isolation", () => {
+  it("Core flags remain unconfirmed after uncertain writes and require refresh before another mutation", async () => {
+    const r = fake();
+    const mutate = vi.fn(r.mutate).mockRejectedValueOnce(new CloudError("uncertain", "Refresh before retrying"));
+    r.mutate = mutate;
+    const store = createCloudWorkspaceController(memory(), () => r);
+    store.setOwner(a); await store.refresh();
+    const action = { type: "core-item-preference", itemId: "core:os:process-thread", field: "bookmarked", value: true } as const;
+    expect(await store.dispatch(action)).toBe(false);
+    expect(store.getPersistence().status).toBe("uncertain");
+    expect(store.getSnapshot()?.data.workspaces.fresh.coreItemPreferences).toEqual({});
+    expect(await store.dispatch(action)).toBe(false);
+    expect(mutate).toHaveBeenCalledTimes(1);
+    expect(store.getPersistence().status).toBe("uncertain");
+    await store.refresh();
+    expect(await store.dispatch(action)).toBe(true);
+    expect(store.getSnapshot()?.data.workspaces.fresh.coreItemPreferences[action.itemId].bookmarked).toBe(true);
+  });
+  it("a pending Core preference cannot publish into a different account or workspace", async () => {
+    const first = fake(), second = fake();
+    const pending = deferred<Awaited<ReturnType<typeof first.mutate>>>();
+    first.mutate = () => pending.promise;
+    let calls = 0;
+    const store = createCloudWorkspaceController(memory(), () => ++calls === 1 ? first : second);
+    store.setOwner(a); await store.refresh();
+    const generation = store.getScopeVersion();
+    const action = { type: "core-item-preference", itemId: "core:os:process-thread", field: "bookmarked", value: true } as const;
+    const old = store.getSnapshot()!.data.workspaces.fresh;
+    const write = store.dispatch(action, generation, undefined, "fresh");
+    expect(store.getSnapshot()?.data.workspaces.fresh.coreItemPreferences).toEqual({});
+    store.setOwner(b); await store.refresh();
+    pending.resolve({ workspace: workspaceReducer(old, action), version: "v2", changed: true });
+    expect(await write).toBe(false);
+    expect(store.getSnapshot()?.data.workspaces.fresh.coreItemPreferences).toEqual({});
+    expect(await store.dispatch(action, generation, undefined, "fresh")).toBe(false);
+  });
+  it("failed Demo Core preference writes keep the old flags, history and storage bytes", async () => {
+    const storage = memory();
+    const store = createCloudWorkspaceController(storage, () => { throw new Error("Demo must not contact cloud"); });
+    store.setOwner("guest");
+    const before = store.getSnapshot()!.data.workspaces.demo;
+    const encoded = storage.getItem("grindboard:public-demo:v1");
+    storage.setItem = () => { throw new Error("Quota exceeded"); };
+    expect(await store.dispatch({ type: "core-item-preference", itemId: "core:os:process-thread", field: "bookmarked", value: true })).toBe(false);
+    expect(store.getSnapshot()?.data.workspaces.demo).toBe(before);
+    expect(store.getSaveWarning()).toBeTruthy();
+    expect(storage.getItem("grindboard:public-demo:v1")).toBe(encoded);
+  });
   it("never reads or overwrites old account data, and keeps zero progress hidden until loading completes", async () => {
     const storage = memory();
     const key = `grindboard:account:${a}:workspace:v1`;

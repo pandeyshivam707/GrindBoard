@@ -139,9 +139,22 @@ try {
     `begin; ${context(owners[1])} delete from public.study_events where id='problem:two-sum'; select 'LOCKED'; select pg_sleep(0.7); commit;`,
     `begin; ${context(owners[1])} insert into public.revision_records(problem_id,next_review_on) values ('two-sum','2026-10-31'); commit;`,
   );
-  console.log(
-    "PASS: three authenticated concurrency races and six non-default-isolation rejection checks.",
-  );
+  const coreOwner = owners[1];
+  let coreVersion = await success(`begin; ${context(coreOwner)} select updated_at::text from public.profiles; commit;`);
+  const holding = query(`begin; ${context(coreOwner)} select public.workspace_save_core_preference('${coreVersion}','core:os:process-thread',true,false); select 'LOCKED'; select pg_sleep(0.7); commit;`);
+  await holding.ready;
+  const competing = query(`begin; ${context(coreOwner)} select public.workspace_save_core_preference('${coreVersion}','core:os:process-thread',false,true); commit;`);
+  assert.equal((await holding.done).code, 0);
+  const conflict = await competing.done;
+  assert.notEqual(conflict.code, 0); assert.match(conflict.stderr, /PT409/);
+  assert.equal(await success(`begin; ${context(coreOwner)} select bookmarked and not needs_practice from public.core_item_preferences; commit;`), "t");
+  coreVersion = await success(`begin; ${context(coreOwner)} select updated_at::text from public.profiles; commit;`);
+  const direct = query(`begin; ${context(coreOwner)} update public.core_item_preferences set needs_practice=true; select 'LOCKED'; select pg_sleep(0.7); commit;`);
+  await direct.ready;
+  const staleRpc = query(`begin; ${context(coreOwner)} select public.workspace_save_core_preference('${coreVersion}','core:os:process-thread',false,false); commit;`);
+  assert.equal((await direct.done).code, 0);
+  const stale = await staleRpc.done; assert.notEqual(stale.code, 0); assert.match(stale.stderr, /PT409/);
+  console.log("PASS: five authenticated concurrency races (including Core RPC/RPC and direct-DML/RPC) and six non-default-isolation rejection checks.");
 } finally {
   // Only these newly created synthetic local users; never pre-existing accounts.
   await success(

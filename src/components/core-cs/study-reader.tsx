@@ -4,6 +4,7 @@ import { publishedItems, studyItemHref } from "@/features/core-cs/catalog";
 import { relatedPublishedItems, subjectHref } from "@/features/core-cs/filters";
 import { StudyContent } from "./study-content";
 import { LessonActions } from "./lesson-actions";
+import { CorePreferenceControls } from "./preference-controls";
 import { canonicalCoreLessonUrl } from "@/features/core-cs/canonical-url";
 import {
   publishedSqlExercises,
@@ -96,6 +97,7 @@ export function StudyReader({
                   : null
               }
             />
+            <CorePreferenceControls itemId={item.id} title={item.title} />
           </header>
           <details className="core-mobile-outline">
             <summary>On this page</summary>

@@ -137,6 +137,12 @@ All 25 visible items are **learning previews with independent technical review p
 
 Readers now offer **Add study task** and **Create study note**, opening the existing editable forms. Tasks default to Core CS with no DSA problem association; completion contributes general activity, not solves or revisions. General Markdown notes start with an original-understanding template and no DSA links. Optional source URLs use only a validated explicit `NEXT_PUBLIC_APP_URL`; missing/unsafe configuration leaves the task URL empty and the note without a fabricated link. Personal saves still require confirmed existing cloud transactions; Demo stays browser-local. There are no new dependencies, database schemas/RPCs, durable Core assessments/bookmarks or hosted configuration changes. See [Core CS integration and verification](docs/core-cs.md).
 
+## Phase 05B Lite — saved Core CS concepts
+
+Readers and subject rows now offer independent **Save concept** and **Needs practice** controls. `/core-cs/saved` collects flagged concepts with search, subject/status filters and Study/Recall links. These preferences never count as study, solved progress or recall assessment. Retired/unavailable IDs retain their flags without misleading study links.
+
+Personal flags use the existing confirmed-only, account-owned Supabase snapshot and a version-checked mutation; Demo flags use the existing browser-local key with a backward-compatible v3 payload. No personal local fallback or automatic uncertain-write retry. The additive `20261103124706_core_concept_preferences.sql` migration and generated types are prepared/tested locally **only**. The owner must separately approve/apply it to the verified intended database **before** releasing this app version; otherwise personal loading fails safely with a setup message. See [Core CS persistence, security, upgrade evidence and verification](docs/core-cs-persistence.md).
+
 ## Structure
 
 ```text
@@ -173,7 +179,7 @@ AGENTS.md                  Durable project conventions for future sessions
 
 ## Persistence and calculation rules
 
-`grindboard:workspace:v1` holds the v2 payload with both isolated workspaces, personal questions, the selected mode, and sidebar preference in this browser's localStorage. Schema validation rejects malformed data and supports valid v1 migration. An unreadable original is preserved in `grindboard:recovery:v1` before replacement; existing recovery copies are never overwritten. Storage failures show a warning and retain changes in memory.
+`grindboard:workspace:v1` remains the legacy discovery key; guest Demo uses `grindboard:public-demo:v1`. Payload v3 reads valid v1/v2 without rewriting on load and defaults Core organization flags only, alongside existing older upgrade defaults. An unreadable original is preserved in recovery before replacement; existing recovery copies are never overwritten. Demo review/flag storage failures remain unconfirmed; other historical local edits retain their in-memory warning behavior. Current authenticated personal data uses the cloud contract below, not these local payloads.
 
 The demo opens initially for exploration and is explicitly labeled. Switch to **Fresh workspace** in a workspace menu or Settings to start personal preparation at zero. Relative demo dates are generated once at creation, persisted across refreshes, and regenerated only on explicit demo reset.
 

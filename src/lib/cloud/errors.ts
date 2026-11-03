@@ -46,7 +46,7 @@ export function cloudError(error: unknown): CloudError {
   if (["PGRST202", "PGRST205", "42883", "42P01"].includes(code))
     return new CloudError(
       "error",
-      "Cloud workspace setup is incomplete. Apply the Phase 03C migrations to the configured development project, then retry. Your browser-local data has not been changed.",
+      "Cloud workspace setup is incomplete. The owner must apply the required workspace and Phase 05B Core CS migrations to the verified intended database before enabling this version. Refresh after setup; your browser-local data has not been changed.",
     );
   if (code === "23503" || code === "23514" || code === "22023")
     return new CloudError(
